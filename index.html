@@ -197,6 +197,27 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .row.press{background:var(--hair)}
 .grip{display:none;width:22px;height:26px;color:var(--ter);touch-action:none;cursor:grab;place-items:center}
 .reorder .grip{display:grid}
+.nest{display:none;gap:2px;margin-right:2px}
+.reorder .nest{display:flex}
+.nest button{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:var(--accent);background:var(--accent-soft);transition:transform .3s var(--spring),opacity .2s}
+.nest button:active{transform:scale(.85)}
+.nest button:disabled{opacity:.25;background:transparent;color:var(--ter)}
+.nest svg{width:15px;height:15px}
+.mvlist{display:flex;flex-direction:column;gap:2px;max-height:60vh;overflow:auto;margin:0 -4px;padding:0 4px 8px}
+.mvp{display:flex;align-items:center;gap:4px;margin-top:6px}
+.mvp:first-child{margin-top:0}
+.mvb{flex:1;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:14px;background:var(--glass-strong);border:1px solid var(--stroke);transition:background .2s,transform .3s var(--spring)}
+.mvb:hover:not(:disabled){background:var(--accent-soft)} .mvb:active:not(:disabled){transform:scale(.98)}
+.mvb .i,.mvb>svg{width:19px;height:19px;flex:0 0 auto;color:var(--accent)}
+.mvb span{display:flex;flex-direction:column;min-width:0}
+.mvb b{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mvb small{font-size:12px;color:var(--sec)}
+.mvb:disabled{opacity:.5}
+.mvn{margin-left:calc(var(--d)*20px);background:transparent;border-color:transparent;padding:8px 12px}
+.mvn b{font-weight:500}
+.mvx{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--sec)}
+.mvx .i,.mvx svg{width:15px;height:15px;transition:transform .35s var(--spring)}
+.mvp.open .mvx svg{transform:rotate(90deg)}
 .grip svg{width:10px;height:15px}
 .chk{width:24px;height:24px;margin-top:1px;border-radius:50%;border:1.8px solid var(--ter);display:grid;place-items:center;position:relative;transition:border-color .2s,background .2s,transform .25s var(--spring)}
 .chk:active{transform:scale(.85)}
@@ -984,6 +1005,7 @@ body.arcade-flash #app{animation:arcade 1.1s steps(6)}
 .tchev{flex:0 0 auto;width:20px;height:20px;display:grid;place-items:center;color:var(--ter);border-radius:6px}
 .tchev .i{width:12px;height:12px;transition:transform .35s var(--spring)}
 .tchev.open .i{transform:rotate(90deg)}
+.tslot{flex:0 0 20px;width:20px;display:grid;place-items:center}
 .tring{flex:0 0 auto;width:15px;height:15px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--hair) 0);-webkit-mask:radial-gradient(circle,transparent 4px,#000 4.5px);mask:radial-gradient(circle,transparent 4px,#000 4.5px);margin-left:-4px}
 .tt{flex:1;min-width:0;text-align:left;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 0}
 .tn.par>.tt{font-weight:600}
@@ -1181,7 +1203,7 @@ body.arcade-flash #app{animation:arcade 1.1s steps(6)}
       </div>
       <div class="sfoot">Ogni account ha progetti separati e visibili solo a chi li possiede. Non inserire dati di pazienti o dati sanitari che permettano di identificare qualcuno. Con l’account si registrano statistiche d’uso (aperture, minuti, tipo di dispositivo, numero di progetti), mai il contenuto.</div>
     </div>
-    <div class="credit"><span class="credit-badge" id="credit-badge"></span><b>Plancia</b><span>made by GS</span><small>Versione 26</small></div>
+    <div class="credit"><span class="credit-badge" id="credit-badge"></span><b>Plancia</b><span>made by GS</span><small>Versione 27</small></div>
   </section>
 </main>
 
@@ -1287,7 +1309,7 @@ body.arcade-flash #app{animation:arcade 1.1s steps(6)}
     sun:sv('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
     search:sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),
     gear:sv('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
-    sort:sv('<path d="M4 7h11M4 12h8M4 17h5M18 5v14M15 16l3 3 3-3"/>'), move:sv('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+    sort:sv('<path d="M4 7h11M4 12h8M4 17h5M18 5v14M15 16l3 3 3-3"/>'), move:sv('<path d="M5 12h14M13 6l6 6-6 6"/>'), into:sv('<path d="M5 5v7a3 3 0 0 0 3 3h11M15 11l4 4-4 4"/>'), out:sv('<path d="M19 19v-7a3 3 0 0 0-3-3H5M9 5L5 9l4 4"/>'), folder:sv('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
     star:sv('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'),
     lock:sv('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
     hand:sv('<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11.5V4a1.5 1.5 0 0 1 3 0v7.5M14 11.5V6a1.5 1.5 0 0 1 3 0v7"/><path d="M17 10.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.4-2.6L3.3 16.5a1.5 1.5 0 0 1 2.3-1.9L8 17"/>'),
@@ -1367,7 +1389,7 @@ body.arcade-flash #app{animation:arcade 1.1s steps(6)}
   const collapsed=new Set(ui.collapsed), doneOpen=new Set(ui.doneOpen);
   const settings = Object.assign({lead:1, notif:false, name:'', theme:'auto', focusMin:25, sound:true, foldGroups:true}, store.get(SETKEY, {}));
   // conteggio leggero delle funzioni usate (inviato insieme alle statistiche d'uso, mai i contenuti)
-  const APPV='26';
+  const APPV='27';
   let usage={};
   const bump = k => { usage[k]=(usage[k]||0)+1; };
   const appTitle = () => (prefs.title||'').trim() || 'Plancia';
@@ -1773,8 +1795,8 @@ body.arcade-flash #app{animation:arcade 1.1s steps(6)}
       const late=!done && n.deadline && lateOf(n.deadline, n.allDay?'':(n.endTime||n.time));
       const when = n.deadline && !done ? `<span class="tdate ${late?'r':''}">${esc(n.start?rangeTxt(n.start,n.deadline):dayTxt(n.deadline))}${n.time&&!n.allDay&&!n.start?' '+esc(n.time):''}</span>` : '';
       rows.push(`<div class="tn ${done?'done':''} ${par?'par':''}" data-nid="${esc(n.id)}" style="--d:${d}">
-        ${par ? `<button type="button" class="tchev ${shut?'':'open'}" data-act="toggle" aria-label="${shut?'Mostra':'Nascondi'} le sottofasi di ${esc(n.title)}">${I.chev}</button><span class="tring" style="--p:${v}" aria-hidden="true"></span>`
-              : `<button type="button" class="tchk ${done?'done':''}" data-act="check" aria-label="${done?'Riapri':'Completa'} ${esc(n.title)}">${I.check}</button>`}
+        <span class="tslot">${par ? `<button type="button" class="tchev ${shut?'':'open'}" data-act="toggle" aria-label="${shut?'Mostra':'Nascondi'} le sottofasi di ${esc(n.title)}">${I.chev}</button>` : ''}</span>
+        <button type="button" class="tchk ${done?'done':''}" data-act="check" aria-label="${done?'Riapri':'Completa'} ${esc(n.title)}">${I.check}</button>
         <button type="button" class="tt" data-act="goto">${esc(n.title)}</button>
         ${!done && n.priority ? '<span class="tpri" title="Urgente">!</span>' : ''}${!done && !par && n.status==='doing' ? '<i class="tdo" title="In corso"></i>' : ''}${when}${par?`<span class="tpc">${v}%</span>`:''}
       </div>`);
@@ -1996,7 +2018,7 @@ body.arcade-flash #app{animation:arcade 1.1s steps(6)}
       <div class="sw">${ro?'':`<div class="swa l"><button type="button" class="b-done" data-sw="done" tabindex="-1">${done?I.uncheck:I.checki}<span>${done?'Riapri':'Fatto'}</span></button></div>
         <div class="swa r">${leaf?`<button type="button" class="b-doing" data-sw="doing" tabindex="-1">${x.status==='doing'?I.pause:I.play}<span>${x.status==='doing'?'Ferma':'In corso'}</span></button>`:''}<button type="button" class="b-more" data-sw="more" tabindex="-1">${I.more}<span>Altro</span></button></div>`}
         <div class="row ${done?'done':''}">
-          ${ro||isRoot?'':`<span class="grip" data-drag="node" aria-label="Trascina per riordinare">${I.grip}</span>`}
+          ${ro||isRoot?'':`<span class="grip" data-drag="node" aria-label="Trascina per riordinare">${I.grip}</span><span class="nest"><button type="button" data-act="outdent" ${depth>(opt.rootId?1:0)?'':'disabled'} aria-label="Sposta fuori dalla fase superiore" title="Sposta fuori">${I.out}</button><button type="button" data-act="indent" ${k>0?'':'disabled'} aria-label="Metti dentro la fase sopra" title="Metti dentro la fase sopra">${I.into}</button></span>`}
           <button class="chk ${done?'done':''} ${fx.pop.has(x.id)?'pop':''}" type="button" data-act="check" ${ro?'disabled':''} aria-pressed="${done}" aria-label="${done?'Completata':'Da completare'}${ro?'':'. Tocca per cambiare'}">${I.check}</button>
           <div class="rb"><div class="ttl" ${ro?'':'data-edit="n-title"'} data-ph="Titolo">${esc(x.title)}</div><div class="caps">${caps}</div>${x.note || noteEdit.has(x.id) ? `<div class="nt" ${ro?'':'data-edit="n-note"'} data-ph="Scrivi una nota">${esc(x.note)}</div>` : ''}</div>
           ${c.length ? `<button class="disc cnt" type="button" data-act="toggle" aria-expanded="${!isCol}" aria-label="${isCol?'Mostra':'Nascondi'} le sottofasi"><span>${lc.d}/${lc.t}</span>${I.chev}</button>` : ''}
@@ -2297,6 +2319,7 @@ body.arcade-flash #app{animation:arcade 1.1s steps(6)}
       if(a==='more' || a==='menu'){ nodeMenu(c, b.closest('.node')||b); return; }
       if(a==='toggle'){ const id=c.node.id; if(collapsed.has(id)){ collapsed.delete(id); fx.opened.add(id); Sound.play('open'); } else { collapsed.add(id); Sound.play('close'); } saveUi(); render(true); return; }
       if(a==='goto'){ openProj(c.key, c.node && c.node.id); return; }
+      if(a==='indent' || a==='outdent'){ nestNode(c, a==='indent'); return; }
       return;
     }
     const g=el.closest('[data-goto]');
@@ -2481,6 +2504,7 @@ body.arcade-flash #app{animation:arcade 1.1s steps(6)}
         leaf && !done ? {label:n.status==='wait'?'Togli «In attesa»':'In attesa', icon:I.pause, cls:n.status==='wait'?'on':'', fn:()=>doFlag(cc(),'wait')} : null ],
       [ {label:n.priority?'Togli urgenza':'Urgente', icon:I.flag, cls:n.priority?'on':'', fn:()=>{ const x=cc(); doMutate(x, ()=>{ x.node.priority=x.node.priority?0:1; }, 'ha cambiato l’urgenza di «'+x.node.title+'»'); }},
         {label:'Data e orario', icon:I.cal, fn:()=>dateSheet(cc())},
+        !isRoot ? {label:'Sposta in…', icon:I.folder, fn:()=>moveNodeSheet(cc())} : null,
         {label:'Aggiungi sottofase', icon:I.plus, fn:()=>{ const x=cc(); if(!inProj) openProj(k.key, k.nid); adding.add(k.nid); if(collapsed.has(k.nid)){ collapsed.delete(k.nid); fx.opened.add(k.nid); saveUi(); } render(true); focusLater('nc-'+k.nid); }},
         {label:n.note?'Modifica nota':'Nota', icon:I.note, fn:()=>{ if(!inProj) openProj(k.key, k.nid); noteEdit.add(k.nid); render(true); requestAnimationFrame(()=>{ const el=projEl.querySelector(`[data-nid="${CSS.escape(k.nid)}"] > .sw [data-edit="n-note"]`); if(el) startEdit(el); }); }},
         {label:'Link', icon:I.link, fn:()=>textSheet(cc(),'link')},
@@ -2490,6 +2514,21 @@ body.arcade-flash #app{animation:arcade 1.1s steps(6)}
         !c.guest ? {label:'Condividi', icon:I.users, fn:()=>shareSheet(cc())} : null ],
       [ !isRoot ? {label:'Elimina', icon:I.trash, cls:'red', fn:()=>delNode(cc())} : null ]
     ], anchor, n.title, pt);
+  }
+  // sposta una voce dentro la fase sopra (come in una cartella) o fuori dalla fase che la contiene
+  function nestNode(c, inward){
+    const n=c.node; if(!n || c.ro) return;
+    const i=c.sib.indexOf(n); let dest='';
+    if(inward){ if(i<1) return; dest=c.sib[i-1].title; }
+    else { const par=c.path[c.path.length-1]; if(!par || par.id===c.rootId) return; dest=c.path.length>1 ? c.path[c.path.length-2].title : c.title; }
+    fx.added.add(n.id);
+    doMutate(c, ()=>{
+      const sib=c.sib, j=sib.indexOf(n); if(j<0) return;
+      if(inward){ const prev=sib[j-1]; sib.splice(j,1); prev.children.push(n); if(collapsed.has(prev.id)){ collapsed.delete(prev.id); saveUi(); } }
+      else { const par=c.path[c.path.length-1], gs=c.path.length>1 ? c.path[c.path.length-2].children : c.p.items; sib.splice(j,1); gs.splice(gs.indexOf(par)+1, 0, n); }
+    }, 'ha spostato «'+n.title+'»');
+    Sound.play('drop'); buzz(8);
+    toast({kind:'info', head:inward?'Messa dentro':'Spostata fuori', text:`${n.title} › ${dest}`});
   }
   function delNode(c){
     if(!c.node) return; const node=c.node, sib=c.sib;
@@ -3032,6 +3071,47 @@ body.arcade-flash #app{animation:arcade 1.1s steps(6)}
         const copy=M.normalizeNode({title:n.title, note:n.note, u:Date.now()}); closeSheet();
         mutate('inbox', p=>{ p.items=p.items.filter(x=>x.id!==nid); }); mutate(dest, p=>p.items.push(copy)); Sound.play('drop');
         toast({kind:'done', head:'Spostato', text:`${n.title} › ${projects[dest].title}`}); }
+    });
+  }
+
+  // sposta una fase con tutte le sue sottofasi dentro un'altra fase o in un altro progetto
+  function moveNodeSheet(c){
+    const n=c.node; if(!n || c.ro) return;
+    const banned=new Set(); walk([n],x=>{ banned.add(x.id); });
+    let shared=false; walk([n],x=>{ if(x.share) shared=true; });
+    const curPar = c.path.length ? c.path[c.path.length-1].id : '';
+    const list = c.guest ? [[c.key, c.p]] : [[c.pid, c.p], ...ownActive().filter(([id])=>id!==c.pid).sort(byOrder)];
+    const open=new Set([c.key]);
+    const rows=()=>list.map(([pid,p])=>{
+      const here=pid===c.key, lock=!here && shared, ex=open.has(pid), out=[];
+      if(!c.guest) out.push(`<div class="mvp ${ex?'open':''}"><button type="button" class="mvb" data-mv="${esc(pid)}|" ${(here&&!curPar)||lock?'disabled':''}>${projIcon(p)||I.board}<span><b>${esc(p.title)}</b><small>${here&&!curPar?'Posizione attuale':lock?'Contiene una condivisione: resta in questo progetto':here?'Primo livello del progetto':'Primo livello'}</small></span></button>${!here&&!lock&&p.items.length?`<button type="button" class="mvx" data-mvx="${esc(pid)}" aria-label="${ex?'Chiudi':'Mostra le fasi'}">${I.chev}</button>`:''}</div>`);
+      if(ex && !lock){ const rec=(nodes,d)=>nodes.forEach(x=>{ if(banned.has(x.id)) return; const cur=here && x.id===curPar;
+          out.push(`<button type="button" class="mvb mvn" style="--d:${d}" data-mv="${esc(pid)}|${esc(x.id)}" ${cur?'disabled':''}>${I.folder}<span><b>${esc(x.title)}</b>${cur?'<small>Posizione attuale</small>':''}</span></button>`);
+          rec(x.children, d+1); });
+        rec(p.items, c.guest?0:1); }
+      return out.join('');
+    }).join('');
+    openSheet(`<div class="shead"><button class="navb" type="button" data-close>Annulla</button><h3>Sposta in…</h3><span style="min-width:64px"></span></div>
+      <div class="hint" style="text-align:center;margin:-6px 0 12px">${esc(n.title)}${n.children.length?` · con ${leafCount(n.children).t} ${leafCount(n.children).t===1?'sottofase':'sottofasi'}`:''}</div>
+      <div class="mvlist">${rows()}</div>`, {
+      click(e){
+        const x=e.target.closest('[data-mvx]'); if(x){ toggleSet(open, x.dataset.mvx); Sound.play('tap'); $('#sheet .mvlist').innerHTML=rows(); return; }
+        const b=e.target.closest('[data-mv]'); if(!b || b.disabled) return;
+        const [pid,nid]=b.dataset.mv.split('|'), dp = pid===c.key ? c.p : projects[pid]; if(!dp) return;
+        const df = nid ? findNode(dp, nid) : null; if(nid && !df) return;
+        const destTitle = df ? df.n.title : (c.guest ? c.title : dp.title);
+        closeSheet(); fx.added.add(n.id);
+        if(pid===c.key){
+          doMutate(c, p=>{ const f=findNode(p, n.id), t=nid ? findNode(p, nid) : null; if(!f) return; f.sib.splice(f.sib.indexOf(f.n),1); (t ? t.n.children : p.items).push(f.n); if(t && collapsed.has(nid)){ collapsed.delete(nid); saveUi(); } }, 'ha spostato «'+n.title+'»');
+        } else {
+          // in un altro progetto la fase riceve nuovi identificativi, così la sincronizzazione non la confonde con l'originale
+          const copy=JSON.parse(JSON.stringify(n)), now=Date.now(); walk([copy], y=>{ y.id=uid(); y.u=now; delete y.share; });
+          mutate(c.pid, p=>{ const f=findNode(p, n.id); if(f) f.sib.splice(f.sib.indexOf(f.n),1); });
+          mutate(pid, q=>{ const t=nid ? findNode(q, nid) : null; (t ? t.n.children : q.items).push(M.normalizeNode(copy)); });
+        }
+        Sound.play('drop'); buzz(8);
+        toast({kind:'done', head:'Spostata', text:`${n.title} › ${destTitle}`});
+      }
     });
   }
 

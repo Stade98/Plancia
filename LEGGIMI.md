@@ -77,6 +77,12 @@ Si sceglie il periodo (**2 sett.**, **Mese**, **3 mesi**) e si possono mostrare 
 
 **Progetto.** Tocca un progetto per aprirlo. In alto trovi ambito, titolo, avanzamento e nota; sotto, le fasi con le sottofasi. Il campo in fondo aggiunge una fase. Con **Riordina** sposti le voci; con **⋯** trovi le azioni sul progetto (urgente, fissa in alto, scadenza, ambito, icona, nota, duplica, modello, archivia, elimina). Per tornare indietro tocca la freccia o scorri dal bordo sinistro dello schermo.
 
+**Spostare le fasi come cartelle.** Ogni fase, con tutte le sue sottofasi, si sposta in due modi:
+- dal menu della voce (tieni premuto, o **⋯** sul computer) scegli **Sposta in…**: compare l'elenco delle fasi del progetto come cartelle, più gli altri progetti (tocca la freccia per vederne le fasi). Scegli dove metterla, oppure il primo livello di un progetto;
+- con **Riordina**, accanto alla maniglia compaiono due tasti: **↳** mette la voce dentro quella sopra, **↰** la porta fuori dalla fase che la contiene.
+
+Una fase che contiene una condivisione resta nel suo progetto, per non interrompere la condivisione.
+
 **Stato delle voci.** Il cerchio indica solo se una voce è fatta o no. Una voce con sottofasi è completata quando lo sono tutte; toccando il suo cerchio si completano (o si riaprono) tutte insieme. Due etichette facoltative si attivano solo dove servono:
 - **In corso**, per ciò su cui stai lavorando (compare anche nel Tabellone accanto al progetto);
 - **In attesa**, per ciò che dipende da altri.
