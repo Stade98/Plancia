@@ -44,6 +44,13 @@ service cloud.firestore {
       allow write: if collegato() && request.auth.uid == uid;
     }
 
+    // Le immagini delle fasi: chi le carica le gestisce; le legge chi ne conosce l'identificativo (anche chi riceve una condivisione).
+    match /immagini/{id} {
+      allow read: if verificato() || (collegato() && resource.data.owner == request.auth.uid);
+      allow create: if collegato() && request.resource.data.owner == request.auth.uid;
+      allow update, delete: if collegato() && resource.data.owner == request.auth.uid;
+    }
+
     // Gli inviti: ognuno legge solo il proprio; chi condivide può aggiungere o togliere inviti.
     match /inviti/{email} {
       allow read: if verificato() && request.auth.token.email == email;

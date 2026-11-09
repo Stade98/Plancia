@@ -23,6 +23,7 @@
       endTime: !n.allDay && /^\d{2}:\d{2}$/.test(n.endTime || '') ? n.endTime : '',
       allDay: !!n.allDay && okDate(n.deadline),
       priority: toPrio(n.priority), note: String(n.note || ''), link: String(n.link || ''),
+      imgs: Array.isArray(n.imgs) ? n.imgs.filter(x => x && typeof x.id === 'string').slice(0, 12).map(x => ({ id: String(x.id), w: +x.w || 0, h: +x.h || 0, t: +x.t || 0 })) : [],
       assignee: String(n.assignee || ''), repeat: RIPETI.includes(n.repeat) ? n.repeat : '',
       completedAt: status === 'done' ? (n.completedAt || Date.now()) : 0,
       lastDone: n.lastDone || 0,

@@ -180,6 +180,11 @@ async function avvia() {
   window.addEventListener('pagehide', salvaTempo);
 
   window.PlanciaSync = {
+    // immagini delle fasi: un documento per immagine, perché il documento dei progetti resti leggero
+    get canImg() { return !!utente; },
+    async putImg(id, data) { if (!utente) return false; await F.setDoc(F.doc(db, 'immagini', id), { owner: utente.uid, full: data.full, thumb: data.thumb, w: data.w || 0, h: data.h || 0, t: Date.now() }); return true; },
+    async getImg(id) { if (!utente) return null; const s = await F.getDoc(F.doc(db, 'immagini', id)); return s.exists() ? s.data() : null; },
+    async delImg(id) { if (!utente) return; await F.deleteDoc(F.doc(db, 'immagini', id)).catch(() => {}); },
     isAdmin() { return !!utente && email === ADMIN; },
     async loadStats() {
       const snap = await F.getDocs(F.collection(db, 'statistiche'));

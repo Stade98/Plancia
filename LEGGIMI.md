@@ -77,6 +77,10 @@ Si sceglie il periodo (**2 sett.**, **Mese**, **3 mesi**) e si possono mostrare 
 
 **Progetto.** Tocca un progetto per aprirlo. In alto trovi ambito, titolo, avanzamento e nota; sotto, le fasi con le sottofasi. Il campo in fondo aggiunge una fase. Con **Riordina** sposti le voci; con **⋯** trovi le azioni sul progetto (urgente, fissa in alto, scadenza, ambito, icona, nota, duplica, modello, archivia, elimina). Per tornare indietro tocca la freccia o scorri dal bordo sinistro dello schermo.
 
+**Immagini nelle fasi.** Dal menu della voce scegli **Aggiungi immagine** (fino a 12 per fase); sul computer puoi anche trascinare le immagini sulla voce. Compaiono come miniature sotto il titolo e, nel Tabellone esteso, con una piccola icona. Toccando una miniatura si apre il visore: scorri di lato per passare alla successiva, trascina in basso o tocca fuori per chiudere; in alto ci sono **Salva o condividi** ed **Elimina** (con «Annulla» per qualche secondo). Le immagini vengono ridotte a 1600 pixel e salvate su questo dispositivo; con l'account vanno anche su Firebase, una per documento, e le vede anche chi riceve la condivisione della fase. Per questo nelle regole di Firestore c'è il blocco `immagini`: dopo l'aggiornamento vanno ripubblicate.
+
+**Pressione prolungata.** Tenendo premuta una voce, questa si stringe leggermente, poi si solleva sopra lo sfondo sfocato con il menu accanto; se il menu non entra, la voce sale per fargli spazio. Alzando il dito non si preme per errore la voce del menu che si trova sotto.
+
 **Spostare le fasi come cartelle.** Ogni fase, con tutte le sue sottofasi, si sposta in due modi:
 - dal menu della voce (tieni premuto, o **⋯** sul computer) scegli **Sposta in…**: compare l'elenco delle fasi del progetto come cartelle, più gli altri progetti (tocca la freccia per vederne le fasi). Scegli dove metterla, oppure il primo livello di un progetto;
 - con **Riordina**, accanto alla maniglia compaiono due tasti: **↳** mette la voce dentro quella sopra, **↰** la porta fuori dalla fase che la contiene.
