@@ -196,3 +196,9 @@ Nella linea del tempo, il prossimo impegno ha un alone che pulsa piano. Nel riep
 Quando apri il Tabellone gli elementi entrano con un rimbalzo. Il titolo parte grande e si assesta. Le cifre si ingrandiscono e tornano alla misura giusta. Gli ambiti arrivano da sinistra, dal basso e da destra. I segni della linea del tempo sbocciano e le barre crescono dal basso. Durante le modifiche la pagina resta ferma, per non distrarre. Con «Riduci movimento» attivo nel sistema le animazioni non partono.
 
 L'ordine e la posizione di ambiti, progetti e fasi non sono cambiati.
+
+**Riquadri.** Riepilogo, pillola, linea del tempo e ambiti sono riquadri bianchi con un bordo sottile su un fondo appena grigio (nel tema scuro, grigio scuro su nero), così le sezioni si distinguono bene.
+
+**Pillola del giorno.** Sotto il riepilogo della settimana compare ogni giorno una voce di Wikipedia in italiano legata a un argomento dei tuoi progetti. L'argomento si prende dai titoli dei progetti e delle fasi ancora aperti; le parole troppo generiche («Bozza», «Revisione», «Esame», «Viaggio» e simili) vengono saltate. La voce viene mostrata solo se il suo titolo ha almeno una parola in comune con l'argomento. Il testo è il riassunto ufficiale della voce, accorciato a due o tre frasi, con il collegamento alla fonte. «Un'altra» passa all'argomento successivo; la crocetta nasconde la pillola fino al giorno dopo. Serve la connessione: senza rete la pillola non compare.
+
+**Apertura.** Le animazioni sono più marcate: il titolo parte molto grande e sfocato, il riepilogo arriva da sinistra, la pillola si ribalta dall'alto, la linea del tempo sale dal basso, gli ambiti arrivano da tre direzioni con una leggera rotazione, le fasi scendono a cascata e anche le voci del menu laterale entrano una dopo l'altra.
