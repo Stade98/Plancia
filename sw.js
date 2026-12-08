@@ -1,6 +1,6 @@
 // Plancia Progetti: funzionamento senza connessione.
 // Quando modifichi i file dell'app, aumenta il numero di versione qui sotto.
-const VERSIONE = 'plancia-v28';
+const VERSIONE = 'plancia-v32';
 const FILE_APP = [
   './',
   './index.html',

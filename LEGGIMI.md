@@ -172,3 +172,27 @@ Se un domani preferisci che l'indirizzo non compaia nel codice pubblico, dopo l'
 ## 10. Aggiornamenti futuri
 
 Per una nuova versione ripeti il punto 1. Il file `config.js` contiene il collegamento a Firebase: se un pacchetto futuro ne contenesse uno vuoto, non caricarlo. I dati salvati non vengono toccati.
+
+## Aspetto (versione 29, passata unslop)
+
+L'aspetto è stato rivisto con la skill unslop di Damir Sokolovsky (CC BY 4.0), con una via di mezzo rispetto al vetro originale:
+- il vetro resta su barra laterale, barra in basso, menu e fogli; le schede stanno su una superficie piena e lo sfondo è neutro, senza aloni colorati;
+- titoli meno pesanti, nessuna etichetta in maiuscolo spaziato;
+- date, percentuali e conteggi in cifre monospaziate e allineate;
+- il colore principale resta per azioni e selezione; le date sono testo discreto e diventano rosse solo se in ritardo; i conteggi urgenti sono numeri rossi senza pallino;
+- il riepilogo della settimana mostra etichetta, numero e confronto con la settimana prima;
+- animazioni con un rimbalzo più contenuto e nessuna animazione in ciclo su ciò che non è dal vivo.
+
+## Aspetto (versione 32)
+
+Il radar della versione 31 è stato tolto.
+
+Il Tabellone ha un nuovo stile. Il carattere è Instrument Sans, con date e cifre in Fragment Mono. Le sezioni non sono più schede con l'ombra: le separa una linea sottile. Il menu laterale non ha più l'effetto vetro e il pulsante «Nuovo» è scuro. I comandi del Tabellone (Compatta, Estesa, Griglia, Mese, Tutti) sono testo, e la scelta attiva è sottolineata. Il blu di base è più profondo.
+
+Ogni ambito ha il suo colore. Lo stesso colore compare nel pallino del menu, nelle corsie della linea del tempo, nel titolo dell'ambito e nelle barre di avanzamento dei suoi progetti. Università, Congressi, Politica sanitaria, Lavoro e Tutor Università hanno un colore fisso; gli altri ambiti ne ricevono uno stabile in base al nome. Il rosso resta per ciò che è urgente o in ritardo.
+
+Nella linea del tempo, il prossimo impegno ha un alone che pulsa piano. Nel riepilogo della settimana c'è una barra per ogni giorno: indica quante voci hai completato quel giorno, e la giornata migliore è in blu.
+
+Quando apri il Tabellone gli elementi entrano con un rimbalzo. Il titolo parte grande e si assesta. Le cifre si ingrandiscono e tornano alla misura giusta. Gli ambiti arrivano da sinistra, dal basso e da destra. I segni della linea del tempo sbocciano e le barre crescono dal basso. Durante le modifiche la pagina resta ferma, per non distrarre. Con «Riduci movimento» attivo nel sistema le animazioni non partono.
+
+L'ordine e la posizione di ambiti, progetti e fasi non sono cambiati.
