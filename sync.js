@@ -195,19 +195,21 @@ async function avvia() {
       e = String(e || '').trim().toLowerCase();
       if (!utente || !autore) throw { code: 'not-owner' };
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) throw { code: 'auth/invalid-email' };
-      const sid = utente.uid + '_' + nodeId;
+      // la cartella intera (tutto il progetto) ha un identificativo suo, legato al progetto
+      const sid = utente.uid + '_' + (nodeId === '__all' ? 'P' + pid : nodeId);
       P.setShareMember(pid, nodeId, sid, e, perm);
       await inviaRamo(sid);
       await F.setDoc(F.doc(db, 'inviti', e), { shares: F.arrayUnion(sid), da: email }, { merge: true });
       allineaCondivisi();
     },
     async setPerm(pid, nodeId, e, perm) {
-      const info = P.ownedShares().find(s => s.nodeId === nodeId); if (!info) return;
+      const info = P.ownedShares().find(s => s.nodeId === nodeId && s.pid === pid); if (!info) return;
       P.setShareMember(pid, nodeId, info.sid, e, perm);
       await inviaRamo(info.sid);
     },
     async remove(pid, nodeId, e) {
-      const info = P.ownedShares().find(s => s.nodeId === nodeId); if (!info) return;
+      e = String(e || '').trim().toLowerCase();
+      const info = P.ownedShares().find(s => s.nodeId === nodeId && s.pid === pid); if (!info) return;
       const rimasti = P.removeShareMember(pid, nodeId, e);
       await F.setDoc(F.doc(db, 'inviti', e), { shares: F.arrayRemove(info.sid) }, { merge: true });
       if (rimasti) await inviaRamo(info.sid);

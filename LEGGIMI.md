@@ -15,6 +15,7 @@ Web app per seguire progetti, fasi e sottofasi annidate senza limite, con scaden
 | `manifest.webmanifest` | Nome, colori, icone e scorciatoie per l'installazione |
 | `icons/` | Icone dell'app (anche le sei varianti) |
 | `manifest-*.webmanifest` | Dati di installazione per ciascuna icona |
+| `promo-*.webp` | Schermate della presentazione per chi riceve una condivisione |
 | `regole-firestore.txt` | Regole di sicurezza da copiare in Firebase |
 | `LEGGIMI.md` | Queste istruzioni |
 
@@ -203,8 +204,14 @@ L'ordine e la posizione di ambiti, progetti e fasi non sono cambiati.
 
 **Apertura.** Le animazioni sono più marcate: il titolo parte molto grande e sfocato, il riepilogo arriva da sinistra, la pillola si ribalta dall'alto, la linea del tempo sale dal basso, gli ambiti arrivano da tre direzioni con una leggera rotazione, le fasi scendono a cascata e anche le voci del menu laterale entrano una dopo l'altra.
 
-## Condivisione (versione 33)
+## Condivisione come cartella (versione 33)
 
-Un progetto senza fasi ora si può condividere: nella finestra «Condividi» compare un campo per il nome della prima fase, che viene creata e condivisa insieme al progetto. Prima il pulsante restava spento, perché la condivisione avviene fase per fase.
+**Tutto il progetto.** Da «Condividi» un progetto si condivide per intero, come una cartella in comune. Chi riceve vede il progetto con tutte le fasi, anche quelle aggiunte dopo, e le modifiche arrivano a tutti in pochi secondi. L'ambito resta solo tuo. Per ogni persona scegli «Può modificare» o «Solo lettura», e puoi cambiare il permesso o togliere la persona in qualsiasi momento dalla stessa finestra. Anche un progetto ancora vuoto si può condividere. Se quella persona riceveva già singole fasi dello stesso progetto, le copie separate vengono tolte, perché ora le vede dentro la cartella. Sul Tabellone, accanto al nome di un progetto condiviso compare una piccola icona con due persone. Resta possibile condividere una sola fase con le sue sottofasi.
 
-Plancia non invia email da sola. Dopo aver condiviso compare il pulsante «Avvisa per email», che apre la tua app di posta con l'invito già scritto: l'indirizzo della Plancia e l'istruzione di accedere con l'email invitata.
+**Email di invito.** Plancia non invia email da sola. Dopo aver condiviso compare «Avvisa per email», che apre la tua app di posta con l'invito già scritto: cos'è Plancia, che cosa è stato condiviso, con quale permesso e i passaggi per aprirlo (indirizzo, accesso con l'email invitata, conferma dell'email, riquadro «Condivisi con me»).
+
+**Presentazione per chi riceve.** Quando una persona riceve la sua prima condivisione, e non usa già Plancia per progetti propri, vede una breve presentazione in quattro schermate: chi le ha condiviso cosa e con quale permesso; che cos'è Plancia, con l'animazione vera del Tabellone; il fatto che funziona sul telefono e sul computer, con le schermate vere e la guida per installarla; l'invito a usarla anche per i propri progetti. Si può saltare in qualsiasi momento con «Salta», si scorre col dito o con le frecce, e compare una volta sola. Dalle Impostazioni si può rivedere con «Presentazione di Plancia».
+
+Le schermate della presentazione sono nei file promo-apertura.webp, promo-computer.webp e promo-telefono.webp, ricavati dall'app vera con progetti di esempio (nessun dato personale). Vanno caricati su GitHub insieme agli altri file.
+
+Aggiorna Plancia su tutti i tuoi dispositivi: le versioni precedenti non conoscono la condivisione dell'intero progetto.

@@ -1447,6 +1447,88 @@ body{font-size:15px;letter-spacing:0}
   .side.pop #side-cats .nv{animation-delay:calc(var(--d0,0ms) + 260ms + var(--k,0)*60ms)}
 }
 @media (prefers-reduced-motion:reduce){ .side.pop .nv,.side.pop .newbtn,.pill.swap h3,.pill.swap p,.pill.bye{animation:none!important} }
+
+#install-guide{z-index:97}
+/* ===== versione 33: presentazione di Plancia per chi riceve una condivisione ===== */
+.wel{position:fixed;inset:0;z-index:96;display:flex;align-items:center;justify-content:center;padding:calc(var(--safe-t) + 14px) 14px calc(var(--safe-b) + 14px);background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);animation:welFade .4s var(--ease)}
+@keyframes welFade{from{opacity:0}}
+.welcard{position:relative;width:min(100%,760px);max-height:100%;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line2);border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.18);overflow:hidden;animation:welIn .8s var(--springy)}
+@keyframes welIn{0%{opacity:0;transform:translateY(60px) scale(.86)}60%{opacity:1;transform:translateY(-6px) scale(1.01)}100%{transform:none}}
+.welskip{position:absolute;top:14px;right:16px;z-index:3;font-size:14px;font-weight:500;color:var(--sec);padding:8px 12px;border-radius:999px;background:var(--raise)}
+.welskip:hover{color:var(--ink)}
+.weltrack{display:flex;overflow:hidden;flex:1;min-height:0}
+.wslide{flex:0 0 100%;min-width:0;padding:30px 30px 8px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;transition:transform .7s var(--springy),opacity .4s}
+.wslide h2{margin:0;font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1.15;padding-right:70px}
+.wslide p{margin:0;font-size:15px;line-height:1.55;color:var(--sec)}
+.wslide p b{color:var(--ink);font-weight:500}
+.wslide .wk{font-family:var(--mono);font-size:11.5px;color:var(--accent)}
+.welfoot{display:flex;align-items:center;gap:12px;padding:12px 30px 24px}
+.welfoot .bigbtn{width:auto;padding:12px 24px}
+.wart{position:relative;height:300px;display:grid;place-items:center;margin:4px 0 6px}
+.wslide.on .wart>*{animation:wPop .9s var(--springy) backwards}
+@keyframes wPop{0%{opacity:0;transform:translateY(40px) scale(.82)}60%{opacity:1;transform:translateY(-4px) scale(1.02)}100%{transform:none}}
+/* 1: la cartella condivisa che si aggiorna */
+.wfold{position:relative;width:220px;height:160px}
+.wfold .fb{position:absolute;inset:22px 0 0;border-radius:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent));box-shadow:0 18px 40px color-mix(in srgb,var(--accent) 35%,transparent)}
+.wfold .ft{position:absolute;left:0;top:6px;width:96px;height:34px;border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--accent) 75%,#000 8%)}
+.wfold .fp{position:absolute;left:16px;right:16px;top:-4px;height:110px;border-radius:10px;background:var(--card);box-shadow:0 4px 14px rgba(0,0,0,.12);padding:14px;display:flex;flex-direction:column;gap:8px}
+.wfold .fp i{display:block;height:7px;border-radius:4px;background:var(--raise)}
+.wfold .fp i:nth-child(1){width:70%;background:var(--ink);opacity:.8} .wfold .fp i:nth-child(3){width:55%}
+.wslide.on .wfold .fp{animation:wPaper 3.2s var(--springy) .6s infinite}
+@keyframes wPaper{0%,100%{transform:translateY(0)}30%{transform:translateY(-22px) rotate(-2deg)}55%{transform:translateY(0)}}
+.wfold .av{position:absolute;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:15px;color:#fff;border:3px solid var(--card);box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.wfold .av.a{right:-18px;top:-10px;background:#5b8a72} .wfold .av.b{left:-20px;bottom:-12px;background:#c08a2e}
+.wslide.on .wfold .av.a{animation:wBob 2.6s ease-in-out .9s infinite} .wslide.on .wfold .av.b{animation:wBob 2.6s ease-in-out 1.4s infinite}
+@keyframes wBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.08)}}
+.wfold .sync{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:var(--card);display:grid;place-items:center;color:var(--accent)}
+.wfold .sync svg{width:20px;height:20px}
+.wslide.on .wfold .sync svg{animation:wSpin 1.6s linear infinite}
+@keyframes wSpin{to{transform:rotate(360deg)}}
+/* 2: finestra con l'animazione vera dell'app */
+.wwin{width:min(100%,600px);border-radius:14px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 24px 60px rgba(0,0,0,.16);background:var(--card)}
+.wwin .bar{display:flex;gap:6px;padding:9px 12px;background:var(--raise)}
+.wwin .bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57} .wwin .bar i:nth-child(2){background:#febc2e} .wwin .bar i:nth-child(3){background:#28c840}
+.wwin img{display:block;width:100%;height:auto}
+.wart.tall{height:auto}
+/* 3: telefono e computer */
+.wdev{position:relative;width:min(100%,640px);height:334px}
+.wdev .lap{position:absolute;left:0;top:18px;width:72%;border-radius:12px;overflow:hidden;border:6px solid #1d1d1f;border-bottom-width:12px;box-shadow:0 24px 60px rgba(0,0,0,.18);background:#1d1d1f}
+.wdev .lap img{display:block;width:100%;height:auto}
+.wdev .ph{position:absolute;right:2%;top:0;width:22%;border-radius:26px;overflow:hidden;border:6px solid #1d1d1f;box-shadow:0 26px 60px rgba(0,0,0,.25);background:#1d1d1f}
+.wdev .ph img{display:block;width:100%;height:auto}
+.wslide.on .wdev .lap{animation:wFromL 1s var(--springy) .1s backwards,wFloat 6s ease-in-out 1.2s infinite}
+.wslide.on .wdev .ph{animation:wFromR 1.05s var(--springy) .25s backwards,wFloat 5s ease-in-out 1.6s infinite reverse}
+@keyframes wFromL{0%{opacity:0;transform:translateX(-80px) rotate(-4deg) scale(.9)}60%{opacity:1;transform:translateX(6px) rotate(.5deg)}100%{transform:none}}
+@keyframes wFromR{0%{opacity:0;transform:translateX(90px) rotate(8deg) scale(.85)}60%{opacity:1;transform:translateX(-6px) rotate(-1deg)}100%{transform:none}}
+@keyframes wFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.wbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.wbtns button{font-size:14px;font-weight:500;padding:10px 16px;border-radius:999px;background:var(--accent-soft);color:var(--accent);transition:transform .4s var(--bounce)}
+.wbtns button:hover{transform:scale(1.04)} .wbtns button:active{transform:scale(.94)}
+/* 4: il pulsante Nuovo */
+.wnew{display:flex;flex-direction:column;align-items:center;gap:18px}
+.wnew .nb svg{width:18px;height:18px}
+.wnew .nb{display:flex;align-items:center;gap:8px;padding:14px 28px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:17px;font-weight:500;box-shadow:0 14px 34px rgba(0,0,0,.2)}
+.wslide.on .wnew .nb{animation:wPop .9s var(--springy) backwards,wPulse 2.4s ease-in-out 1.2s infinite}
+@keyframes wPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.wnew .cards{display:flex;gap:10px}
+.wnew .cards span{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:var(--raise);font-size:14px;color:var(--ink)}
+.wnew .cards span i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.wslide.on .wnew .cards span{animation:wDrop .8s var(--bounce) backwards}
+.wslide.on .wnew .cards span:nth-child(1){animation-delay:.5s} .wslide.on .wnew .cards span:nth-child(2){animation-delay:.65s} .wslide.on .wnew .cards span:nth-child(3){animation-delay:.8s}
+@keyframes wDrop{0%{opacity:0;transform:translateY(-40px) scale(.6)}100%{opacity:1}}
+@media (max-width:700px){
+  .welcard{border-radius:22px;height:100%}
+  .wslide{padding:24px 20px 6px}
+  .wslide h2{font-size:22px}
+  .wart{height:230px}
+  .wdev{height:250px} .wdev .lap{width:80%;top:40px} .wdev .ph{width:30%}
+  .welfoot{padding:10px 20px 18px}
+  .wnew .cards{flex-wrap:wrap;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){ .wel *,.wel{animation:none!important;transition:none!important} }
+/* progetto condiviso dal proprietario: piccola icona accanto al titolo */
+.pshare{display:inline-grid;place-items:center;width:16px;height:16px;color:var(--ter);margin-left:2px}
+.pshare svg{width:14px;height:14px}
 </style>
 </head>
 <body>
@@ -1615,6 +1697,7 @@ body{font-size:15px;letter-spacing:0}
       <div class="slist glass">
         <button class="srow act" type="button" id="guide-start">Guida passo passo: crea il primo progetto</button>
         <button class="srow act" type="button" id="install-help">Come aggiungerla alla schermata Home</button>
+        <button class="srow act" type="button" id="welcome-again">Presentazione di Plancia</button>
         <button class="srow act" type="button" id="tour-again">Rivedi le schede introduttive</button>
         <button class="srow act" type="button" id="install" hidden>Installa sul dispositivo</button>
       </div>
@@ -1674,6 +1757,14 @@ body{font-size:15px;letter-spacing:0}
   <div class="card glass" id="inst-card" style="overflow-y:auto">
     <div class="slide" style="min-height:0;padding-bottom:6px"><h2>Mettila sulla schermata Home</h2><p>Così la Plancia si apre a schermo intero come un’app, funziona anche senza connessione e può mandarti le notifiche. Scegli il tuo telefono:</p><div id="inst-body"></div></div>
     <div class="tfoot"><span style="flex:1"></span><button class="bigbtn ghost" type="button" id="inst-skip">Continua nel browser</button></div>
+  </div>
+</div>
+
+<div class="wel" id="welcome" hidden role="dialog" aria-modal="true" aria-label="Benvenuto in Plancia">
+  <div class="welcard">
+    <button class="welskip" type="button" id="wel-skip">Salta</button>
+    <div class="weltrack" id="wel-track"></div>
+    <div class="welfoot"><div class="tdots" id="wel-dots"></div><button class="bigbtn" type="button" id="wel-next">Avanti</button></div>
   </div>
 </div>
 
@@ -1927,7 +2018,7 @@ body{font-size:15px;letter-spacing:0}
     walk(p.items,(n,path,d,i)=>{ m[n.id]=JSON.stringify([n.title,n.status,n.deadline,n.time,n.start,n.endTime,n.allDay,n.priority,n.note,n.link,n.assignee,n.repeat,n.share||null,(n.imgs||[]).map(x=>x.id).join(','),path.length?path[path.length-1].id:'r',i]); });
     return m;
   }
-  const metaSig = p => JSON.stringify([p.title,p.category,p.priority,p.deadline,p.note,p.archived,p.template,p.pinned,p.order,p.icon]);
+  const metaSig = p => JSON.stringify([p.title,p.category,p.priority,p.deadline,p.note,p.archived,p.template,p.pinned,p.order,p.icon,p.share||null]);
   const fx={pop:new Set(), celebrate:null, added:new Set(), opened:new Set()};
   function track(p, fn){
     const before=sigs(p), bm=metaSig(p), now=Date.now();
@@ -1966,6 +2057,8 @@ body{font-size:15px;letter-spacing:0}
     render(true); checkDeadlines();
     return r;
   }
+  // una condivisione può essere un'intera cartella (il progetto) o una sola fase
+  const gWhole = sid => !!(guest[sid] && guest[sid].meta && guest[sid].meta.rootId==='__all');
   function mutateGuest(sid, fn, action){
     const g=guest[sid]; if(!g || g.meta.perm!=='edit') return;
     const r=track(g.p, fn); g.lastAction=action||'';
@@ -2349,7 +2442,7 @@ body{font-size:15px;letter-spacing:0}
         ${done.length && !ro && !shut ? `<button type="button" class="gdone" data-done-group="${esc(c)}">${I.checki}${done.length} ${done.length===1?'completato':'completati'} · ${showDone?'nascondi':'mostra'}</button>`:''}
         ${showDone && !shut?done.map(([id,p])=>boardRow(id,p,i++)).join(''):''}
       </section>`;
-    }).join('') + (gs.length && !ro ? `<section class="group glass" style="--i:${gi}" data-shared><div class="gh"><span class="gico">${I.users}</span><h2>Condivisi con me</h2><span class="cnt">${gs.length}</span></div>${gs.map(([sid,g])=>boardRow('g:'+sid, g.p, i++, g.meta.projTitle+' › '+(g.p.items[0]?g.p.items[0].title:''))).join('')}</section>` : '');
+    }).join('') + (gs.length && !ro ? `<section class="group glass" style="--i:${gi}" data-shared><div class="gh"><span class="gico">${I.users}</span><h2>Condivisi con me</h2><span class="cnt">${gs.length}</span></div>${gs.map(([sid,g])=>boardRow('g:'+sid, g.p, i++, gWhole(sid) ? g.meta.projTitle : g.meta.projTitle+' › '+(g.p.items[0]?g.p.items[0].title:''))).join('')}</section>` : '');
     renderArchive();
     if(freeMode()) placeFree(); else masonry();
   }
@@ -2407,14 +2500,14 @@ body{font-size:15px;letter-spacing:0}
     const st=projStatus(p), pct=Math.round(progress(p)*100), a=st==='done'?0:alerts(p);
     const ico = label ? '' : projIcon(p);
     return `<div class="prow ${st==='done'?'done':''} ${fx.celebrate===id?'celebrate':''}" role="button" tabindex="0" data-goto="${esc(id)}" style="--i:${i}">
-      <div class="pt">${label?'':`<span class="grip" data-drag="board" aria-label="Trascina per riordinare">${I.grip}</span>`}${ico?`<span class="pico">${ico}</span>`:''}<b>${p.pinned?'':''}${esc(label||p.title)}</b>${st!=='done' && anyDoing(p.items)?'<span class="cap doing">In corso</span>':''}${a?`<span class="alert">${a}</span>`:''}<span class="pc" data-count="b${esc(id)}" data-to="${pct}">${pct}%</span></div>
+      <div class="pt">${label?'':`<span class="grip" data-drag="board" aria-label="Trascina per riordinare">${I.grip}</span>`}${ico?`<span class="pico">${ico}</span>`:''}<b>${p.pinned?'':''}${esc(label||p.title)}</b>${!label && p.share?`<span class="pshare" title="Condiviso come cartella">${I.users}</span>`:''}${st!=='done' && anyDoing(p.items)?'<span class="cap doing">In corso</span>':''}${a?`<span class="alert">${a}</span>`:''}<span class="pc" data-count="b${esc(id)}" data-to="${pct}">${pct}%</span></div>
       <div class="line"><i data-bar="b${esc(id)}" data-to="${pct}"></i></div>
       ${st==='done'?'':(ui.detail!=='compact' && reorder!=='board' && p.items.length ? miniTree(id,p,label) : headline(p))}
     </div>`;
   }
   // vista estesa: tutte le fasi del progetto dentro la bolla, con spunta e date
   function miniTree(id,p,label){
-    const rows=[], nodes = label && p.items[0] ? [p.items[0]] : p.items;
+    const rows=[], nodes = label && p.items[0] && !(id.startsWith('g:') && gWhole(id.slice(2))) ? [p.items[0]] : p.items;
     const rec=(list,d)=>list.forEach(n=>{
       const par=n.children.length>0, done=isDone(n), shut=par && collapsed.has(n.id), v=Math.round(value(n)*100);
       const late=!done && n.deadline && lateOf(n.deadline, n.allDay?'':(n.endTime||n.time));
@@ -2582,8 +2675,9 @@ body{font-size:15px;letter-spacing:0}
     const rmode = reorder===cur;
     const backLab = TABS[ui.tab][0];
     box.dataset.key=cur;
-    const nodes = isG ? (p.items[0] ? [p.items[0]] : []) : p.items;
-    const opt={ro, guest:isG, rootId:isG && p.items[0] ? p.items[0].id : null, key:cur};
+    const whole = isG && gWhole(cur.slice(2));
+    const nodes = isG && !whole ? (p.items[0] ? [p.items[0]] : []) : p.items;
+    const opt={ro, guest:isG, rootId:isG && !whole && p.items[0] ? p.items[0].id : null, key:cur};
     const last = isG ? (g.meta.log||[]).slice(-1)[0] : null;
     box.innerHTML = `
       <div class="pnav">
@@ -2615,7 +2709,7 @@ body{font-size:15px;letter-spacing:0}
       ${!isG && st==='done' && !p.archived && lc.t ? `<button class="bigbtn ghost" type="button" data-pact="archive">${'Sposta in archivio'}</button>` : ''}
       <div class="items glass ${rmode?'reorder':''}" data-box="root">
         ${nodes.map((x,j)=>nodeHTML(x,opt,0,j)).join('')}
-        ${!isG && !rmode ? `<div class="addline"><span class="plusc">${I.plusb}</span><input type="text" id="na-${esc(cur)}" data-add="root" placeholder="${p.items.length?'Aggiungi una fase':'Aggiungi la prima fase'}" aria-label="Nuova fase" enterkeyhint="done" autocomplete="off"></div>` : ''}
+        ${(!isG || (whole && !ro)) && !rmode ? `<div class="addline"><span class="plusc">${I.plusb}</span><input type="text" id="na-${esc(cur)}" data-add="root" placeholder="${p.items.length?'Aggiungi una fase':'Aggiungi la prima fase'}" aria-label="Nuova fase" enterkeyhint="done" autocomplete="off"></div>` : ''}
       </div>
       ${!isG && !rmode ? `<div class="ro-note">Scrivi «domani», «venerdì», «12/11» o «14:30» per la scadenza e «!» per l'urgenza. Tieni premuta una voce per le altre azioni.</div>` : ''}
       ${ro ? `<div class="ro-note">Puoi vedere questo ramo ma non modificarlo.</div>` : ''}`;
@@ -2833,7 +2927,7 @@ body{font-size:15px;letter-spacing:0}
     const isG=key.startsWith('g:'), sid=isG?key.slice(2):null, g=isG?guest[sid]:null, p=getP(key);
     if(!p) return {};
     const ne=el.closest('[data-nid]'); const f=ne?findNode(p,ne.dataset.nid):null;
-    return {key, pid:isG?null:key, sid, guest:isG, ro:isG && g.meta.perm!=='edit', p, node:f&&f.n, sib:f&&f.sib, path:f&&f.path||[], title:isG?g.meta.projTitle:p.title, rootId:isG&&p.items[0]?p.items[0].id:null, el:ne};
+    return {key, pid:isG?null:key, sid, guest:isG, ro:isG && g.meta.perm!=='edit', p, node:f&&f.n, sib:f&&f.sib, path:f&&f.path||[], title:isG?g.meta.projTitle:p.title, rootId:isG&&!gWhole(sid)&&p.items[0]?p.items[0].id:null, el:ne};
   }
   const doMutate = (c, fn, action) => c.guest ? mutateGuest(c.sid, fn, action) : mutate(c.pid, fn);
   const focusLater = id => requestAnimationFrame(()=>{ const el=document.getElementById(id); if(el){ el.focus({preventScroll:false}); } });
@@ -3077,7 +3171,7 @@ body{font-size:15px;letter-spacing:0}
     e.preventDefault();
     const q=parseQuick(el.value); if(!q.title) return; el.value='';
     const nn=newNode(q); fx.added.add(nn.id); Sound.play('add'); bump('nuova_voce');
-    if(el.dataset.add==='root'){ mutate(c.pid, p=>p.items.push(nn)); focusLater('na-'+c.key); }
+    if(el.dataset.add==='root'){ if(c.guest) mutateGuest(c.sid, q=>q.items.push(nn), 'ha aggiunto «'+nn.title+'»'); else mutate(c.pid, p=>p.items.push(nn)); focusLater('na-'+c.key); }
     else { doMutate(c, ()=>c.node.children.push(nn), 'ha aggiunto «'+nn.title+'»'); focusLater('nc-'+c.node.id); }
   });
   document.addEventListener('paste', e=>{
@@ -3222,43 +3316,53 @@ body{font-size:15px;letter-spacing:0}
   }
   // scelta della fase da condividere: chi riceve vede quella fase con tutte le sue sottofasi
   // condivisione: tutto il progetto in un colpo, oppure una singola fase
+  // testo dell'email di invito: spiega in breve che cos'è Plancia e come aprire ciò che è condiviso
+  function inviteMail(mail, title, whole, perm){
+    const url=location.origin+location.pathname;
+    const sub=`Ti ho condiviso «${title}» su Plancia`;
+    const body=`Ciao,\n\nti ho condiviso ${whole?'il progetto':'la fase'} «${title}» su Plancia.\n\nPlancia è un’app per organizzare i progetti in ambiti, fasi e sottofasi, con scadenze, una linea del tempo e il riepilogo della settimana. Funziona dal browser, sul telefono e sul computer, e si può installare come un’app.\n\n${whole?'Il progetto è come una cartella in comune: vedi tutte le fasi, anche quelle che aggiungerò dopo, e ogni modifica arriva a entrambi in pochi secondi.':'Vedi la fase con tutte le sue sottofasi, e ogni modifica arriva a entrambi in pochi secondi.'} ${perm==='read'?'Puoi consultarlo in sola lettura.':'Puoi anche spuntare, aggiungere e modificare le voci.'}\n\nPer aprirlo:\n1. Vai su ${url}\n2. Accedi, o crea un account, con questo indirizzo email: ${mail}\n3. Conferma l’email con il link che ricevi (serve una volta sola)\n4. Lo trovi nel Tabellone, nel riquadro «Condivisi con me»\n\nSe vuoi, puoi usare Plancia anche per i tuoi progetti.\n`;
+    return `mailto:${mail}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
+  }
   function shareChooser(pid){
     const p=projects[pid]; if(!p) return;
     const ok = syncUser && !syncUser.guest && window.PlanciaSync;
-    const invite = mail => { const url=location.origin+location.pathname; const sub=`Ti ho condiviso «${p.title}» su Plancia`; const body=`Ciao,\n\nti ho condiviso «${p.title}» su Plancia.\n\nApri ${url} e accedi (o crea un account) con questo indirizzo email: ${mail}. Troverai il progetto in «Condivisi con me».\n`; return `mailto:${mail}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`; };
+    const invite = mail => { const q=projects[pid]||p; return inviteMail(mail, q.title, true, q.share&&q.share.members&&q.share.members[mail]||'edit'); };
+    const err = e => e && e.code==='auth/invalid-email' ? 'L’indirizzo email non è valido.' : 'Non è stato possibile completare l’operazione. Riprova.';
     const draw = (msg, mail) => { const q=projects[pid]||p, rows=[]; walk(q.items,(n,path,d)=>{ if(d<2) rows.push([n,d]); });
-      const people=new Set(); walk(q.items,n=>{ if(n.share) Object.keys(n.share.members).forEach(m=>people.add(m)); });
+      const members = q.share ? Object.entries(q.share.members) : [];
       return `<div class="shead"><button class="navb" type="button" data-close>Chiudi</button><h3>Condividi</h3><span style="min-width:64px"></span></div>
-      <div class="hint" style="text-align:center;margin:-6px 0 14px">${esc(p.title)}</div>
+      <div class="hint" style="text-align:center;margin:-6px 0 14px">${esc(q.title)}</div>
       ${!ok ? `<p class="hint" style="margin:0 4px 14px;font-size:14px">Per condividere serve un account: accedi o creane uno da Impostazioni → Account. Anche chi riceve deve avere un account con la stessa email a cui lo inviti.</p><button class="bigbtn" type="button" data-goacc>Vai all’account</button>` : `
-      <div class="flabel">Tutto il progetto</div>
+      <div class="flabel">Tutto il progetto, come una cartella</div>
+      <p class="hint" style="margin:0 4px 12px;font-size:14px">Chi riceve vede il progetto intero con tutte le fasi, anche quelle che aggiungerai dopo. Le modifiche arrivano a tutti in pochi secondi. L’ambito resta solo tuo.</p>
+      ${members.length?`<div class="ilist" style="padding:0 14px;display:block;margin-bottom:12px">${members.map(([e,perm])=>`<div class="mrow" style="border-top:0"><span>${esc(e)}</span><select data-perm="${esc(e)}" aria-label="Permesso per ${esc(e)}"><option value="edit" ${perm==='edit'?'selected':''}>Può modificare</option><option value="read" ${perm==='read'?'selected':''}>Solo lettura</option></select><button class="xbtn" type="button" data-unshare="${esc(e)}" aria-label="Rimuovi ${esc(e)}">${I.x}</button></div>`).join('')}</div>`:''}
       <form id="shall"><input class="field" type="email" id="sha-mail" placeholder="email@esempio.it" required autocomplete="email" aria-label="Email della persona">
         <div class="chips" id="sha-perm"><button type="button" class="chip" data-p="edit" aria-pressed="true">Può modificare</button><button type="button" class="chip" data-p="read" aria-pressed="false">Solo lettura</button></div>
-        ${q.items.length?'':`<p class="hint" style="margin:10px 4px 6px">Il progetto non ha ancora fasi. Scrivi il nome della prima: verrà creata e condivisa insieme al progetto.</p><input class="field" id="sha-first" placeholder="Nome della prima fase" autocomplete="off" aria-label="Nome della prima fase">`}
-        <button class="bigbtn" type="submit">Condividi tutto il progetto</button></form>
+        <button class="bigbtn" type="submit">Condividi il progetto</button></form>
       <span class="stat" id="sha-stat">${esc(msg||'')}</span>
       ${mail?`<a class="bigbtn" style="display:flex;justify-content:center;text-decoration:none;margin-top:10px;background:var(--accent-soft);color:var(--accent)" href="${esc(invite(mail))}">Avvisa per email</a><p class="hint" style="margin:6px 4px 0">Plancia non invia email da sola: questo pulsante apre la tua app di posta con l’invito già scritto.</p>`:''}
-      ${people.size?`<p class="hint" style="margin:8px 4px 0">Già condiviso con: ${[...people].map(esc).join(', ')}</p>`:''}
       <div class="flabel" style="margin-top:18px">Oppure una sola fase</div>
-      ${rows.length?`<div class="ilist">${rows.map(([n,d])=>`<button type="button" data-sh="${n.id}" style="padding-left:${14+d*20}px">${n.share?I.users:''}<span style="flex:1">${esc(n.title)}</span>${n.share?`<span class="cap acc">${Object.keys(n.share.members).length}</span>`:''}${I.chev}</button>`).join('')}</div>`:'<p class="hint">Aggiungi prima una fase al progetto.</p>'}
-      <p class="hint" style="margin:6px 4px 0">Chi riceve apre l’indirizzo della Plancia, accede con quella email e trova tutto in «Condivisi con me». Con «Può modificare» spunta, aggiunge e modifica le voci; le modifiche arrivano a tutti.</p>`}`; };
+      ${rows.length?`<div class="ilist">${rows.map(([n,d])=>`<button type="button" data-sh="${n.id}" style="padding-left:${14+d*20}px">${n.share?I.users:''}<span style="flex:1">${esc(n.title)}</span>${n.share?`<span class="cap acc">${Object.keys(n.share.members).length}</span>`:''}${I.chev}</button>`).join('')}</div>`:'<p class="hint">Il progetto non ha ancora fasi.</p>'}
+      <p class="hint" style="margin:6px 4px 0">Chi riceve apre l’indirizzo della Plancia, accede con quella email e trova tutto in «Condivisi con me». Con «Può modificare» spunta, aggiunge e modifica le voci; con «Solo lettura» le vede soltanto. Puoi cambiare il permesso in qualsiasi momento.</p>`}`; };
     const redraw = (msg, mail) => { sheetEl.innerHTML=`<div class="grabber" data-grab></div>`+draw(msg, mail); };
     openSheet(draw(), {
-      click(e){
+      async click(e){
         if(e.target.closest('[data-goacc]')){ closeSheet(); if(cur && !desk()) closeProj(); switchTab('set'); return; }
         const pp=e.target.closest('[data-p]'); if(pp){ $$('#sha-perm [data-p]').forEach(b=>b.setAttribute('aria-pressed', b===pp)); Sound.play('tap'); return; }
+        const u=e.target.closest('[data-unshare]'); if(u){ try{ await window.PlanciaSync.remove(pid, '__all', u.dataset.unshare); redraw('Persona rimossa: non vede più il progetto.'); }catch(er){ redraw(err(er)); } return; }
         const b=e.target.closest('[data-sh]'); if(!b) return; const f=findNode(projects[pid], b.dataset.sh); if(!f) return; closeSheet(); setTimeout(()=>shareSheet({key:pid, pid, p:projects[pid], node:f.n, sib:f.sib, path:f.path, title:projects[pid].title}), 380);
       },
+      async change(e){ const s=e.target.closest('[data-perm]'); if(!s || !window.PlanciaSync) return; try{ await window.PlanciaSync.setPerm(pid, '__all', s.dataset.perm, s.value); $('#sha-stat').textContent = s.value==='edit' ? 'Ora può modificare.' : 'Ora può solo leggere.'; }catch(er){ $('#sha-stat').textContent=err(er); } },
       async submit(e){
-        e.preventDefault(); const mail=$('#sha-mail').value.trim(), perm=($('#sha-perm [aria-pressed="true"]')||{dataset:{p:'edit'}}).dataset.p;
-        const btn=e.target.querySelector('[type=submit]');
-        if(!projects[pid].items.length){ const t=(($('#sha-first')||{}).value||'').trim(); if(!t){ $('#sha-stat').textContent='Scrivi il nome della prima fase.'; $('#sha-first').focus(); return; } mutate(pid, q=>q.items.push(newNode({title:t}))); }
-        btn.disabled=true; btn.textContent='Condivisione in corso…';
+        e.preventDefault(); const mail=$('#sha-mail').value.trim().toLowerCase(), perm=($('#sha-perm [aria-pressed="true"]')||{dataset:{p:'edit'}}).dataset.p;
+        const btn=e.target.querySelector('[type=submit]'); btn.disabled=true; btn.textContent='Condivisione in corso…';
         try{
-          // ogni fase principale diventa un ramo condiviso con la stessa persona
-          for(const n of projects[pid].items.slice()) await window.PlanciaSync.share(pid, n.id, mail, perm);
-          Sound.play('done'); glow(); redraw(`Condiviso con ${mail}: ${projects[pid].items.length} ${projects[pid].items.length===1?'fase':'fasi'}.`, mail);
-        }catch(er){ btn.disabled=false; btn.textContent='Condividi tutto il progetto'; $('#sha-stat').textContent = er && er.code==='auth/invalid-email' ? 'L’indirizzo email non è valido.' : 'Non è stato possibile condividere. Riprova.'; }
+          await window.PlanciaSync.share(pid, '__all', mail, perm);
+          // se la persona riceveva già singole fasi di questo progetto, ora le vede dentro la cartella: le copie separate si tolgono
+          const old=[]; walk(projects[pid].items,n=>{ if(n.share && n.share.members && n.share.members[mail]) old.push(n.id); });
+          for(const nid of old){ try{ await window.PlanciaSync.remove(pid, nid, mail); }catch(x){} }
+          bump('condivisione'); Sound.play('done'); glow(); redraw(`Condiviso con ${mail}: vede tutto il progetto.`, mail);
+        }catch(er){ btn.disabled=false; btn.textContent='Condividi il progetto'; $('#sha-stat').textContent=err(er); }
       }
     });
   }
@@ -3688,7 +3792,7 @@ body{font-size:15px;letter-spacing:0}
     const n=c.node; if(!n || c.guest) return; const k={pid:c.pid, nid:n.id};
     const node = () => { const p=projects[k.pid]; const f=p&&findNode(p,k.nid); return f&&f.n; };
     const draw = (msg, mail) => { const x=node(); if(!x) return '';
-      const inv = mail ? `mailto:${mail}?subject=${encodeURIComponent('Ti ho condiviso «'+x.title+'» su Plancia')}&body=${encodeURIComponent('Ciao,\n\nti ho condiviso «'+x.title+'» su Plancia.\n\nApri '+location.origin+location.pathname+' e accedi (o crea un account) con questo indirizzo email: '+mail+'. Troverai la voce in «Condivisi con me».\n')}` : '';
+      const inv = mail ? inviteMail(mail, x.title, false, x.share&&x.share.members&&x.share.members[mail]||'edit') : '';
       const su=syncUser, ok=su && !su.guest;
       const members = x.share ? Object.entries(x.share.members) : [];
       return `<div class="shead"><span style="min-width:64px"></span><h3>Condividi</h3><button class="navb" type="button" data-close style="font-weight:700">Fine</button></div>
@@ -4089,6 +4193,63 @@ body{font-size:15px;letter-spacing:0}
     if(e.target.closest('#inst-skip')) closeInstall();
   });
   $('#install-help').addEventListener('click', ()=>openInstall());
+  $('#welcome-again').addEventListener('click', ()=>openWelcome(null));
+
+
+  /* --- presentazione di Plancia per chi riceve una condivisione: si mostra una volta, si può saltare --- */
+  const WELKEY='plancia-benvenuto';
+  let welIdx=0, welData=null;
+  function welSlides(d){
+    const whole=d && d.rootId==='__all', who=d && d.ownerEmail ? esc(d.ownerEmail) : 'Qualcuno', what=d ? esc(d.projTitle||'un progetto') : '';
+    const edit=d && d.perm==='edit';
+    const sync='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.6L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.6L20 16"/><path d="M20 20v-4h-4"/></svg>';
+    const first = d ? `<section class="wslide"><span class="wk">Condiviso con te</span><h2>${who} ti ha condiviso «${what}»</h2>
+        <div class="wart"><div class="wfold"><div class="ft"></div><div class="fp"><i></i><i></i><i></i><i></i></div><div class="fb"></div><span class="av a">${esc((d.ownerEmail||'?')[0].toUpperCase())}</span><span class="av b">Tu</span><span class="sync">${sync}</span></div></div>
+        <p>${whole?'È come una <b>cartella in comune</b>: vedi tutto il progetto, con le fasi presenti e quelle che verranno aggiunte.':'Vedi questa <b>fase</b> con tutte le sue sottofasi.'} Quando qualcuno la modifica, l’aggiornamento arriva in pochi secondi.</p>
+        <p>${edit?'Puoi <b>spuntare, aggiungere e modificare</b> le voci: le tue modifiche arrivano anche a chi l’ha condivisa.':'Puoi <b>consultarla</b>: le modifiche le fa chi l’ha condivisa, e tu le vedi subito.'} La trovi nel Tabellone, nel riquadro «Condivisi con me».</p></section>` : '';
+    return first + `
+      <section class="wslide"><span class="wk">Che cos’è</span><h2>Questa è Plancia</h2>
+        <div class="wart tall"><div class="wwin"><div class="bar"><i></i><i></i><i></i></div><img src="promo-apertura.webp" alt="Il Tabellone di Plancia mentre si apre" width="720" height="450"></div></div>
+        <p>Un solo posto per i propri progetti: <b>ambiti, fasi e sottofasi</b>, scadenze, una linea del tempo che mostra cosa arriva, il riepilogo della settimana e le notifiche delle scadenze.</p></section>
+      <section class="wslide"><span class="wk">Ovunque</span><h2>Sul telefono e sul computer</h2>
+        <div class="wart tall"><div class="wdev"><div class="lap"><img src="promo-computer.webp" alt="Plancia sul computer" width="1200" height="750"></div><div class="ph"><img src="promo-telefono.webp" alt="Plancia sul telefono" width="390" height="844"></div></div></div>
+        <p>Si apre dal browser, senza scaricare nulla dagli store, e si può <b>installare come un’app</b>: a schermo intero, anche senza connessione. Con lo stesso account ritrovi tutto su ogni dispositivo.</p>
+        <div class="wbtns"><button type="button" data-wel-inst>Come installarla sul telefono</button></div></section>
+      <section class="wslide"><span class="wk">Anche per te</span><h2>Usala per i tuoi progetti</h2>
+        <div class="wart"><div class="wnew"><span class="nb">${I.plusb||'+'} Nuovo</span><div class="cards"><span style="--c:#5b8a72"><i></i>Studio</span><span style="--c:#3f7f99"><i></i>Lavoro</span><span style="--c:#9a7b5f"><i></i>Personale</span></div></div></div>
+        <p>Con <b>Nuovo</b> crei un progetto tutto tuo: resta privato finché non decidi di condividerlo. ${d?'Quello che ti è stato condiviso resta a parte, nel suo riquadro.':''}</p></section>`;
+  }
+  function welGo(i){
+    const sl=$$('#wel-track .wslide'); welIdx=Math.max(0,Math.min(sl.length-1,i));
+    sl.forEach((x,k)=>{ x.style.transform=`translateX(${-welIdx*100}%)`; x.classList.toggle('on',k===welIdx); x.setAttribute('aria-hidden', k!==welIdx); });
+    $('#wel-dots').innerHTML=sl.map((x,k)=>`<i class="${k===welIdx?'on':''}"></i>`).join('');
+    $('#wel-next').textContent = welIdx===sl.length-1 ? 'Inizia' : 'Avanti';
+  }
+  function openWelcome(d){
+    welData=d||null; $('#wel-track').innerHTML=welSlides(welData); $('#welcome').hidden=false; welGo(0); Sound.play('open');
+  }
+  function closeWelcome(){
+    store.set(WELKEY,1); const el=$('#welcome'); el.style.transition='opacity .3s'; el.style.opacity=0;
+    setTimeout(()=>{ el.hidden=true; el.style.opacity=''; el.style.transition=''; $('#wel-track').innerHTML=''; }, 320);
+  }
+  // alla prima condivisione ricevuta, solo per chi non usa già Plancia per i propri progetti
+  function maybeWelcome(d){
+    if(store.get(WELKEY,0)) return;
+    if(Object.values(projects).some(p=>!p.example && !p.template)) return;
+    let tries=0;
+    const go=()=>{ if(!$('#welcome').hidden) return; const busy = intro || $$('.tour').some(t=>!t.hidden) || !sheetEl.hidden;
+      if(busy && tries++<40){ setTimeout(go,1500); return; } openWelcome(d); };
+    setTimeout(go, 1200);
+  }
+  $('#welcome').addEventListener('click', e=>{
+    if(e.target.closest('#wel-skip')){ closeWelcome(); return; }
+    if(e.target.closest('#wel-next')){ const n=$$('#wel-track .wslide').length; if(welIdx>=n-1) closeWelcome(); else { welGo(welIdx+1); Sound.play('tap'); } return; }
+    if(e.target.closest('[data-wel-inst]')){ openInstall(); return; }
+  });
+  document.addEventListener('keydown', e=>{ if($('#welcome').hidden) return; if(e.key==='Escape') closeWelcome(); else if(e.key==='ArrowRight') welGo(welIdx+1); else if(e.key==='ArrowLeft') welGo(welIdx-1); });
+  { let sx=null; const t=$('#welcome');
+    t.addEventListener('pointerdown', e=>{ sx=e.clientX; });
+    t.addEventListener('pointerup', e=>{ if(sx==null) return; const dx=e.clientX-sx; sx=null; if(Math.abs(dx)>50) welGo(welIdx+(dx<0?1:-1)); }); }
 
   /* ---------- easter egg ---------- */
   function egg(key, head, text, accent){
@@ -4400,11 +4561,27 @@ body{font-size:15px;letter-spacing:0}
       return changed;
     },
     onLocalChange(fn){ pushHook=fn; },
-    ownedShares(){ const out=[]; Object.entries(projects).forEach(([pid,p])=>walk(p.items,n=>{ if(n.share && n.share.sid) out.push({sid:n.share.sid, pid, nodeId:n.id, members:n.share.members}); })); return out; },
-    subtree(pid,nodeId){ const p=projects[pid]; if(!p) return null; const f=findNode(p,nodeId); if(!f) return null;
+    ownedShares(){ const out=[]; Object.entries(projects).forEach(([pid,p])=>{ if(p.share && p.share.sid) out.push({sid:p.share.sid, pid, nodeId:'__all', members:p.share.members}); walk(p.items,n=>{ if(n.share && n.share.sid) out.push({sid:n.share.sid, pid, nodeId:n.id, members:n.share.members}); }); }); return out; },
+    subtree(pid,nodeId){ const p=projects[pid]; if(!p) return null;
+      if(nodeId==='__all') return {nodes:stripShare(M.flatten(p.items)), deletedNodes:Object.assign({}, p.deletedNodes), projTitle:p.title};
+      const f=findNode(p,nodeId); if(!f) return null;
       return {nodes:stripShare(M.flatten([f.n])), deletedNodes:Object.assign({}, p.deletedNodes), projTitle:p.title}; },
     applyShareOwner(sid, remote){
       const info=this.ownedShares().find(s=>s.sid===sid); if(!info) return false;
+      if(info.nodeId==='__all'){
+        // cartella intera: si uniscono tutte le fasi del progetto
+        const p=projects[info.pid]; if(!p) return false;
+        const local=stripShare(M.flatten(p.items));
+        const m=M.mergeFlat(local, remote.nodes||[], p.deletedNodes, remote.deletedNodes||{});
+        const tree=M.unflatten(m.list, M.ROOT).map(n=>M.normalizeNode(n));
+        const shares={}; walk(p.items,n=>{ if(n.share) shares[n.id]=n.share; }); walk(tree,n=>{ if(shares[n.id]) n.share=shares[n.id]; else delete n.share; });
+        if(JSON.stringify(p.items)===JSON.stringify(tree)) return false;
+        p.items=tree;
+        Object.entries(m.del).forEach(([k,t])=>{ if(!p.deletedNodes[k] || t>p.deletedNodes[k]) p.deletedNodes[k]=t; });
+        syncTree(p.items); p.updatedAt=Date.now();
+        save(false,[info.pid]); render();
+        return true;
+      }
       const p=projects[info.pid], f=findNode(p, info.nodeId); if(!f) return false;
       const local=stripShare(M.flatten([f.n]));
       const m=M.mergeFlat(local, remote.nodes||[], p.deletedNodes, remote.deletedNodes||{});
@@ -4421,11 +4598,12 @@ body{font-size:15px;letter-spacing:0}
       save(false,[info.pid]); render();
       return true;
     },
-    setShareMember(pid,nodeId,sid,email,perm){ mutate(pid, p=>{ const f=findNode(p,nodeId); if(!f) return; f.n.share=f.n.share||{sid, members:{}}; f.n.share.sid=sid; f.n.share.members=Object.assign({}, f.n.share.members, {[email]:perm}); }); },
-    removeShareMember(pid,nodeId,email){ let left=0; mutate(pid, p=>{ const f=findNode(p,nodeId); if(!f||!f.n.share) return; const m=Object.assign({}, f.n.share.members); delete m[email]; left=Object.keys(m).length; if(left) f.n.share.members=m; else delete f.n.share; }); return left; },
+    setShareMember(pid,nodeId,sid,email,perm){ if(nodeId==='__all'){ mutate(pid, p=>{ p.share=p.share||{sid, members:{}}; p.share.sid=sid; p.share.members=Object.assign({}, p.share.members, {[email]:perm}); }); return; } mutate(pid, p=>{ const f=findNode(p,nodeId); if(!f) return; f.n.share=f.n.share||{sid, members:{}}; f.n.share.sid=sid; f.n.share.members=Object.assign({}, f.n.share.members, {[email]:perm}); }); },
+    removeShareMember(pid,nodeId,email){ let left=0; if(nodeId==='__all'){ mutate(pid, p=>{ if(!p.share) return; const m=Object.assign({}, p.share.members); delete m[email]; left=Object.keys(m).length; if(left) p.share.members=m; else delete p.share; }); return left; } mutate(pid, p=>{ const f=findNode(p,nodeId); if(!f||!f.n.share) return; const m=Object.assign({}, f.n.share.members); delete m[email]; left=Object.keys(m).length; if(left) f.n.share.members=m; else delete f.n.share; }); return left; },
     setGuestShare(sid, d){
       if(!d){ if(guest[sid]){ delete guest[sid]; saveGuest(); if(cur==='g:'+sid) closeProj(); render(); } return; }
       const cg=guest[sid];
+      if(!cg) maybeWelcome({ownerEmail:d.ownerEmail||'', projTitle:d.projTitle||'', perm:d.perm, rootId:d.rootId});
       const local = cg ? M.flatten(cg.p.items) : [];
       const m = M.mergeFlat(local, d.nodes||[], cg?cg.p.deletedNodes:{}, d.deletedNodes||{});
       const items = M.unflatten(m.list, M.ROOT).map(n=>M.normalizeNode(n));

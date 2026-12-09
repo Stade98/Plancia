@@ -39,7 +39,7 @@
     let items;
     if (Array.isArray(p.nodes)) items = unflatten(p.nodes, ROOT);
     else items = Array.isArray(p.items) ? p.items : (Array.isArray(p.phases) ? p.phases : []);
-    return {
+    const out = {
       title: String(p.title || 'Senza titolo'), category: String(p.category || ''), priority: toPrio(p.priority),
       deadline: okDate(p.deadline) ? p.deadline : '', note: String(p.note || ''),
       icon: String(p.icon || ''), example: !!p.example, archived: !!p.archived, template: !!p.template, pinned: !!p.pinned, inbox: !!p.inbox,
@@ -47,6 +47,9 @@
       deletedNodes: Object.assign({}, p.deletedNodes || {}),
       items: items.map(n => normalizeNode(n, base))
     };
+    // progetto condiviso per intero, come una cartella
+    if (p.share && p.share.sid) out.share = { sid: String(p.share.sid), members: Object.assign({}, p.share.members || {}) };
+    return out;
   }
 
   // albero → elenco piatto
