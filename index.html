@@ -1529,6 +1529,50 @@ body{font-size:15px;letter-spacing:0}
 /* progetto condiviso dal proprietario: piccola icona accanto al titolo */
 .pshare{display:inline-grid;place-items:center;width:16px;height:16px;color:var(--ter);margin-left:2px}
 .pshare svg{width:14px;height:14px}
+
+/* ===== versione 34: invito con account obbligatorio, condivisi in un riquadro a parte ===== */
+.gate{position:fixed;inset:0;z-index:98;display:flex;align-items:center;justify-content:center;padding:calc(var(--safe-t) + 14px) 14px calc(var(--safe-b) + 14px);background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);animation:welFade .4s var(--ease)}
+.gatecard{width:min(100%,440px);max-height:100%;overflow-y:auto;background:var(--card);border:1px solid var(--line2);border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.16);padding:28px 26px 22px;display:flex;flex-direction:column;gap:12px;animation:welIn .8s var(--springy)}
+.gbadge{width:56px;height:56px;border-radius:14px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.14);margin-bottom:4px;animation:dotIn .8s var(--bounce) .2s backwards}
+.gbadge svg{width:100%;height:100%;display:block}
+.gatecard h2{margin:0;overflow-wrap:anywhere;font-size:23px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.gstep{font-family:var(--mono);font-size:11.5px;color:var(--accent)}
+.gp{margin:0;font-size:15px;line-height:1.55;color:var(--sec)} .gp b{color:var(--ink);font-weight:500}
+.gatecard form{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.gatecard .field{margin:0}
+.glink{align-self:center;font-size:14px;color:var(--accent);font-weight:500;padding:6px 8px}
+.gmsg{margin:0;font-size:13.5px;color:var(--red);min-height:1em;text-align:center}
+.gmsg:empty{display:none}
+.gspin{width:34px;height:34px;border-radius:50%;border:3px solid var(--raise);border-top-color:var(--accent);animation:wSpin .9s linear infinite;margin:10px auto 0}
+.gp:only-of-type{text-align:center}
+/* riquadro dei condivisi */
+#shared:empty{display:none}
+.sharedbox{position:relative;border-radius:20px;padding:18px 20px 16px;background:color-mix(in srgb,var(--accent) 6%,var(--card));border:1.5px solid color-mix(in srgb,var(--accent) 40%,transparent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 7%,transparent)}
+.shh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.shic{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--accent);color:#fff}
+.shic svg{width:16px;height:16px}
+.shh h2{margin:0;font-size:18px;font-weight:500;letter-spacing:-.01em}
+.shh .cnt{font-family:var(--mono);font-size:11px;color:var(--accent)}
+.shh small{flex-basis:100%;font-size:12.5px;color:var(--sec);padding-left:38px;margin-top:-4px}
+.shgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.shcard{background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:12px 16px 8px}
+.shby{font-family:var(--mono);font-size:10.5px;color:var(--ter);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shcard .prow{border-top:0}
+#v-board.fresh .sharedbox{animation:boxB 1s var(--springy) backwards;animation-delay:calc(var(--d0) + 160ms)}
+#v-board.fresh .shcard{animation:rowPop .8s var(--springy) backwards;animation-delay:calc(var(--d0) + 400ms)}
+@media (max-width:700px){ .sharedbox{padding:16px 14px 12px} .shgrid{grid-template-columns:1fr} .shh small{padding-left:0} }
+/* persone con cui è condiviso: un pulsante d'invito per ciascuna */
+.mlist{padding:0 14px!important;display:block!important}
+.mrow2{flex-direction:column;align-items:stretch;gap:6px;padding:12px 0}
+.mrow2+.mrow2{border-top:.5px solid var(--hair)}
+.mtop{display:flex;align-items:center;gap:8px}
+.mmail{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.minv{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+.invbtn{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;background:var(--accent);color:#fff;transition:transform .4s var(--bounce)}
+.invbtn:hover{transform:scale(1.04)} .invbtn:active{transform:scale(.94)} .invbtn:disabled{opacity:.6}
+.invmail{font-size:13px;color:var(--accent);text-decoration:none}
+.minv .invstat{flex:0 0 100%;font-size:12.5px;color:var(--sec)} .invstat:empty{display:none}
+.invstat a{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -1566,6 +1610,7 @@ body{font-size:15px;letter-spacing:0}
     <div class="sub" id="hello"></div>
     <div class="notice glass" id="notice" hidden></div>
     <div id="gauge"></div>
+    <div id="shared"></div>
     <div id="weekly"></div>
     <div id="pill"></div>
     <div id="inbox"></div>
@@ -1760,6 +1805,8 @@ body{font-size:15px;letter-spacing:0}
   </div>
 </div>
 
+<div class="gate" id="invgate" hidden role="dialog" aria-modal="true" aria-label="Accedi per vedere il progetto condiviso"><div class="gatecard" id="gate-card"></div></div>
+
 <div class="wel" id="welcome" hidden role="dialog" aria-modal="true" aria-label="Benvenuto in Plancia">
   <div class="welcard">
     <button class="welskip" type="button" id="wel-skip">Salta</button>
@@ -1882,14 +1929,20 @@ body{font-size:15px;letter-spacing:0}
   }
 
   /* ---------- dati ---------- */
+  // invito ricevuto: l'indirizzo arriva con il link dell'email (?invito=...&da=...&p=...)
+  const INVKEY='plancia-invito';
+  { const q=new URLSearchParams(location.search); const e=(q.get('invito')||'').trim().toLowerCase(); if(e) store.set(INVKEY, {email:e, da:q.get('da')||'', p:q.get('p')||''}); }
+  let invPending = store.get(INVKEY, null);
   let projects = store.get(KEY, null);
   const firstRun = projects === null;
-  if(firstRun){ projects = sampleData(); store.set('plancia-nuovo', 1); }
+  // chi arriva da un invito parte dalla propria Plancia vuota, senza il progetto di esempio
+  if(firstRun){ projects = invPending ? {} : sampleData(); store.set('plancia-nuovo', 1); }
   Object.keys(projects).forEach(k=>projects[k]=M.normalize(projects[k]));
   let deleted = store.get('plancia-eliminati', {});
   let prefs = Object.assign({catIcons:{}, manualGroups:{}, u:0}, store.get('plancia-prefs', {}));
   // chi usava già la Plancia prima di questa versione conserva il suo titolo di apertura e salta il tutorial
-  if(!firstRun && !store.get('plancia-nuovo',0) && prefs.title===undefined){ prefs.title='Road to ministry'; prefs.tutorialDone=true; prefs.u=Date.now(); store.set('plancia-prefs', prefs); }
+  if(firstRun && invPending){ prefs.tutorialDone=true; prefs.title=prefs.title||'Plancia'; prefs.u=Date.now(); store.set('plancia-prefs', prefs); }
+  if(!firstRun && !store.get('plancia-nuovo',0) && prefs.title===undefined){ prefs.title='Plancia'; prefs.tutorialDone=true; prefs.u=Date.now(); store.set('plancia-prefs', prefs); }
   let guest = store.get(GKEY, {});        // rami condivisi con me: {sid: {meta, p}}
   Object.values(guest).forEach(g=>{ g.p.items=(g.p.items||[]).map(n=>M.normalizeNode(n)); g.p.deletedNodes=g.p.deletedNodes||{}; });
   const ui = Object.assign({collapsed:[], tab:'board', doneOpen:[], archiveOpen:false, weeklySeen:'', oggiMode:'week', closed:[], layout:'auto', pos:{}, tlRange:'mese', tlImp:'tutti', tlShut:false, detail:'full'}, store.get(UIKEY, {}));
@@ -1897,7 +1950,7 @@ body{font-size:15px;letter-spacing:0}
   const collapsed=new Set(ui.collapsed), doneOpen=new Set(ui.doneOpen);
   const settings = Object.assign({lead:1, notif:false, name:'', theme:'auto', focusMin:25, sound:true, foldGroups:true}, store.get(SETKEY, {}));
   // conteggio leggero delle funzioni usate (inviato insieme alle statistiche d'uso, mai i contenuti)
-  const APPV='33';
+  const APPV='35';
   let usage={};
   const bump = k => { usage[k]=(usage[k]||0)+1; };
   const appTitle = () => (prefs.title||'').trim() || 'Plancia';
@@ -2422,15 +2475,25 @@ body{font-size:15px;letter-spacing:0}
   // all'apertura del Tabellone gli elementi entrano con un rimbalzo, poi restano fermi durante le modifiche
   function freshBoard(){ const v=$('#v-board'); if(!v || reduce) return; const d=intro?2100:0; v.style.setProperty('--d0', d+'ms'); v.classList.remove('fresh'); void v.offsetWidth; v.classList.add('fresh'); clearTimeout(freshBoard.t); freshBoard.t=setTimeout(()=>v.classList.remove('fresh'), d+3200);
     const sd=$('#side'); if(sd){ sd.querySelectorAll('#side-cats .nv').forEach((b,i)=>b.style.setProperty('--k',i)); sd.style.setProperty('--d0', d+'ms'); sd.classList.remove('pop'); void sd.offsetWidth; sd.classList.add('pop'); setTimeout(()=>sd.classList.remove('pop'), d+1600); } }
+  // condivisi con me: un riquadro a parte, in cima al Tabellone, con un bordo di colore diverso
+  function renderShared(gs){
+    const el=$('#shared'); if(!el) return;
+    if(!gs.length || reorder==='board'){ el.innerHTML=''; return; }
+    el.innerHTML=`<section class="sharedbox" aria-label="Condivisi con me">
+      <div class="shh"><span class="shic">${I.users}</span><h2>Condivisi con me</h2><span class="cnt">${gs.length}</span><small>Si aggiornano da soli quando qualcuno li modifica</small></div>
+      <div class="shgrid">${gs.map(([sid,g])=>`<div class="shcard"><div class="shby">${esc(g.meta.ownerEmail||'')}${g.meta.ownerEmail?' · ':''}${g.meta.perm==='edit'?'puoi modificare':'sola lettura'}</div>${boardRow('g:'+sid, g.p, 0, gWhole(sid) ? (g.meta.projTitle||'Progetto condiviso') : (g.meta.projTitle||'')+' › '+(g.p.items[0]?g.p.items[0].title:''))}</div>`).join('')}</div>
+    </section>`;
+  }
   function renderBoard(){
     $('#gauge').innerHTML=''; renderWeekly(); renderPill(); renderInbox(); renderTimeline();
     const entries=ownActive(), gs=Object.entries(guest), ro=reorder==='board';
+    renderShared(gs);
     const og=orderedGroups(entries);
     $('#btools').innerHTML = ro
       ? `${og.length>1?`<button type="button" class="pillbtn" id="gsort">${I.sort} Ambiti: ${prefs.groupManual?'ordine personale':'per scadenza'}</button>`:''}<span class="spacer"></span><button type="button" class="pillbtn" data-reorder="">Fine</button>`
       : `<span class="segmini" id="detail-seg" aria-label="Dettaglio delle bolle"><button type="button" data-detail="compact" aria-pressed="${ui.detail==='compact'}">Compatta</button><button type="button" data-detail="full" aria-pressed="${ui.detail!=='compact'}">Estesa</button></span>${desk() && og.length>1 ? `<span class="segmini" id="layout-seg"><button type="button" data-layout="auto" aria-pressed="${ui.layout!=='free'}">Griglia</button><button type="button" data-layout="free" aria-pressed="${ui.layout==='free'}">Libera</button></span>${ui.layout==='free'?`<button type="button" class="pillbtn plain" id="arrange">Metti in ordine</button>`:''}` : ''}${settings.foldGroups && og.length>1 ? `<button type="button" class="pillbtn plain" id="fold-all">${og.every(([c])=>(ui.closed||[]).includes(c))?'Apri tutti':'Chiudi tutti'}</button>` : ''}<span class="spacer"></span>${entries.length>1 ? `<button type="button" class="pillbtn plain" data-reorder="board">Riordina</button>` : ''}`;
     const boardEl=$('#board'); boardEl.classList.toggle('reorder', ro); boardEl.classList.toggle('free', freeMode()); if(!freeMode()) boardEl.style.height='';
-    if(!entries.length && !gs.length){ boardEl.innerHTML=`<div class="empty glass"><b>Nessun progetto</b>Tocca + per crearne uno: un progetto, le sue fasi e le scadenze.</div>`; renderArchive(); return; }
+    if(!entries.length){ boardEl.innerHTML=`<div class="empty glass"><b>${gs.length?'La tua Plancia è ancora vuota':'Nessun progetto'}</b>${gs.length?'Qui sopra trovi ciò che ti è stato condiviso. Per i tuoi progetti usa il pulsante «Nuovo»: restano solo tuoi.':'Tocca + per crearne uno: un progetto, le sue fasi e le scadenze.'}</div>`; renderArchive(); return; }
     let i=0, gi=0;
     boardEl.innerHTML = og.map(([c,rows])=>{
       const live=rows.filter(([,p])=>projStatus(p)!=='done'), done=rows.filter(([,p])=>projStatus(p)==='done'), showDone=doneOpen.has(c)&&!ro;
@@ -2442,7 +2505,7 @@ body{font-size:15px;letter-spacing:0}
         ${done.length && !ro && !shut ? `<button type="button" class="gdone" data-done-group="${esc(c)}">${I.checki}${done.length} ${done.length===1?'completato':'completati'} · ${showDone?'nascondi':'mostra'}</button>`:''}
         ${showDone && !shut?done.map(([id,p])=>boardRow(id,p,i++)).join(''):''}
       </section>`;
-    }).join('') + (gs.length && !ro ? `<section class="group glass" style="--i:${gi}" data-shared><div class="gh"><span class="gico">${I.users}</span><h2>Condivisi con me</h2><span class="cnt">${gs.length}</span></div>${gs.map(([sid,g])=>boardRow('g:'+sid, g.p, i++, gWhole(sid) ? g.meta.projTitle : g.meta.projTitle+' › '+(g.p.items[0]?g.p.items[0].title:''))).join('')}</section>` : '');
+    }).join('');
     renderArchive();
     if(freeMode()) placeFree(); else masonry();
   }
@@ -3317,10 +3380,12 @@ body{font-size:15px;letter-spacing:0}
   // scelta della fase da condividere: chi riceve vede quella fase con tutte le sue sottofasi
   // condivisione: tutto il progetto in un colpo, oppure una singola fase
   // testo dell'email di invito: spiega in breve che cos'è Plancia e come aprire ciò che è condiviso
+  // indirizzo personale dell'invito: apre Plancia già sulla registrazione con l'email giusta
+  const inviteURL = (mail, title) => { const u=new URL(location.origin+location.pathname); u.searchParams.set('invito', mail); if(syncUser && syncUser.email) u.searchParams.set('da', syncUser.email); if(title) u.searchParams.set('p', title); return u.toString(); };
+  // testo dell'email scritta a mano: che cos'è Plancia e, passo per passo, come aprire ciò che è condiviso
   function inviteMail(mail, title, whole, perm){
-    const url=location.origin+location.pathname;
     const sub=`Ti ho condiviso «${title}» su Plancia`;
-    const body=`Ciao,\n\nti ho condiviso ${whole?'il progetto':'la fase'} «${title}» su Plancia.\n\nPlancia è un’app per organizzare i progetti in ambiti, fasi e sottofasi, con scadenze, una linea del tempo e il riepilogo della settimana. Funziona dal browser, sul telefono e sul computer, e si può installare come un’app.\n\n${whole?'Il progetto è come una cartella in comune: vedi tutte le fasi, anche quelle che aggiungerò dopo, e ogni modifica arriva a entrambi in pochi secondi.':'Vedi la fase con tutte le sue sottofasi, e ogni modifica arriva a entrambi in pochi secondi.'} ${perm==='read'?'Puoi consultarlo in sola lettura.':'Puoi anche spuntare, aggiungere e modificare le voci.'}\n\nPer aprirlo:\n1. Vai su ${url}\n2. Accedi, o crea un account, con questo indirizzo email: ${mail}\n3. Conferma l’email con il link che ricevi (serve una volta sola)\n4. Lo trovi nel Tabellone, nel riquadro «Condivisi con me»\n\nSe vuoi, puoi usare Plancia anche per i tuoi progetti.\n`;
+    const body=`Ciao,\n\nti ho condiviso ${whole?'il progetto':'la fase'} «${title}» su Plancia.\n\nPlancia è un’app per organizzare i progetti in ambiti, fasi e sottofasi, con scadenze, una linea del tempo e il riepilogo della settimana. Funziona dal browser, sul telefono e sul computer, e si può installare come un’app.\n\n${whole?'Il progetto è come una cartella in comune: vedi tutte le fasi, anche quelle che aggiungerò dopo, e ogni modifica arriva a entrambi in pochi secondi.':'Vedi la fase con tutte le sue sottofasi, e ogni modifica arriva a entrambi in pochi secondi.'} ${perm==='read'?'Puoi consultarlo in sola lettura.':'Puoi anche spuntare, aggiungere e modificare le voci.'}\n\nAttenzione: per vederlo serve un account Plancia. Aprire il link non basta.\n\n1. Apri questo link (è solo per te): ${inviteURL(mail,title)}\n2. Plancia ti chiede subito di creare l’account: l’email ${mail} è già inserita, scegli una password di almeno 6 caratteri.\n3. Ti arriva un’email di conferma: tocca il link che contiene, poi torna su Plancia e premi «Ho confermato».\n4. Il progetto compare nella tua Plancia, nel riquadro «Condivisi con me».\n\nSe hai già un account Plancia con questo indirizzo, al passo 2 scegli «Ho già un account» e accedi.\n`;
     return `mailto:${mail}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
   }
   function shareChooser(pid){
@@ -3335,12 +3400,12 @@ body{font-size:15px;letter-spacing:0}
       ${!ok ? `<p class="hint" style="margin:0 4px 14px;font-size:14px">Per condividere serve un account: accedi o creane uno da Impostazioni → Account. Anche chi riceve deve avere un account con la stessa email a cui lo inviti.</p><button class="bigbtn" type="button" data-goacc>Vai all’account</button>` : `
       <div class="flabel">Tutto il progetto, come una cartella</div>
       <p class="hint" style="margin:0 4px 12px;font-size:14px">Chi riceve vede il progetto intero con tutte le fasi, anche quelle che aggiungerai dopo. Le modifiche arrivano a tutti in pochi secondi. L’ambito resta solo tuo.</p>
-      ${members.length?`<div class="ilist" style="padding:0 14px;display:block;margin-bottom:12px">${members.map(([e,perm])=>`<div class="mrow" style="border-top:0"><span>${esc(e)}</span><select data-perm="${esc(e)}" aria-label="Permesso per ${esc(e)}"><option value="edit" ${perm==='edit'?'selected':''}>Può modificare</option><option value="read" ${perm==='read'?'selected':''}>Solo lettura</option></select><button class="xbtn" type="button" data-unshare="${esc(e)}" aria-label="Rimuovi ${esc(e)}">${I.x}</button></div>`).join('')}</div>`:''}
+      ${members.length?`<div class="ilist mlist">${members.map(([e,perm])=>memberRow(e,perm,q.title,true)).join('')}</div>`:''}
       <form id="shall"><input class="field" type="email" id="sha-mail" placeholder="email@esempio.it" required autocomplete="email" aria-label="Email della persona">
         <div class="chips" id="sha-perm"><button type="button" class="chip" data-p="edit" aria-pressed="true">Può modificare</button><button type="button" class="chip" data-p="read" aria-pressed="false">Solo lettura</button></div>
         <button class="bigbtn" type="submit">Condividi il progetto</button></form>
       <span class="stat" id="sha-stat">${esc(msg||'')}</span>
-      ${mail?`<a class="bigbtn" style="display:flex;justify-content:center;text-decoration:none;margin-top:10px;background:var(--accent-soft);color:var(--accent)" href="${esc(invite(mail))}">Avvisa per email</a><p class="hint" style="margin:6px 4px 0">Plancia non invia email da sola: questo pulsante apre la tua app di posta con l’invito già scritto.</p>`:''}
+      ${mail?`<p class="hint" style="margin:8px 4px 0">Ora premi <b>Invia l’invito</b> accanto a ${esc(mail)}: riceverà un’email con il link per entrare.</p>`:''}
       <div class="flabel" style="margin-top:18px">Oppure una sola fase</div>
       ${rows.length?`<div class="ilist">${rows.map(([n,d])=>`<button type="button" data-sh="${n.id}" style="padding-left:${14+d*20}px">${n.share?I.users:''}<span style="flex:1">${esc(n.title)}</span>${n.share?`<span class="cap acc">${Object.keys(n.share.members).length}</span>`:''}${I.chev}</button>`).join('')}</div>`:'<p class="hint">Il progetto non ha ancora fasi.</p>'}
       <p class="hint" style="margin:6px 4px 0">Chi riceve apre l’indirizzo della Plancia, accede con quella email e trova tutto in «Condivisi con me». Con «Può modificare» spunta, aggiunge e modifica le voci; con «Solo lettura» le vede soltanto. Puoi cambiare il permesso in qualsiasi momento.</p>`}`; };
@@ -3349,6 +3414,7 @@ body{font-size:15px;letter-spacing:0}
       async click(e){
         if(e.target.closest('[data-goacc]')){ closeSheet(); if(cur && !desk()) closeProj(); switchTab('set'); return; }
         const pp=e.target.closest('[data-p]'); if(pp){ $$('#sha-perm [data-p]').forEach(b=>b.setAttribute('aria-pressed', b===pp)); Sound.play('tap'); return; }
+        const iv=e.target.closest('[data-invite]'); if(iv){ const q=projects[pid]; await sendInviteTo(iv.dataset.invite, q.title, true, iv.dataset.perm2, iv.closest('.minv').querySelector('.invstat'), iv); return; }
         const u=e.target.closest('[data-unshare]'); if(u){ try{ await window.PlanciaSync.remove(pid, '__all', u.dataset.unshare); redraw('Persona rimossa: non vede più il progetto.'); }catch(er){ redraw(err(er)); } return; }
         const b=e.target.closest('[data-sh]'); if(!b) return; const f=findNode(projects[pid], b.dataset.sh); if(!f) return; closeSheet(); setTimeout(()=>shareSheet({key:pid, pid, p:projects[pid], node:f.n, sib:f.sib, path:f.path, title:projects[pid].title}), 380);
       },
@@ -3799,18 +3865,19 @@ body{font-size:15px;letter-spacing:0}
         <div class="hint" style="text-align:center;margin:-6px 0 14px">${esc(x.title)}</div>
         ${!ok ? `<p class="hint" style="margin:0 4px 14px;font-size:14px">Per condividere accedi al tuo account da Impostazioni.</p><button class="bigbtn" type="button" data-goacc>Vai all’account</button>` : `
         <p class="hint" style="margin:0 4px 14px;font-size:14px">Chi riceve vede solo questa voce e le sue sottofasi. Deve aprire l’indirizzo della Plancia, creare un account con questa email e confermarla.</p>
-        ${members.length?`<div class="ilist" style="padding:0 14px;display:block">${members.map(([e,perm])=>`<div class="mrow" style="border-top:0"><span>${esc(e)}</span><select data-perm="${esc(e)}" aria-label="Permesso per ${esc(e)}"><option value="edit" ${perm==='edit'?'selected':''}>Può modificare</option><option value="read" ${perm==='read'?'selected':''}>Solo lettura</option></select><button class="xbtn" type="button" data-unshare="${esc(e)}" aria-label="Rimuovi ${esc(e)}">${I.x}</button></div>`).join('')}</div>`:''}
+        ${members.length?`<div class="ilist mlist">${members.map(([e,perm])=>memberRow(e,perm,x.title,false)).join('')}</div>`:''}
         <form id="share-form"><input class="field" type="email" id="sh-mail" placeholder="email@esempio.it" aria-label="Email della persona" required autocomplete="email">
           <div class="chips" id="sh-perm"><button type="button" class="chip" data-p="edit" aria-pressed="true">Può modificare</button><button type="button" class="chip" data-p="read" aria-pressed="false">Solo lettura</button></div>
           <button class="bigbtn" type="submit">Invita</button></form>`}
         <span class="stat" id="sh-stat">${esc(msg||'')}</span>
-        ${inv?`<a class="bigbtn" style="display:flex;justify-content:center;text-decoration:none;margin-top:10px;background:var(--accent-soft);color:var(--accent)" href="${esc(inv)}">Avvisa per email</a><p class="hint" style="margin:6px 4px 0">Plancia non invia email da sola: questo pulsante apre la tua app di posta con l’invito già scritto.</p>`:''}`; };
+        ${inv?`<p class="hint" style="margin:8px 4px 0">Ora premi <b>Invia l’invito</b> accanto a ${esc(mail)}: riceverà un’email con il link per entrare.</p>`:''}`; };
     const redraw = (msg, mail) => { sheetEl.innerHTML=`<div class="grabber" data-grab></div>`+draw(msg, mail); };
     const err = e => e && e.code==='auth/invalid-email' ? 'L’indirizzo email non è valido.' : 'Non è stato possibile completare l’operazione. Riprova.';
     openSheet(draw(), {
       async click(e){
         if(e.target.closest('[data-goacc]')){ closeSheet(); if(cur && !desk()) closeProj(); switchTab('set'); return; }
         const p=e.target.closest('[data-p]'); if(p){ $$('#sh-perm [data-p]').forEach(b=>b.setAttribute('aria-pressed', b===p)); return; }
+        const iv=e.target.closest('[data-invite]'); if(iv){ const x=node(); await sendInviteTo(iv.dataset.invite, x?x.title:'', false, iv.dataset.perm2, iv.closest('.minv').querySelector('.invstat'), iv); return; }
         const u=e.target.closest('[data-unshare]'); if(u){ try{ await window.PlanciaSync.remove(k.pid, k.nid, u.dataset.unshare); redraw('Persona rimossa.'); }catch(er){ redraw(err(er)); } }
       },
       async change(e){ const s=e.target.closest('[data-perm]'); if(!s || !window.PlanciaSync) return; try{ await window.PlanciaSync.setPerm(k.pid, k.nid, s.dataset.perm, s.value); $('#sh-stat').textContent='Permesso aggiornato.'; }catch(er){ $('#sh-stat').textContent=err(er); } },
@@ -4196,6 +4263,63 @@ body{font-size:15px;letter-spacing:0}
   $('#welcome-again').addEventListener('click', ()=>openWelcome(null));
 
 
+
+  /* --- invito ricevuto: prima l'account (obbligatorio), poi la presentazione --- */
+  let gateBusy=false, gateMsg='', gateMode='new';
+  const PS = () => window.PlanciaSync;
+  function updateGate(){
+    const el=$('#invgate'); if(!el) return;
+    if(!invPending){ el.hidden=true; return; }
+    const u=PS() && PS().user, inv=invPending;
+    if(u && u.email===inv.email && u.verified){ store.set(INVKEY,null); invPending=null; el.hidden=true; gateMsg=''; render(); return; }
+    const who=inv.da?esc(inv.da):'Qualcuno', what=inv.p?`«${esc(inv.p)}»`:'un progetto';
+    let body;
+    if(gateBusy) body=`<div class="gspin" aria-hidden="true"></div><p class="gp">Accesso in corso…</p>`;
+    else if(u && u.email!==inv.email) body=`<h2>Sei entrato con un altro indirizzo</h2><p class="gp">Hai effettuato l’accesso come <b>${esc(u.email)}</b>, ma l’invito è per <b>${esc(inv.email)}</b>. Per vedere ${what} devi entrare con l’indirizzo invitato.</p>
+        <button class="bigbtn" type="button" data-g="out">Esci ed entra come ${esc(inv.email)}</button><button class="glink" type="button" data-g="drop">Continua come ${esc(u.email)}</button>`;
+    else if(u) body=`<span class="gstep">Passo 2 di 2</span><h2>Conferma il tuo indirizzo</h2><p class="gp">Ti abbiamo mandato un’email a <b>${esc(inv.email)}</b>. Aprila e tocca il link di conferma, poi torna qui e premi <b>Ho confermato</b>. Se non la trovi, guarda anche nella posta indesiderata.</p>
+        <button class="bigbtn" type="button" data-g="check">Ho confermato</button><button class="glink" type="button" data-g="resend">Invia di nuovo l’email</button>`;
+    else body=`<span class="gstep">Passo 1 di 2</span><h2>${who} ti ha condiviso ${what}</h2><p class="gp">Per vederlo serve un account Plancia con l’indirizzo a cui è arrivato l’invito. ${gateMode==='new'?'Scegli una password: ci vuole un minuto.':'Accedi con la tua password.'} Senza account il progetto non si apre.</p>
+        <form id="gate-form"><input class="field" type="email" id="g-mail" value="${esc(inv.email)}" autocomplete="email" aria-label="Email" required>
+        <input class="field" type="password" id="g-pass" placeholder="${gateMode==='new'?'Scegli una password (almeno 6 caratteri)':'Password'}" autocomplete="${gateMode==='new'?'new-password':'current-password'}" aria-label="Password" required minlength="6">
+        <button class="bigbtn" type="submit">${gateMode==='new'?'Crea l’account':'Accedi'}</button></form>
+        <button class="glink" type="button" data-g="mode">${gateMode==='new'?'Ho già un account Plancia: accedi':'Non ho un account: creane uno'}</button>${gateMode==='login'?'<button class="glink" type="button" data-g="reset">Password dimenticata</button>':''}`;
+    $('#gate-card').innerHTML=`<div class="gbadge">${appIcon()}</div>${body}<p class="gmsg" role="status">${esc(gateMsg)}</p>`;
+    el.hidden=false;
+  }
+  $('#invgate').addEventListener('submit', async e=>{
+    e.preventDefault(); if(!PS()){ gateMsg='Serve la connessione a internet: riprova appena sei online.'; updateGate(); return; }
+    const m=$('#g-mail').value.trim().toLowerCase(), pw=$('#g-pass').value; gateMsg=''; gateBusy=true; updateGate();
+    try{ if(gateMode==='new') await PS().signUp(m,pw); else await PS().signIn(m,pw); if(invPending && m!==invPending.email){ invPending.email=m; store.set(INVKEY,invPending); } gateBusy=false; }
+    catch(er){ gateBusy=false; gateMsg=PS().message(er); if(er && er.code==='auth/email-already-in-use') gateMode='login'; }
+    updateGate();
+  });
+  $('#invgate').addEventListener('click', async e=>{
+    const b=e.target.closest('[data-g]'); if(!b) return; const a=b.dataset.g; gateMsg='';
+    if(a==='mode'){ gateMode = gateMode==='new'?'login':'new'; updateGate(); return; }
+    if(!PS()){ gateMsg='Serve la connessione a internet: riprova appena sei online.'; updateGate(); return; }
+    try{
+      if(a==='reset'){ await PS().resetPass(($('#g-mail')||{}).value||invPending.email); gateMsg='Ti abbiamo mandato un’email per scegliere una nuova password.'; }
+      if(a==='resend'){ await PS().resendVerify(); gateMsg='Email inviata di nuovo.'; }
+      if(a==='check'){ b.disabled=true; const ok=await PS().checkVerified(); gateMsg = ok ? '' : 'L’indirizzo non risulta ancora confermato: apri il link nell’email, poi riprova.'; }
+      if(a==='out'){ await PS().signOut(); gateMode='login'; }
+      if(a==='drop'){ store.set(INVKEY,null); invPending=null; }
+    }catch(er){ gateMsg=PS().message(er); }
+    updateGate();
+  });
+
+  // inviti automatici: un'email per persona, inviata da Firebase con il link di accesso
+  const SENTKEY='plancia-inviti-inviati';
+  const sentInfo = mail => { const t=(store.get(SENTKEY,{})||{})[mail]; if(!t) return ''; const d=new Date(t); return 'Invito inviato '+(isoOf(d)===isoOf(new Date())?'oggi':'il '+d.toLocaleDateString('it-IT',{day:'numeric',month:'short'}))+' alle '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}); };
+  async function sendInviteTo(mail, title, whole, perm, statEl, btn){
+    if(!PS()){ statEl.textContent='Serve la connessione a internet.'; return; }
+    btn.disabled=true; const lab=btn.textContent; btn.textContent='Invio…';
+    try{ await PS().sendInvite(mail, title); const s=store.get(SENTKEY,{})||{}; s[mail]=Date.now(); store.set(SENTKEY,s); Sound.play('done'); btn.textContent='Inviato'; statEl.innerHTML=`${esc(sentInfo(mail))}. Contiene un link che fa entrare direttamente, senza password.`; }
+    catch(er){ btn.disabled=false; btn.textContent=lab; statEl.innerHTML=`${esc(PS().message(er))} <a href="${esc(inviteMail(mail,title,whole,perm))}">Scrivi tu l’email</a>`; }
+  }
+  const memberRow = (e, perm, title, whole) => `<div class="mrow mrow2"><div class="mtop"><span class="mmail">${esc(e)}</span><select data-perm="${esc(e)}" aria-label="Permesso per ${esc(e)}"><option value="edit" ${perm==='edit'?'selected':''}>Può modificare</option><option value="read" ${perm==='read'?'selected':''}>Solo lettura</option></select><button class="xbtn" type="button" data-unshare="${esc(e)}" aria-label="Rimuovi ${esc(e)}">${I.x}</button></div>
+      <div class="minv"><button type="button" class="invbtn" data-invite="${esc(e)}" data-perm2="${perm}">${sentInfo(e)?'Invia di nuovo l’invito':'Invia l’invito'}</button><a class="invmail" href="${esc(inviteMail(e,title,whole,perm))}">Scrivi tu l’email</a><span class="invstat">${esc(sentInfo(e))}</span></div></div>`;
+
   /* --- presentazione di Plancia per chi riceve una condivisione: si mostra una volta, si può saltare --- */
   const WELKEY='plancia-benvenuto';
   let welIdx=0, welData=null;
@@ -4237,7 +4361,7 @@ body{font-size:15px;letter-spacing:0}
     if(store.get(WELKEY,0)) return;
     if(Object.values(projects).some(p=>!p.example && !p.template)) return;
     let tries=0;
-    const go=()=>{ if(!$('#welcome').hidden) return; const busy = intro || $$('.tour').some(t=>!t.hidden) || !sheetEl.hidden;
+    const go=()=>{ if(!$('#welcome').hidden) return; const busy = intro || $$('.tour').some(t=>!t.hidden) || !sheetEl.hidden || !$('#invgate').hidden;
       if(busy && tries++<40){ setTimeout(go,1500); return; } openWelcome(d); };
     setTimeout(go, 1200);
   }
@@ -4618,7 +4742,9 @@ body{font-size:15px;letter-spacing:0}
       const m=M.mergeFlat(M.flatten(g.p.items), remote.nodes||[], g.p.deletedNodes, remote.deletedNodes||{});
       g.p.items=M.unflatten(m.list, M.ROOT).map(n=>M.normalizeNode(n)); g.p.deletedNodes=m.del; g.lastAction=''; saveGuest(); render(); },
     clearGuest(){ guest={}; saveGuest(); if(cur && cur.startsWith('g:')) closeProj(); render(); },
-    syncUser(u){ syncUser=u; render(); },
+    syncUser(u){ syncUser=u; render(); updateGate(); },
+    inviteBusy(on){ gateBusy=!!on; updateGate(); },
+    inviteError(m){ gateBusy=false; gateMsg=m||''; updateGate(); },
     version: APPV,
     usageCounts(){
       let voci=0, fatte=0, cond=0; const act=ownActive();
@@ -4736,7 +4862,7 @@ body{font-size:15px;letter-spacing:0}
   const SLIDES = () => [
     {art:`<div class="tbadge">${appIcon()}</div>`, h:'Benvenuto nella tua Plancia',
       p:'Un posto solo per progetti, fasi e scadenze, sul telefono e sul computer. Due dettagli per cominciare:',
-      x:`<input class="field" id="tr-name" type="text" placeholder="Come ti chiami?" value="${esc(settings.name)}" autocomplete="given-name"><input class="field" id="tr-title" type="text" placeholder="Titolo di apertura (es. Road to ministry)" value="${esc(prefs.title||'')}" maxlength="28"><p style="font-size:13px">Il titolo compare ogni volta che apri l’app. Puoi cambiarlo quando vuoi dalle impostazioni.</p>`},
+      x:`<input class="field" id="tr-name" type="text" placeholder="Come ti chiami?" value="${esc(settings.name)}" autocomplete="given-name"><input class="field" id="tr-title" type="text" placeholder="Titolo di apertura (es. I miei progetti)" value="${esc(prefs.title||'')}" maxlength="28"><p style="font-size:13px">Il titolo compare ogni volta che apri l’app. Puoi cambiarlo quando vuoi dalle impostazioni.</p>`},
     {art:`<div class="tbadge" id="tr-icon">${appIcon()}</div>`, h:'Il tuo stile', p:'Scegli l’icona che vedrai all’apertura e il colore dell’app. Potrai cambiarli quando vuoi dalle impostazioni.',
       x:`<div class="flabel" style="margin:4px 0 0">Colore</div><div class="swatches">${swatches()}</div><div class="ipool">${iconPool()}</div>`},
     {art:`<div class="artgrp"><div class="h"><i></i>Università</div><div class="p">Tesi di laurea</div><div class="l"><i></i></div><div class="p">Esame di farmacologia</div><div class="l"><i style="animation-delay:-1.2s"></i></div></div>`, h:'Ambiti, progetti, fasi',
@@ -4892,8 +5018,8 @@ body{font-size:15px;letter-spacing:0}
 
   let seen=false; try{ seen=sessionStorage.getItem('plancia-intro')==='1'; sessionStorage.setItem('plancia-intro','1'); }catch(e){}
   const splash=$('#splash');
-  const needTour = !prefs.tutorialDone;
-  const needInstall = (isIOS||isAndroid) && !isStandalone() && !store.get('plancia-install-seen',0) && !prefs.tutorialDone;
+  const needTour = !prefs.tutorialDone && !invPending;
+  const needInstall = (isIOS||isAndroid) && !isStandalone() && !store.get('plancia-install-seen',0) && !prefs.tutorialDone && !invPending;
   const afterSplash = () => { if(needInstall) openInstall(()=>{ if(!prefs.tutorialDone) openTour(true); }); else if(needTour && !prefs.tutorialDone) openTour(true); else if(azione==='nuovo') openAdd('proj'); else if(azione==='appunto') openAdd('note'); };
   if(seen || reduce || azione){ splash.remove(); setTimeout(afterSplash, 50); }
   else {
@@ -4906,7 +5032,7 @@ body{font-size:15px;letter-spacing:0}
   }
 
   if(firstRun){ save(true); saveUi(); }
-  render(true); notifStatus(); checkDeadlines(); if(ui.tab==='board') freshBoard();
+  render(true); notifStatus(); checkDeadlines(); if(ui.tab==='board') freshBoard(); updateGate();
   document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ render(); checkDeadlines(); } });
   setInterval(()=>{ checkDeadlines(); renderChrome(); }, 60*1000);
   window.addEventListener('storage', e=>{ if(e.key===KEY){ projects=store.get(KEY,{}); Object.keys(projects).forEach(k=>projects[k]=M.normalize(projects[k])); render(); } });

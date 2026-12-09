@@ -27,7 +27,11 @@ const MESSAGGI = {
   'auth/user-not-found': 'Nessun account con questa email: usa “Crea account”.',
   'auth/too-many-requests': 'Troppi tentativi. Attendi qualche minuto e riprova.',
   'auth/network-request-failed': 'Nessuna connessione. Riprova quando sei online.',
-  'auth/operation-not-allowed': 'L’accesso con email e password non è attivo nel progetto Firebase (vedi LEGGIMI).',
+  'auth/operation-not-allowed': 'Questo tipo di accesso non è attivo nel progetto Firebase: per gli inviti automatici va attivato «Link via email» (vedi LEGGIMI).',
+  'auth/quota-exceeded': 'Per oggi è stato raggiunto il limite di inviti automatici di Firebase. Riprova domani oppure scrivi tu l’email.',
+  'auth/invalid-action-code': 'Il link non è più valido: forse è già stato usato. Accedi con la tua email e la password.',
+  'auth/expired-action-code': 'Il link è scaduto. Accedi con la tua email e la password, oppure chiedi un nuovo invito.',
+  'auth/unauthorized-continue-uri': 'L’indirizzo della Plancia non è tra i domini autorizzati in Firebase (vedi LEGGIMI).',
   'permission-denied': 'Firebase ha rifiutato l’operazione: controlla le regole di sicurezza indicate nel LEGGIMI.',
   'unavailable': 'Nessuna connessione: le modifiche restano su questo dispositivo e verranno inviate appena torni online.'
 };
@@ -54,6 +58,25 @@ async function avvia() {
     window.addEventListener('online', () => location.reload(), { once: true });
     return;
   }
+
+  auth.languageCode = 'it';
+  // arrivo da un invito automatico: il link dell'email fa entrare direttamente, con l'indirizzo già confermato
+  if (A.isSignInWithEmailLink(auth, location.href)) {
+    const q = new URLSearchParams(location.search);
+    const inv = (() => { try { return JSON.parse(localStorage.getItem('plancia-invito') || 'null'); } catch (e) { return null; } })();
+    const e = (q.get('invito') || (inv && inv.email) || '').trim().toLowerCase();
+    const pulito = new URLSearchParams(); ['invito', 'da', 'p'].forEach(k => { if (q.get(k)) pulito.set(k, q.get(k)); });
+    if (e) {
+      if (P.inviteBusy) P.inviteBusy(true);
+      A.signInWithEmailLink(auth, e, location.href)
+        .then(() => { if (P.inviteBusy) P.inviteBusy(false); })
+        .catch(err => { if (P.inviteError) P.inviteError(msg(err)); });
+    }
+    history.replaceState(null, '', location.pathname + (pulito.toString() ? '?' + pulito : ''));
+  }
+  const ritorno = () => ({ url: location.origin + location.pathname });
+  // con il ritorno alla Plancia; se il dominio non è autorizzato in Firebase, senza
+  const conRitorno = async (fn, ...a) => { try { await fn(...a, ritorno()); } catch (e) { if (e && e.code === 'auth/unauthorized-continue-uri') await fn(...a); else throw e; } };
 
   let utente = null, email = '', ref = null, autore = true;
   let stopUser = null, stopInviti = null;
@@ -191,6 +214,29 @@ async function avvia() {
       const out = []; snap.forEach(d => out.push(Object.assign({ uid: d.id }, d.data()))); return out;
     },
     get user() { return utente ? { email, uid: utente.uid, owner: autore, verified: utente.emailVerified } : null; },
+    message: msg,
+    // accesso dalla schermata dell'invito
+    async signUp(e, pw) { const cred = await A.createUserWithEmailAndPassword(auth, String(e).trim(), pw); try { await conRitorno(A.sendEmailVerification, cred.user); } catch (x) {} },
+    async signIn(e, pw) { await A.signInWithEmailAndPassword(auth, String(e).trim(), pw); },
+    async resetPass(e) { await conRitorno(A.sendPasswordResetEmail, auth, String(e).trim()); },
+    async signOut() { await A.signOut(auth); },
+    async resendVerify() { if (utente) await conRitorno(A.sendEmailVerification, utente); },
+    // dopo la conferma dell'email: si aggiorna il profilo e il permesso, poi si cercano i condivisi
+    async checkVerified() {
+      if (!utente) return false;
+      await utente.reload(); await utente.getIdToken(true);
+      P.syncUser({ email, uid: utente.uid, guest: !autore });
+      if (utente.emailVerified) ascoltaInviti();
+      return utente.emailVerified;
+    },
+    // invito automatico: Firebase manda all'invitato un'email con il link che lo fa entrare
+    async sendInvite(e, titolo) {
+      e = String(e || '').trim().toLowerCase();
+      if (!utente || !autore) throw { code: 'not-owner' };
+      const u = new URL(location.origin + location.pathname);
+      u.searchParams.set('invito', e); u.searchParams.set('da', email); if (titolo) u.searchParams.set('p', titolo);
+      await A.sendSignInLinkToEmail(auth, e, { url: u.toString(), handleCodeInApp: true });
+    },
     async share(pid, nodeId, e, perm) {
       e = String(e || '').trim().toLowerCase();
       if (!utente || !autore) throw { code: 'not-owner' };
@@ -274,6 +320,8 @@ async function avvia() {
     utente = u; email = u ? String(u.email || '').toLowerCase() : ''; ref = null; autore = true;
     P.syncUser(u ? { email, uid: u.uid } : null);
     if (!u) { P.clearGuest(); stato('out'); return; }
+    // conferma dell'email fatta in un'altra scheda: si aggiorna lo stato prima di cercare i condivisi
+    if (!u.emailVerified) u.reload().then(() => u.getIdToken(true)).then(() => { if (u.emailVerified && utente === u) { P.syncUser({ email, uid: u.uid, guest: !autore }); ascoltaInviti(); } }).catch(() => {});
     ref = F.doc(db, 'utenti', u.uid);
     stato('wait', 'Allineamento con il tuo account…');
     let primo = true;

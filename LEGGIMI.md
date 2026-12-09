@@ -215,3 +215,22 @@ L'ordine e la posizione di ambiti, progetti e fasi non sono cambiati.
 Le schermate della presentazione sono nei file promo-apertura.webp, promo-computer.webp e promo-telefono.webp, ricavati dall'app vera con progetti di esempio (nessun dato personale). Vanno caricati su GitHub insieme agli altri file.
 
 Aggiorna Plancia su tutti i tuoi dispositivi: le versioni precedenti non conoscono la condivisione dell'intero progetto.
+
+## Inviti (versione 35)
+
+**Account obbligatorio per chi è invitato.** Il link dell'invito apre Plancia su una schermata che non si può saltare: «Passo 1 di 2» crea l'account (l'email invitata è già inserita, basta scegliere una password di almeno 6 caratteri; chi ha già un account sceglie «Accedi»), «Passo 2 di 2» chiede di confermare l'indirizzo dal link ricevuto e di premere «Ho confermato». Solo dopo si apre la Plancia, con la presentazione. Chi arriva da un invito parte dalla propria Plancia vuota, senza il progetto di esempio e senza il tutorial. Se si entra con un indirizzo diverso da quello invitato, Plancia lo segnala e propone di uscire e rientrare con quello giusto. La schermata obbligatoria vale solo per chi arriva da un invito: chi usa Plancia senza account continua a farlo.
+
+**Condivisi con me.** Ciò che è condiviso con te sta in un riquadro a parte in cima al Tabellone, con il bordo blu, separato dai tuoi progetti. Ogni progetto condiviso indica chi lo ha condiviso e se puoi modificarlo.
+
+**Invio automatico dell'invito.** Nella finestra «Condividi», sotto ogni persona c'è il pulsante «Invia l'invito». Firebase manda a quella persona un'email con un link personale: aprendolo entra direttamente in Plancia con il suo indirizzo, senza scegliere una password e senza dover confermare l'email. Accanto resta «Scrivi tu l'email», che apre la tua app di posta con un messaggio già scritto e i passaggi spiegati uno per uno.
+
+Il piano gratuito di Firebase (Spark) consente al massimo 5 email di questo tipo al giorno per tutto il progetto. Oltre il limite Plancia lo segnala e propone «Scrivi tu l'email». Il testo dell'email automatica lo scrive Firebase e non si può personalizzare: contiene il nome pubblico del progetto e il link.
+
+### Da fare una volta nella console di Firebase (progetto plancia-a4e81)
+
+1. **Authentication → Sign-in method → Email/Password**: attiva anche «Link via email (accesso senza password)» e salva. Senza questo il pulsante «Invia l'invito» risponde che l'accesso non è attivo.
+2. **Authentication → Settings → Authorized domains**: controlla che ci sia `stade98.github.io`; se manca, aggiungilo.
+3. **Authentication → Templates**: imposta la lingua dei modelli su italiano, così anche le email di Firebase arrivano in italiano.
+4. **Impostazioni progetto → Generali → Nome pubblico**: scrivi «Plancia». È il nome che compare nelle email inviate da Firebase.
+
+Le regole di sicurezza non cambiano.
