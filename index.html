@@ -1931,7 +1931,7 @@ body{font-size:15px;letter-spacing:0}
   /* ---------- dati ---------- */
   // invito ricevuto: l'indirizzo arriva con il link dell'email (?invito=...&da=...&p=...)
   const INVKEY='plancia-invito';
-  { const q=new URLSearchParams(location.search); const e=(q.get('invito')||'').trim().toLowerCase(); if(e) store.set(INVKEY, {email:e, da:q.get('da')||'', p:q.get('p')||''}); }
+  { const q=new URLSearchParams(location.search); const e=(q.get('invito')||'').trim().toLowerCase(); if(e) store.set(INVKEY, {email:e, da:q.get('da')||'', p:q.get('p')||'', s:q.get('s')||'', c:q.get('c')||''}); }
   let invPending = store.get(INVKEY, null);
   let projects = store.get(KEY, null);
   const firstRun = projects === null;
@@ -1950,7 +1950,7 @@ body{font-size:15px;letter-spacing:0}
   const collapsed=new Set(ui.collapsed), doneOpen=new Set(ui.doneOpen);
   const settings = Object.assign({lead:1, notif:false, name:'', theme:'auto', focusMin:25, sound:true, foldGroups:true}, store.get(SETKEY, {}));
   // conteggio leggero delle funzioni usate (inviato insieme alle statistiche d'uso, mai i contenuti)
-  const APPV='35';
+  const APPV='36';
   let usage={};
   const bump = k => { usage[k]=(usage[k]||0)+1; };
   const appTitle = () => (prefs.title||'').trim() || 'Plancia';
@@ -3414,7 +3414,7 @@ body{font-size:15px;letter-spacing:0}
       async click(e){
         if(e.target.closest('[data-goacc]')){ closeSheet(); if(cur && !desk()) closeProj(); switchTab('set'); return; }
         const pp=e.target.closest('[data-p]'); if(pp){ $$('#sha-perm [data-p]').forEach(b=>b.setAttribute('aria-pressed', b===pp)); Sound.play('tap'); return; }
-        const iv=e.target.closest('[data-invite]'); if(iv){ const q=projects[pid]; await sendInviteTo(iv.dataset.invite, q.title, true, iv.dataset.perm2, iv.closest('.minv').querySelector('.invstat'), iv); return; }
+        const iv=e.target.closest('[data-invite]'); if(iv){ const q=projects[pid]; await sendInviteTo(pid, '__all', iv.dataset.invite, q.title, true, iv.dataset.perm2, iv.closest('.minv').querySelector('.invstat'), iv); return; }
         const u=e.target.closest('[data-unshare]'); if(u){ try{ await window.PlanciaSync.remove(pid, '__all', u.dataset.unshare); redraw('Persona rimossa: non vede più il progetto.'); }catch(er){ redraw(err(er)); } return; }
         const b=e.target.closest('[data-sh]'); if(!b) return; const f=findNode(projects[pid], b.dataset.sh); if(!f) return; closeSheet(); setTimeout(()=>shareSheet({key:pid, pid, p:projects[pid], node:f.n, sib:f.sib, path:f.path, title:projects[pid].title}), 380);
       },
@@ -3877,7 +3877,7 @@ body{font-size:15px;letter-spacing:0}
       async click(e){
         if(e.target.closest('[data-goacc]')){ closeSheet(); if(cur && !desk()) closeProj(); switchTab('set'); return; }
         const p=e.target.closest('[data-p]'); if(p){ $$('#sh-perm [data-p]').forEach(b=>b.setAttribute('aria-pressed', b===p)); return; }
-        const iv=e.target.closest('[data-invite]'); if(iv){ const x=node(); await sendInviteTo(iv.dataset.invite, x?x.title:'', false, iv.dataset.perm2, iv.closest('.minv').querySelector('.invstat'), iv); return; }
+        const iv=e.target.closest('[data-invite]'); if(iv){ const x=node(); await sendInviteTo(k.pid, k.nid, iv.dataset.invite, x?x.title:'', false, iv.dataset.perm2, iv.closest('.minv').querySelector('.invstat'), iv); return; }
         const u=e.target.closest('[data-unshare]'); if(u){ try{ await window.PlanciaSync.remove(k.pid, k.nid, u.dataset.unshare); redraw('Persona rimossa.'); }catch(er){ redraw(err(er)); } }
       },
       async change(e){ const s=e.target.closest('[data-perm]'); if(!s || !window.PlanciaSync) return; try{ await window.PlanciaSync.setPerm(k.pid, k.nid, s.dataset.perm, s.value); $('#sh-stat').textContent='Permesso aggiornato.'; }catch(er){ $('#sh-stat').textContent=err(er); } },
@@ -4272,6 +4272,11 @@ body{font-size:15px;letter-spacing:0}
     if(!invPending){ el.hidden=true; return; }
     const u=PS() && PS().user, inv=invPending;
     if(u && u.email===inv.email && u.verified){ store.set(INVKEY,null); invPending=null; el.hidden=true; gateMsg=''; render(); return; }
+    // invito con codice personale: chi ha aperto il link non deve confermare l'email
+    if(u && u.email===inv.email && inv.c && inv.s && !inv.tried && PS().confirmInvite){
+      inv.tried=true; store.set(INVKEY,inv); gateBusy=true;
+      PS().confirmInvite(inv.s, inv.c).then(()=>{ gateBusy=false; updateGate(); }).catch(()=>{ gateBusy=false; updateGate(); });
+    }
     const who=inv.da?esc(inv.da):'Qualcuno', what=inv.p?`«${esc(inv.p)}»`:'un progetto';
     let body;
     if(gateBusy) body=`<div class="gspin" aria-hidden="true"></div><p class="gp">Accesso in corso…</p>`;
@@ -4279,7 +4284,7 @@ body{font-size:15px;letter-spacing:0}
         <button class="bigbtn" type="button" data-g="out">Esci ed entra come ${esc(inv.email)}</button><button class="glink" type="button" data-g="drop">Continua come ${esc(u.email)}</button>`;
     else if(u) body=`<span class="gstep">Passo 2 di 2</span><h2>Conferma il tuo indirizzo</h2><p class="gp">Ti abbiamo mandato un’email a <b>${esc(inv.email)}</b>. Aprila e tocca il link di conferma, poi torna qui e premi <b>Ho confermato</b>. Se non la trovi, guarda anche nella posta indesiderata.</p>
         <button class="bigbtn" type="button" data-g="check">Ho confermato</button><button class="glink" type="button" data-g="resend">Invia di nuovo l’email</button>`;
-    else body=`<span class="gstep">Passo 1 di 2</span><h2>${who} ti ha condiviso ${what}</h2><p class="gp">Per vederlo serve un account Plancia con l’indirizzo a cui è arrivato l’invito. ${gateMode==='new'?'Scegli una password: ci vuole un minuto.':'Accedi con la tua password.'} Senza account il progetto non si apre.</p>
+    else body=`<span class="gstep">${inv.c?'Un solo passo':'Passo 1 di 2'}</span><h2>${who} ti ha condiviso ${what}</h2><p class="gp">Per vederlo serve un account Plancia con l’indirizzo a cui è arrivato l’invito. ${gateMode==='new'?'Scegli una password: ci vuole un minuto.':'Accedi con la tua password.'} Senza account il progetto non si apre.</p>
         <form id="gate-form"><input class="field" type="email" id="g-mail" value="${esc(inv.email)}" autocomplete="email" aria-label="Email" required>
         <input class="field" type="password" id="g-pass" placeholder="${gateMode==='new'?'Scegli una password (almeno 6 caratteri)':'Password'}" autocomplete="${gateMode==='new'?'new-password':'current-password'}" aria-label="Password" required minlength="6">
         <button class="bigbtn" type="submit">${gateMode==='new'?'Crea l’account':'Accedi'}</button></form>
@@ -4311,10 +4316,10 @@ body{font-size:15px;letter-spacing:0}
   // inviti automatici: un'email per persona, inviata da Firebase con il link di accesso
   const SENTKEY='plancia-inviti-inviati';
   const sentInfo = mail => { const t=(store.get(SENTKEY,{})||{})[mail]; if(!t) return ''; const d=new Date(t); return 'Invito inviato '+(isoOf(d)===isoOf(new Date())?'oggi':'il '+d.toLocaleDateString('it-IT',{day:'numeric',month:'short'}))+' alle '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}); };
-  async function sendInviteTo(mail, title, whole, perm, statEl, btn){
+  async function sendInviteTo(pid, nid, mail, title, whole, perm, statEl, btn){
     if(!PS()){ statEl.textContent='Serve la connessione a internet.'; return; }
     btn.disabled=true; const lab=btn.textContent; btn.textContent='Invio…';
-    try{ await PS().sendInvite(mail, title); const s=store.get(SENTKEY,{})||{}; s[mail]=Date.now(); store.set(SENTKEY,s); Sound.play('done'); btn.textContent='Inviato'; statEl.innerHTML=`${esc(sentInfo(mail))}. Contiene un link che fa entrare direttamente, senza password.`; }
+    try{ await PS().sendInvite(pid, nid, mail, title, whole, perm); const s=store.get(SENTKEY,{})||{}; s[mail]=Date.now(); store.set(SENTKEY,s); Sound.play('done'); btn.textContent='Inviato'; statEl.innerHTML=`${esc(sentInfo(mail))}. Contiene la presentazione di Plancia e il link personale per entrare.`; }
     catch(er){ btn.disabled=false; btn.textContent=lab; statEl.innerHTML=`${esc(PS().message(er))} <a href="${esc(inviteMail(mail,title,whole,perm))}">Scrivi tu l’email</a>`; }
   }
   const memberRow = (e, perm, title, whole) => `<div class="mrow mrow2"><div class="mtop"><span class="mmail">${esc(e)}</span><select data-perm="${esc(e)}" aria-label="Permesso per ${esc(e)}"><option value="edit" ${perm==='edit'?'selected':''}>Può modificare</option><option value="read" ${perm==='read'?'selected':''}>Solo lettura</option></select><button class="xbtn" type="button" data-unshare="${esc(e)}" aria-label="Rimuovi ${esc(e)}">${I.x}</button></div>

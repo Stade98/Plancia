@@ -13,6 +13,12 @@ service cloud.firestore {
     function amministratore() {
       return collegato() && request.auth.token.email == "stade1998@gmail.com";
     }
+    // Chi apre il link personale di un invito dimostra di ricevere le email a quell'indirizzo:
+    // vale come conferma dell'email, ma solo per quella condivisione.
+    function ammesso(sid) {
+      return verificato()
+        || (collegato() && exists(/databases/$(database)/documents/conferme/$(request.auth.uid + '__' + sid)));
+    }
     // Un ramo condiviso appartiene a chi lo ha creato: il suo identificativo inizia con l'id dell'autore.
     function proprietario(sid) {
       return collegato() && sid.matches(request.auth.uid + '_.*');
@@ -27,13 +33,13 @@ service cloud.firestore {
     // e chi può modificare cambia soltanto le voci, non i permessi.
     match /condivisi/{sid} {
       allow read: if proprietario(sid)
-        || (verificato() && resource != null
+        || (ammesso(sid) && resource != null
             && (request.auth.token.email in resource.data.editors
                 || request.auth.token.email in resource.data.readers));
       allow create: if proprietario(sid) && request.resource.data.owner == request.auth.uid;
       allow delete: if proprietario(sid);
       allow update: if (proprietario(sid) && request.resource.data.owner == request.auth.uid)
-        || (verificato() && request.auth.token.email in resource.data.editors
+        || (ammesso(sid) && request.auth.token.email in resource.data.editors
             && request.resource.data.diff(resource.data).affectedKeys()
                  .hasOnly(['nodes', 'deletedNodes', 'updatedAt', 'log']));
     }
@@ -46,17 +52,32 @@ service cloud.firestore {
 
     // Le immagini delle fasi: chi le carica le gestisce; le legge chi ne conosce l'identificativo (anche chi riceve una condivisione).
     match /immagini/{id} {
-      allow read: if verificato() || (collegato() && resource.data.owner == request.auth.uid);
+      allow read: if collegato();
       allow create: if collegato() && request.resource.data.owner == request.auth.uid;
       allow update, delete: if collegato() && resource.data.owner == request.auth.uid;
     }
 
-    // Gli inviti: ognuno legge solo il proprio; chi condivide può aggiungere o togliere inviti.
+    // Gli inviti: ognuno legge solo il proprio elenco (contiene solo identificativi);
+    // per aprire ogni singola condivisione servono comunque l'email confermata o il link dell'invito.
     match /inviti/{email} {
-      allow read: if verificato() && request.auth.token.email == email;
+      allow read: if collegato() && request.auth.token.email == email;
       allow create, update: if collegato()
         && request.resource.data.keys().hasOnly(['shares', 'da'])
         && request.resource.data.shares is list;
+    }
+
+    // Il codice personale di un invito: lo scrive solo chi ha creato la condivisione, nessuno lo legge.
+    match /codici/{id} {
+      allow create, update: if proprietario(id) && request.resource.data.keys().hasOnly(['code', 't']);
+      allow delete: if proprietario(id);
+    }
+
+    // La conferma di chi ha aperto il link dell'invito: vale solo se il codice coincide.
+    match /conferme/{id} {
+      allow read: if collegato() && id == request.auth.uid + '__' + resource.data.sid;
+      allow create, update: if collegato() && id == request.auth.uid + '__' + request.resource.data.sid
+        && request.resource.data.email == request.auth.token.email
+        && get(/databases/$(database)/documents/codici/$(request.resource.data.sid + '__' + request.auth.token.email)).data.code == request.resource.data.code;
     }
   }
 }

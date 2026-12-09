@@ -234,3 +234,15 @@ Il piano gratuito di Firebase (Spark) consente al massimo 5 email di questo tipo
 4. **Impostazioni progetto → Generali → Nome pubblico**: scrivi «Plancia». È il nome che compare nelle email inviate da Firebase.
 
 Le regole di sicurezza non cambiano.
+
+## Email di invito dal tuo Gmail (versione 36)
+
+«Invia l'invito» non usa più l'email automatica di Firebase. Plancia chiama un piccolo script di Google Apps Script, «Plancia inviti», sull'account stadevan@gmail.com, che spedisce l'invito dal tuo Gmail. Così l'email arriva a qualsiasi indirizzo (Gmail, Yahoo, unifi e gli altri), il mittente si chiama «Plancia» e le risposte arrivano a chi ha condiviso.
+
+L'email contiene: chi ha condiviso cosa e con quale permesso; il pulsante «Apri l'invito»; i passaggi per entrare; una breve presentazione di Plancia con l'animazione del Tabellone e le schermate di computer e telefono (i file promo-email-*.jpg e promo-email-apertura.gif, da caricare su GitHub).
+
+Il link dell'invito è personale: contiene un codice che solo chi riceve l'email conosce. Chi lo apre crea l'account (o accede) e vede subito ciò che gli è stato condiviso, senza dover confermare l'email una seconda volta. Il codice vale solo per quella condivisione. Chi entra senza il link deve invece confermare l'email come prima.
+
+Lo script controlla che la richiesta arrivi da un account Plancia e che la persona invitata compaia davvero in una condivisione creata da chi invia; accetta solo link verso stade98.github.io/Plancia e consente al massimo 30 inviti al giorno per account. Google consente a sua volta agli script di un account Gmail gratuito al massimo 100 destinatari al giorno.
+
+Le regole di sicurezza di Firestore sono cambiate (nuove raccolte «codici» e «conferme», più la raccolta «immagini» che mancava): sono già pubblicate. Il testo aggiornato è in regole-firestore.txt. Il codice dello script è in script-inviti.gs, solo come copia di riferimento.
