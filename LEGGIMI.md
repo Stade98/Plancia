@@ -202,3 +202,9 @@ L'ordine e la posizione di ambiti, progetti e fasi non sono cambiati.
 **Pillola del giorno.** Sotto il riepilogo della settimana compare ogni giorno una voce di Wikipedia in italiano legata a un argomento dei tuoi progetti. L'argomento si prende dai titoli dei progetti e delle fasi ancora aperti; le parole troppo generiche («Bozza», «Revisione», «Esame», «Viaggio» e simili) vengono saltate. La voce viene mostrata solo se il suo titolo ha almeno una parola in comune con l'argomento. Il testo è il riassunto ufficiale della voce, accorciato a due o tre frasi, con il collegamento alla fonte. «Un'altra» passa all'argomento successivo; la crocetta nasconde la pillola fino al giorno dopo. Serve la connessione: senza rete la pillola non compare.
 
 **Apertura.** Le animazioni sono più marcate: il titolo parte molto grande e sfocato, il riepilogo arriva da sinistra, la pillola si ribalta dall'alto, la linea del tempo sale dal basso, gli ambiti arrivano da tre direzioni con una leggera rotazione, le fasi scendono a cascata e anche le voci del menu laterale entrano una dopo l'altra.
+
+## Condivisione (versione 33)
+
+Un progetto senza fasi ora si può condividere: nella finestra «Condividi» compare un campo per il nome della prima fase, che viene creata e condivisa insieme al progetto. Prima il pulsante restava spento, perché la condivisione avviene fase per fase.
+
+Plancia non invia email da sola. Dopo aver condiviso compare il pulsante «Avvisa per email», che apre la tua app di posta con l'invito già scritto: l'indirizzo della Plancia e l'istruzione di accedere con l'email invitata.

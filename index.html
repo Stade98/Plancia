@@ -1806,7 +1806,7 @@ body{font-size:15px;letter-spacing:0}
   const collapsed=new Set(ui.collapsed), doneOpen=new Set(ui.doneOpen);
   const settings = Object.assign({lead:1, notif:false, name:'', theme:'auto', focusMin:25, sound:true, foldGroups:true}, store.get(SETKEY, {}));
   // conteggio leggero delle funzioni usate (inviato insieme alle statistiche d'uso, mai i contenuti)
-  const APPV='32';
+  const APPV='33';
   let usage={};
   const bump = k => { usage[k]=(usage[k]||0)+1; };
   const appTitle = () => (prefs.title||'').trim() || 'Plancia';
@@ -3225,21 +3225,24 @@ body{font-size:15px;letter-spacing:0}
   function shareChooser(pid){
     const p=projects[pid]; if(!p) return;
     const ok = syncUser && !syncUser.guest && window.PlanciaSync;
-    const rows=[]; walk(p.items,(n,path,d)=>{ if(d<2) rows.push([n,d]); });
-    const people=new Set(); walk(p.items,n=>{ if(n.share) Object.keys(n.share.members).forEach(m=>people.add(m)); });
-    const draw = msg => `<div class="shead"><button class="navb" type="button" data-close>Chiudi</button><h3>Condividi</h3><span style="min-width:64px"></span></div>
+    const invite = mail => { const url=location.origin+location.pathname; const sub=`Ti ho condiviso «${p.title}» su Plancia`; const body=`Ciao,\n\nti ho condiviso «${p.title}» su Plancia.\n\nApri ${url} e accedi (o crea un account) con questo indirizzo email: ${mail}. Troverai il progetto in «Condivisi con me».\n`; return `mailto:${mail}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`; };
+    const draw = (msg, mail) => { const q=projects[pid]||p, rows=[]; walk(q.items,(n,path,d)=>{ if(d<2) rows.push([n,d]); });
+      const people=new Set(); walk(q.items,n=>{ if(n.share) Object.keys(n.share.members).forEach(m=>people.add(m)); });
+      return `<div class="shead"><button class="navb" type="button" data-close>Chiudi</button><h3>Condividi</h3><span style="min-width:64px"></span></div>
       <div class="hint" style="text-align:center;margin:-6px 0 14px">${esc(p.title)}</div>
       ${!ok ? `<p class="hint" style="margin:0 4px 14px;font-size:14px">Per condividere serve un account: accedi o creane uno da Impostazioni → Account. Anche chi riceve deve avere un account con la stessa email a cui lo inviti.</p><button class="bigbtn" type="button" data-goacc>Vai all’account</button>` : `
       <div class="flabel">Tutto il progetto</div>
       <form id="shall"><input class="field" type="email" id="sha-mail" placeholder="email@esempio.it" required autocomplete="email" aria-label="Email della persona">
         <div class="chips" id="sha-perm"><button type="button" class="chip" data-p="edit" aria-pressed="true">Può modificare</button><button type="button" class="chip" data-p="read" aria-pressed="false">Solo lettura</button></div>
-        <button class="bigbtn" type="submit" ${p.items.length?'':'disabled'}>Condividi tutto il progetto</button></form>
+        ${q.items.length?'':`<p class="hint" style="margin:10px 4px 6px">Il progetto non ha ancora fasi. Scrivi il nome della prima: verrà creata e condivisa insieme al progetto.</p><input class="field" id="sha-first" placeholder="Nome della prima fase" autocomplete="off" aria-label="Nome della prima fase">`}
+        <button class="bigbtn" type="submit">Condividi tutto il progetto</button></form>
       <span class="stat" id="sha-stat">${esc(msg||'')}</span>
+      ${mail?`<a class="bigbtn" style="display:flex;justify-content:center;text-decoration:none;margin-top:10px;background:var(--accent-soft);color:var(--accent)" href="${esc(invite(mail))}">Avvisa per email</a><p class="hint" style="margin:6px 4px 0">Plancia non invia email da sola: questo pulsante apre la tua app di posta con l’invito già scritto.</p>`:''}
       ${people.size?`<p class="hint" style="margin:8px 4px 0">Già condiviso con: ${[...people].map(esc).join(', ')}</p>`:''}
       <div class="flabel" style="margin-top:18px">Oppure una sola fase</div>
       ${rows.length?`<div class="ilist">${rows.map(([n,d])=>`<button type="button" data-sh="${n.id}" style="padding-left:${14+d*20}px">${n.share?I.users:''}<span style="flex:1">${esc(n.title)}</span>${n.share?`<span class="cap acc">${Object.keys(n.share.members).length}</span>`:''}${I.chev}</button>`).join('')}</div>`:'<p class="hint">Aggiungi prima una fase al progetto.</p>'}
-      <p class="hint" style="margin:6px 4px 0">Chi riceve apre l’indirizzo della Plancia, accede con quella email e trova tutto in «Condivisi con me». Con «Può modificare» spunta, aggiunge e modifica le voci; le modifiche arrivano a tutti.</p>`}`;
-    const redraw = msg => { sheetEl.innerHTML=`<div class="grabber" data-grab></div>`+draw(msg); };
+      <p class="hint" style="margin:6px 4px 0">Chi riceve apre l’indirizzo della Plancia, accede con quella email e trova tutto in «Condivisi con me». Con «Può modificare» spunta, aggiunge e modifica le voci; le modifiche arrivano a tutti.</p>`}`; };
+    const redraw = (msg, mail) => { sheetEl.innerHTML=`<div class="grabber" data-grab></div>`+draw(msg, mail); };
     openSheet(draw(), {
       click(e){
         if(e.target.closest('[data-goacc]')){ closeSheet(); if(cur && !desk()) closeProj(); switchTab('set'); return; }
@@ -3248,11 +3251,13 @@ body{font-size:15px;letter-spacing:0}
       },
       async submit(e){
         e.preventDefault(); const mail=$('#sha-mail').value.trim(), perm=($('#sha-perm [aria-pressed="true"]')||{dataset:{p:'edit'}}).dataset.p;
-        const btn=e.target.querySelector('[type=submit]'); btn.disabled=true; btn.textContent='Condivisione in corso…';
+        const btn=e.target.querySelector('[type=submit]');
+        if(!projects[pid].items.length){ const t=(($('#sha-first')||{}).value||'').trim(); if(!t){ $('#sha-stat').textContent='Scrivi il nome della prima fase.'; $('#sha-first').focus(); return; } mutate(pid, q=>q.items.push(newNode({title:t}))); }
+        btn.disabled=true; btn.textContent='Condivisione in corso…';
         try{
           // ogni fase principale diventa un ramo condiviso con la stessa persona
           for(const n of projects[pid].items.slice()) await window.PlanciaSync.share(pid, n.id, mail, perm);
-          Sound.play('done'); glow(); redraw(`Condiviso con ${mail}: ${projects[pid].items.length} ${projects[pid].items.length===1?'fase':'fasi'}.`);
+          Sound.play('done'); glow(); redraw(`Condiviso con ${mail}: ${projects[pid].items.length} ${projects[pid].items.length===1?'fase':'fasi'}.`, mail);
         }catch(er){ btn.disabled=false; btn.textContent='Condividi tutto il progetto'; $('#sha-stat').textContent = er && er.code==='auth/invalid-email' ? 'L’indirizzo email non è valido.' : 'Non è stato possibile condividere. Riprova.'; }
       }
     });
@@ -3682,7 +3687,8 @@ body{font-size:15px;letter-spacing:0}
   function shareSheet(c){
     const n=c.node; if(!n || c.guest) return; const k={pid:c.pid, nid:n.id};
     const node = () => { const p=projects[k.pid]; const f=p&&findNode(p,k.nid); return f&&f.n; };
-    const draw = msg => { const x=node(); if(!x) return '';
+    const draw = (msg, mail) => { const x=node(); if(!x) return '';
+      const inv = mail ? `mailto:${mail}?subject=${encodeURIComponent('Ti ho condiviso «'+x.title+'» su Plancia')}&body=${encodeURIComponent('Ciao,\n\nti ho condiviso «'+x.title+'» su Plancia.\n\nApri '+location.origin+location.pathname+' e accedi (o crea un account) con questo indirizzo email: '+mail+'. Troverai la voce in «Condivisi con me».\n')}` : '';
       const su=syncUser, ok=su && !su.guest;
       const members = x.share ? Object.entries(x.share.members) : [];
       return `<div class="shead"><span style="min-width:64px"></span><h3>Condividi</h3><button class="navb" type="button" data-close style="font-weight:700">Fine</button></div>
@@ -3693,8 +3699,9 @@ body{font-size:15px;letter-spacing:0}
         <form id="share-form"><input class="field" type="email" id="sh-mail" placeholder="email@esempio.it" aria-label="Email della persona" required autocomplete="email">
           <div class="chips" id="sh-perm"><button type="button" class="chip" data-p="edit" aria-pressed="true">Può modificare</button><button type="button" class="chip" data-p="read" aria-pressed="false">Solo lettura</button></div>
           <button class="bigbtn" type="submit">Invita</button></form>`}
-        <span class="stat" id="sh-stat">${esc(msg||'')}</span>`; };
-    const redraw = msg => { sheetEl.innerHTML=`<div class="grabber" data-grab></div>`+draw(msg); };
+        <span class="stat" id="sh-stat">${esc(msg||'')}</span>
+        ${inv?`<a class="bigbtn" style="display:flex;justify-content:center;text-decoration:none;margin-top:10px;background:var(--accent-soft);color:var(--accent)" href="${esc(inv)}">Avvisa per email</a><p class="hint" style="margin:6px 4px 0">Plancia non invia email da sola: questo pulsante apre la tua app di posta con l’invito già scritto.</p>`:''}`; };
+    const redraw = (msg, mail) => { sheetEl.innerHTML=`<div class="grabber" data-grab></div>`+draw(msg, mail); };
     const err = e => e && e.code==='auth/invalid-email' ? 'L’indirizzo email non è valido.' : 'Non è stato possibile completare l’operazione. Riprova.';
     openSheet(draw(), {
       async click(e){
@@ -3707,7 +3714,7 @@ body{font-size:15px;letter-spacing:0}
         e.preventDefault(); const mail=$('#sh-mail').value, perm=($('#sh-perm [aria-pressed="true"]')||{dataset:{p:'edit'}}).dataset.p;
         if(!window.PlanciaSync){ $('#sh-stat').textContent=err(); return; }
         const btn=e.target.querySelector('[type=submit]'); btn.disabled=true;
-        try{ await window.PlanciaSync.share(k.pid, k.nid, mail, perm); bump('condivisione'); Sound.play('done'); redraw(`Invitato ${mail.trim()}.`); }
+        try{ await window.PlanciaSync.share(k.pid, k.nid, mail, perm); bump('condivisione'); Sound.play('done'); redraw(`Invitato ${mail.trim()}.`, mail.trim()); }
         catch(er){ btn.disabled=false; $('#sh-stat').textContent=err(er); }
       }
     });
