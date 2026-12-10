@@ -246,3 +246,7 @@ Il link dell'invito è personale: contiene un codice che solo chi riceve l'email
 Lo script controlla che la richiesta arrivi da un account Plancia e che la persona invitata compaia davvero in una condivisione creata da chi invia; accetta solo link verso stade98.github.io/Plancia e consente al massimo 30 inviti al giorno per account. Google consente a sua volta agli script di un account Gmail gratuito al massimo 100 destinatari al giorno.
 
 Le regole di sicurezza di Firestore sono cambiate (nuove raccolte «codici» e «conferme», più la raccolta «immagini» che mancava): sono già pubblicate. Il testo aggiornato è in regole-firestore.txt. Il codice dello script è in script-inviti.gs, solo come copia di riferimento.
+
+## Collegamenti nelle note (versione 37)
+
+Gli indirizzi web scritti nelle note dei progetti e delle fasi diventano collegamenti: toccandoli si aprono in una nuova scheda, senza entrare in modifica. Valgono sia gli indirizzi che iniziano con http:// o https:// sia quelli che iniziano con www. La punteggiatura finale (punto, virgola, parentesi) resta fuori dal collegamento. Per modificare la nota si tocca il testo fuori dal collegamento; il testo salvato resta esattamente quello scritto.
