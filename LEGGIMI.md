@@ -263,6 +263,14 @@ Le cartelle condivise hanno un bordo colorato attorno a tutte le fasi, con la sc
 
 Disegno preparato in Subframe (pagina «Cartella condivisa» del progetto Plancia) e riportato nell'app. La cartella o la fase condivisa ha una sola linea di colore sottile, senza alone e senza sfondo. Sopra compare una scritta semplice con i nomi: «Condivisa con Tiziana Lala» per chi condivide, «Condivisa da …» per chi riceve. Sotto ogni voce: «Aggiunta da Tiziana Lala · data cambiata da te · 1 h fa». I nomi si ricavano dalla parte dell'indirizzo email prima della chiocciola. Anche il riquadro «Condivisi con me» sul Tabellone è più sobrio.
 
+## Assegna a… e riepilogo in una riga (versione 48)
+
+**Assegna a….** Nel menu di una voce condivisa (tenendo premuta la voce o dal pulsante con i tre puntini) c'è «Assegna a…». Si apre un foglio con le persone della cartella: ogni riga ha foto, nome e una spunta, e si possono accendere più persone. «Togli tutte le assegnazioni» le azzera. Nelle foto sovrapposte accanto alla voce la prima persona sta sopra, così le iniziali restano leggibili.
+
+**Traguardo sulla linea del tempo.** Il riquadro del traguardo ha un orologio e una linea che va dal giorno in cui la voce è stata creata alla scadenza. Alla prima apertura del progetto l'orologio gira mentre la linea si disegna da sinistra a destra, poi si riempie fino a oggi e l'indicatore cade e rimbalza nel punto in cui sei; il rombo a destra è il traguardo. Le animazioni si ripetono solo alla prima apertura del progetto nella sessione e si disattivano se il telefono chiede di ridurre il movimento. Corretto anche un difetto del numero dei giorni, che mostrava due trattini sopra le cifre.
+
+**Riepilogo della settimana.** In cima al Tabellone diventa una striscia di una riga: «Settimana», voci completate e scadenze, le barrette dei giorni (al computer) e la X per chiuderlo. Toccando la striscia si apre il riepilogo completo; toccandola di nuovo si richiude. Vale su telefono e computer. Vanno caricati `index.html`, `sw.js` e `LEGGIMI.md`.
+
 ## Pillola intera nel riepilogo (versione 47)
 
 Nel riepilogo del giorno la pillola non è più tagliata dopo tre righe: si legge tutta, con l'infografica quando c'è. Il riquadro scorre se il testo è lungo. Vanno caricati `index.html`, `sw.js` e `LEGGIMI.md`.

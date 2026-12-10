@@ -1885,7 +1885,7 @@ body{font-size:15px;letter-spacing:0}
 .gtx span:first-letter{text-transform:uppercase}
 .gnum{display:flex;flex-direction:column;align-items:flex-end;line-height:1}
 .gnum b{font-family:var(--num,var(--mono));font-size:30px;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.gnum span{font-size:11.5px;color:var(--ter);margin-top:3px}
+.gnum>span{font-size:11.5px;color:var(--ter);margin-top:3px}
 .goal.near .gnum b{color:#b87414} .gnum .gtoday{font-family:inherit;font-size:20px;color:var(--accent);font-weight:600}
 
 /* v44: messa a fuoco del progetto */
@@ -1991,7 +1991,7 @@ html.night body{filter:none}
 .apprev .pill{margin:0}
 .linkbtn.red{color:var(--red);align-self:flex-start}
 
-.aestack{display:inline-flex} .aestack .pav{margin-left:-5px;box-shadow:0 0 0 1.5px var(--card)} .aestack .pav:first-child{margin-left:0}
+.aestack{display:inline-flex} .aestack .pav{position:relative;margin-left:-4px;box-shadow:0 0 0 1.5px var(--card)} .aestack .pav:first-child{margin-left:0} .aestack .pav:nth-child(1){z-index:3} .aestack .pav:nth-child(2){z-index:2} .aestack .pav:nth-child(3){z-index:1}
 
 /* v46: rifinitura (contrasto, fuoco da tastiera, superfici del browser) */
 button:focus-visible,a:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -2000,6 +2000,83 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible,[tabindex]:focu
 input,textarea,[contenteditable]{caret-color:var(--accent)}
 .br-day{display:block;font-size:13px;color:var(--ter);margin-bottom:4px}
 .br-day:first-letter{text-transform:uppercase}
+
+/* v48: riepilogo della settimana ridotto a una striscia, si apre toccandola */
+#v-board .weekly.mini.glass,#v-board .weekly.open.glass{display:block;padding:0}
+.weekly .wkbar{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 10px 8px 18px;cursor:pointer;border-radius:inherit;-webkit-tap-highlight-color:transparent}
+.weekly .wkbar .xbtn{position:static;flex:0 0 auto}
+.wkb-t{font-size:14.5px;white-space:nowrap}.wkb-t b{font-weight:600}.wkb-r{color:var(--ter);font-size:13px;margin-left:4px}
+.wkb-n{flex:1;min-width:0;font-size:13.5px;color:var(--sec);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wkb-n b{color:var(--ink);font-weight:600;font-family:var(--num)}
+.wkb-mini{display:flex;align-items:flex-end;gap:2px;height:18px}.wkb-mini i{width:4px;height:100%;border-radius:2px;background:var(--raise);position:relative;overflow:hidden}.wkb-mini i:after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--h)*100%);background:var(--ink);border-radius:2px}
+.wkb-chev{display:grid;place-items:center;width:20px;color:var(--ter);transition:transform .35s var(--ease)}.wkb-chev svg{width:16px;height:16px}
+.weekly.open .wkb-chev{transform:rotate(90deg)}
+.weekly .wkin{padding:4px 22px 18px}
+#v-board .weekly .wkin{display:grid;grid-template-columns:220px 1fr;column-gap:8px;align-items:start}
+@media (max-width:959px){ #v-board .weekly .wkin{grid-template-columns:1fr;row-gap:12px;padding:0 16px 14px} }
+@media (max-width:600px){ .wkb-r,.wkb-mini{display:none} .weekly .wkbar{gap:8px;padding-left:16px} }
+
+#v-board .weekly .wkin h2{display:none}
+#v-board .weekly.mini .wkfull{display:none}
+@media (min-width:601px){ #v-board .weekly .wkin .wkr{display:none} }
+#v-board .weekly .wkbar .xbtn{position:static;right:auto;top:auto}
+.weekly .wkbar,.weekly .wkbar b{color:var(--ink)}
+#v-board.fresh .weekly.open .wkfull{animation:none}
+#v-board .weekly.open .wkin{animation:wkOpen .45s var(--ease)}
+@keyframes wkOpen{from{opacity:0;transform:translateY(-6px)}}
+/* v48: foglio «Assegna a» */
+.aes{display:flex;flex-direction:column;gap:14px;padding-bottom:8px}
+.aelist{display:flex;flex-direction:column;background:var(--raise);border-radius:14px;overflow:hidden}
+.aer{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px;text-align:left;font-size:16px;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.aer+.aer{border-top:1px solid var(--line)}
+.aer .pav{width:34px;height:34px;font-size:12px}
+.aen{flex:1;min-width:0}
+.aeck{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line2);color:transparent;transition:background .2s,border-color .2s,color .2s,transform .35s var(--bounce)}
+.aeck svg{width:14px;height:14px}
+.aer.on .aeck{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.06)}
+.aer.on .aen{font-weight:600}
+.aer:disabled{opacity:.55}
+.aeclear{align-self:center;font-size:14.5px;color:var(--red);padding:8px 12px}
+
+/* v48: traguardo sulla linea del tempo */
+.goal{flex-direction:column;align-items:stretch;gap:10px;padding:14px 16px 12px}
+.ghead{display:flex;align-items:center;gap:12px}
+.gclock{width:34px;height:34px;flex:0 0 auto;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}
+.goal.near .gclock{stroke:#d08a20}
+.gclock .gh-m,.gclock .gh-h{transform-origin:12px 12px}
+.gline{position:relative;height:22px;margin:2px 6px 0}
+.gl-tr,.gl-fi{position:absolute;left:0;top:50%;height:4px;margin-top:-2px;border-radius:2px}
+.gl-tr{right:0;background:var(--raise)}
+.gl-fi{width:calc(var(--p)*100%);background:var(--accent)}
+.goal.near .gl-fi{background:#e8a33a}
+.gl-end{position:absolute;right:-5px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:2.5px;background:var(--ink);transform:rotate(45deg)}
+.gl-now{position:absolute;left:calc(var(--p)*100%);top:50%;width:0;height:0}
+.gl-now i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--accent);box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.goal.near .gl-now i{border-color:#e8a33a}
+.gl-run{position:absolute;left:0;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--accent);opacity:0}
+.gscale{display:flex;justify-content:space-between;margin:0 2px;font-family:var(--mono);font-size:11px;color:var(--ter)}
+/* la sequenza: la linea si disegna con l'orologio che gira, poi si riempie fino a oggi e l'indicatore rimbalza */
+.goal.gfresh .gl-tr{transform-origin:left;animation:glDraw .9s cubic-bezier(.22,1,.36,1) 0.55s backwards}
+.goal.gfresh .gl-run{animation:glRun .9s cubic-bezier(.22,1,.36,1) 0.55s both}
+.goal.gfresh .gclock .gh-m{animation:ghSpin .95s cubic-bezier(.3,0,.2,1) 0.50s}
+.goal.gfresh .gclock .gh-h{animation:ghSpin 2.85s linear 0.50s}
+.goal.gfresh .gl-end{animation:glEnd .5s var(--bounce) 1.35s backwards}
+.goal.gfresh .gl-fi{transform-origin:left;animation:glDraw .7s cubic-bezier(.22,1,.36,1) 1.45s backwards}
+.goal.gfresh .gl-now i{animation:glDrop .95s linear 1.95s backwards}
+.goal.gfresh .gscale{animation:fadeUp .5s ease 1.40s backwards}
+@keyframes glDraw{from{transform:scaleX(0)}}
+@keyframes glRun{0%{left:0;opacity:1}85%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes ghSpin{from{transform:rotate(-360deg)}}
+@keyframes glEnd{from{transform:rotate(45deg) scale(0)}}
+@keyframes glDrop{
+  0%{transform:translateY(-26px) scale(.6);opacity:0;animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  30%{transform:translateY(0) scale(1.12,.86);opacity:1;animation-timing-function:cubic-bezier(0,.55,.45,1)}
+  50%{transform:translateY(-10px) scale(1);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  66%{transform:translateY(0) scale(1.06,.92);animation-timing-function:cubic-bezier(0,.55,.45,1)}
+  80%{transform:translateY(-3px) scale(1);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  90%{transform:translateY(0) scale(1.02,.97)}
+  100%{transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){ .goal.gfresh *{animation:none!important} }
 </style>
 </head>
 <body>
@@ -2398,7 +2475,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
   const collapsed=new Set(ui.collapsed), doneOpen=new Set(ui.doneOpen);
   const settings = Object.assign({lead:1, notif:false, name:'', theme:'auto', focusMin:25, sound:true, foldGroups:true, haptics:true, night:true, season:true}, store.get(SETKEY, {}));
   // conteggio leggero delle funzioni usate (inviato insieme alle statistiche d'uso, mai i contenuti)
-  const APPV='47';
+  const APPV='48';
   let usage={};
   const bump = k => { usage[k]=(usage[k]||0)+1; };
   const appTitle = () => (prefs.title||'').trim() || 'Plancia';
@@ -2807,6 +2884,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
   document.addEventListener('visibilitychange', ()=>{ if(radar && !document.hidden && !radar.raf) radar.raf=requestAnimationFrame(drawRadar); });
   addEventListener('resize', ()=>{ if(radar){ radar.size(); if(!radar.raf) radar.raf=requestAnimationFrame(drawRadar); } });
 
+  let weeklyOpen=false;
   function renderWeekly(){
     const el=$('#weekly');
     const show = showWeekly || (ui.weeklySeen!==weekKey() && !firstRun && Object.keys(projects).length>1);
@@ -2823,11 +2901,12 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
     const last=new Date(b-86400000), mx=Math.max(...perDay);
     const rng = prev.getMonth()===last.getMonth() ? `${prev.getDate()}–${last.getDate()} ${last.toLocaleDateString('it-IT',{month:'long'})}` : `${prev.getDate()} ${prev.toLocaleDateString('it-IT',{month:'short'})} – ${last.getDate()} ${last.toLocaleDateString('it-IT',{month:'short'})}`;
     const rit = `<div class="rit" aria-label="Voci completate giorno per giorno">${perDay.map((n,i)=>`<span class="${mx&&n===mx?'top':''}" style="--h:${mx?n/mx:0};--k:${i}" title="${['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica'][i]}: ${n} ${n===1?'voce':'voci'}"><i></i><small>${'LMMGVSD'[i]}</small></span>`).join('')}</div>`;
-    el.innerHTML=`<section class="weekly glass" aria-label="Riepilogo della settimana">
-      <div class="wkl"><h2>Riepilogo della settimana<button class="xbtn" type="button" id="weekly-close" aria-label="Chiudi">${I.x}</button></h2><small class="wkr">${esc(rng)}</small>${rit}</div>
+    const mini=`<div class="wkbar" role="button" tabindex="0" aria-expanded="${weeklyOpen}" id="weekly-toggle"><span class="wkb-t"><b>Settimana</b> <span class="wkb-r">${esc(rng)}</span></span><span class="wkb-n"><b>${done.length}</b> ${done.length===1?'completata':'completate'} · <b>${due}</b> ${due===1?'scadenza':'scadenze'}</span><span class="wkb-mini" aria-hidden="true">${perDay.map(n=>`<i style="--h:${mx?n/mx:0}"></i>`).join('')}</span><span class="wkb-chev" aria-hidden="true">${I.chev||'›'}</span><button class="xbtn" type="button" id="weekly-close" aria-label="Chiudi">${I.x}</button></div>`;
+    el.innerHTML=`<section class="weekly glass ${weeklyOpen?'open':'mini'}" aria-label="Riepilogo della settimana">${mini}<div class="wkfull"><div class="wkin">
+      <div class="wkl"><h2>Riepilogo della settimana</h2><small class="wkr">${esc(rng)}</small>${rit}</div>
       <div class="nums"><div><span>Voci completate</span><b>${done.length}</b><small>${done.length===before?'come la settimana prima':(done.length>before?(done.length-before)+' in più della settimana prima':(before-done.length)+' in meno della settimana prima')}</small></div><div><span>Progetti conclusi</span><b>${projDone}</b><small>settimana scorsa</small></div><div><span>Scadenze</span><b>${due}</b><small>in questa settimana</small></div>${late?`<div class="late"><span>In ritardo</span><b>${late}</b><small>da recuperare</small></div>`:''}</div>
       ${done.length?`<ul>${done.slice(0,5).map(t=>`<li>${esc(t)}</li>`).join('')}${done.length>5?`<li>e altre ${done.length-5}</li>`:''}</ul>`:''}
-    </section>`;
+    </div></div></section>`;
   }
 
 
@@ -3790,6 +3869,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
     const so=el.closest('[data-sort-group]'); if(so){ const c=so.dataset.sortGroup; prefs.manualGroups=Object.assign({}, prefs.manualGroups, {[c]:!manual(c)}); prefs.u=Date.now(); Sound.play('tap'); save(); render(true); return; }
     const dg=el.closest('[data-done-group]'); if(dg){ toggleSet(doneOpen,dg.dataset.doneGroup); Sound.play(doneOpen.has(dg.dataset.doneGroup)?'open':'close'); saveUi(); render(true); return; }
     if(el.closest('#arch-toggle')){ ui.archiveOpen=!ui.archiveOpen; saveUi(); render(true); return; }
+    if(el.closest('#weekly-toggle') && !el.closest('#weekly-close')){ weeklyOpen=!weeklyOpen; const w=$('#weekly .weekly'); if(w){ w.classList.toggle('open',weeklyOpen); w.classList.toggle('mini',!weeklyOpen); $('#weekly-toggle').setAttribute('aria-expanded',weeklyOpen); } Sound&&Sound.play&&Sound.play('tap'); return; }
     if(el.closest('#weekly-close')){ showWeekly=false; ui.weeklySeen=weekKey(); saveUi(); render(true); return; }
     const mv=el.closest('[data-imove]'); if(mv){ moveSheet(mv.dataset.imove); return; }
     const dl=el.closest('[data-idel]'); if(dl){ const id=dl.dataset.idel; Sound.play('del'); leave(dl.closest('.inote'), ()=>mutate('inbox', p=>{ p.items=p.items.filter(x=>x.id!==id); })); return; }
@@ -3974,7 +4054,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
         {label:'Aggiungi sottofase', icon:I.plus, fn:()=>{ const x=cc(); if(!inProj) openProj(k.key, k.nid); adding.add(k.nid); if(collapsed.has(k.nid)){ collapsed.delete(k.nid); fx.opened.add(k.nid); saveUi(); } render(true); focusLater('nc-'+k.nid); }},
         {label:n.note?'Modifica nota':'Nota', icon:I.note, fn:()=>{ if(!inProj) openProj(k.key, k.nid); noteEdit.add(k.nid); render(true); requestAnimationFrame(()=>{ const el=projEl.querySelector(`[data-nid="${CSS.escape(k.nid)}"] > .sw [data-edit="n-note"]`); if(el) startEdit(el); }); }},
         {label:'Link', icon:I.link, fn:()=>textSheet(cc(),'link')},
-        sidFor(k.key, k.nid) ? {label:'Commenta e rispondi', icon:I.bubble, fn:()=>discSheet(k.key, k.nid)} : {label:'Assegna', icon:I.user, fn:()=>textSheet(cc(),'who')},
+        ...(sidFor(k.key, k.nid) ? [{label:'Assegna a…', icon:I.user, fn:()=>aeSheet(k.key, k.nid)}, {label:'Commenta e rispondi', icon:I.bubble, fn:()=>discSheet(k.key, k.nid)}] : [{label:'Assegna', icon:I.user, fn:()=>textSheet(cc(),'who')}]),
         n.deadline ? {label:n.goal?'Togli dai traguardi':'Traguardo con conto alla rovescia', icon:I.flagc, cls:n.goal?'on':'', fn:()=>{ const x=cc(); doMutate(x, ()=>{ if(x.node.goal) delete x.node.goal; else x.node.goal=true; }, (x.node.goal?'ha tolto il traguardo «':'ha segnato come traguardo «')+x.node.title+'»'); Sound.play(x.node.goal?'tap':'done'); }} : null ],
       [ leaf ? {label:'Concentrazione', icon:I.target, fn:()=>openFocus(cc())} : null,
         n.deadline ? {label:'Al calendario', icon:I.bell, fn:()=>{ const x=cc(); downloadICS([{id:x.node.id, d:x.node.deadline, s:x.node.start, time:x.node.allDay?'':x.node.time, te:x.node.allDay?'':x.node.endTime, t:x.node.title, path:[x.title,...x.path.map(y=>y.title)].join(' › ')}], `scadenza-${slug(x.node.title)}.ics`); }} : null,
@@ -5098,6 +5178,10 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
 
   /* --- novità: alla prima apertura dopo un aggiornamento, cosa è cambiato --- */
   const NOVITA = [
+    { v:'48', items:[
+      ['user','Assegna a…','Nel menu di una voce condivisa c’è «Assegna a…»: si apre un foglio con le persone della cartella, una spunta per ciascuna. Le foto sovrapposte non coprono più le iniziali.'],
+      ['star','Traguardo sulla linea del tempo','Il conto alla rovescia ora è una linea: l’orologio la percorre da sinistra a destra, poi l’indicatore di oggi cade e rimbalza al punto in cui sei.'],
+      ['sun','Riepilogo della settimana in una riga','In cima al Tabellone resta una striscia con voci completate e scadenze; toccandola si apre il riepilogo completo. Il Tabellone si raggiunge subito.'] ] },
     { v:'47', items:[
       ['star','La pillola intera nel riepilogo','Nel riepilogo del giorno la pillola si legge per intero, con la sua infografica quando c’è.'] ] },
     { v:'46', items:[
@@ -5162,13 +5246,19 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
   /* --- traguardi: conto alla rovescia sulle scadenze che contano --- */
   function goals(p){ const out=[]; walk(p.items, n=>{ if(n.goal && n.deadline && !isDone(n) && daysTo(n.deadline)>=0) out.push(n); }); return out.sort((a,b)=>a.deadline.localeCompare(b.deadline)); }
   function goalChip(p){ const g=goals(p)[0]; if(!g) return ''; const d=daysTo(g.deadline); return `<span class="gchip ${d===0?'today':d<=3?'near':''}" title="Traguardo: ${esc(g.title)}">${I.flagc}${d===0?'oggi':d+' g'}</span>`; }
+  // traguardo: un orologio corre lungo la linea del tempo da sinistra a destra, poi l'indicatore «oggi» cade e rimbalza al punto in cui siamo
+  const goalSeen=new Set();
   function goalBanner(p){
     const gs=goals(p); if(!gs.length) return '';
-    return `<div class="goals">${gs.slice(0,2).map((g,i)=>{ const d=daysTo(g.deadline), start=g.ba||p.createdAt||Date.now(), tot=Math.max(1,(new Date(g.deadline+'T00:00:00')-new Date(start))/864e5), fr=Math.max(0,Math.min(1,d/tot));
-      const C=2*Math.PI*22;
-      return `<div class="goal ${d===0?'today':d<=3?'near':''}" style="--i:${i}"><svg class="gring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" class="gr-bg"/><circle cx="26" cy="26" r="22" class="gr-fg" style="stroke-dasharray:${C.toFixed(1)}px;--off:${(C*(1-fr)).toFixed(1)}px"/></svg>
-        <div class="gtx"><small>Traguardo</small><b>${esc(g.title)}</b><span>${esc(new Date(g.deadline+'T00:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}</span></div>
-        <div class="gnum">${d===0?'<b class="gtoday">Oggi</b>':`<b data-roll="${d}">${d}</b><span>${d===1?'giorno':'giorni'}</span>`}</div></div>`; }).join('')}</div>`;
+    const fmt=t=>new Date(t).toLocaleDateString('it-IT',{day:'numeric',month:'short'});
+    return `<div class="goals">${gs.slice(0,2).map((g,i)=>{ const d=daysTo(g.deadline), end=new Date(g.deadline+'T00:00:00').getTime(), start=Math.min(g.ba||p.createdAt||Date.now(), today().getTime()), tot=Math.max(1,(end-start)/864e5), el=Math.max(0,Math.min(1,1-d/tot));
+      const k=(p.id||'')+'|'+g.id, fresh=!goalSeen.has(k); goalSeen.add(k);
+      return `<div class="goal ${fresh?'gfresh':''} ${d===0?'today':d<=3?'near':''}" style="--i:${i};--p:${el.toFixed(3)}">
+        <div class="ghead"><svg class="gclock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="gh-m" d="M12 12V6.5"/><path class="gh-h" d="M12 12h3.5"/></svg>
+        <div class="gtx"><small>Traguardo</small><b>${esc(g.title)}</b><span>${esc(new Date(end).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}</span></div>
+        <div class="gnum">${d===0?'<b class="gtoday">Oggi</b>':`<b data-roll="${d}">${d}</b><span>${d===1?'giorno':'giorni'}</span>`}</div></div>
+        <div class="gline" role="img" aria-label="${esc(`Trascorso il ${Math.round(el*100)}% del tempo fino al traguardo`)}"><span class="gl-tr"></span><span class="gl-fi"></span><span class="gl-run" aria-hidden="true"></span><span class="gl-end" aria-hidden="true"></span><span class="gl-now" aria-hidden="true"><i></i></span></div>
+        <div class="gscale"><small>${esc(fmt(start))}</small><small>${d===0?'oggi':esc(fmt(end))}</small></div></div>`; }).join('')}</div>`;
   }
 
   /* --- cartelle condivise: commenti, risposte rapide, assegnazione, presenza, cronologia, QR --- */
@@ -5251,6 +5341,33 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
       input(e){ if(e.target.id==='cm-x'){ const t=e.target; t.style.height='auto'; t.style.height=Math.min(140,t.scrollHeight)+'px'; } },
       keydown(e){ if(e.target.id==='cm-x' && e.key==='Enter' && !e.shiftKey){ e.preventDefault(); send(); } }
     }, ()=>{ discOpen=null; });
+  }
+  // assegnazione rapida: solo le persone della cartella, una spunta per ciascuna
+  function aeSheet(key, nid){
+    const sid=sidFor(key, nid); if(!sid) return;
+    const isG=key.startsWith('g:'), canEdit = !isG || (guest[sid] && guest[sid].meta.perm==='edit');
+    const fold=folders().find(f=>f.sid===sid); const people=fold?fold.people:[meMail()];
+    const draw=()=>{
+      const p=getP(key), f=p&&findNode(p,nid); if(!f) return '<p class="hint">La voce non c’è più.</p>';
+      const cur=aeList(f.n), me=meMail();
+      return `<div class="shead"><span></span><h3>Assegna a</h3><button class="navb strong" type="button" data-close>Fine</button></div>
+      <div class="aes">
+        <div class="dsc-t">${esc(f.n.title)}<small>${esc(fold?fold.title:'')}</small></div>
+        <div class="aelist" role="group" aria-label="Persone">${people.map(e=>{ const on=cur.includes(e); return `<button type="button" class="aer ${on?'on':''}" data-ae="${esc(e)}" aria-pressed="${on}" ${canEdit?'':'disabled'}>${avatar(e)}<span class="aen">${esc(lc(e)===me?'Tu':personName(e,true))}</span><span class="aeck" aria-hidden="true">${I.check}</span></button>`; }).join('')}</div>
+        ${canEdit?(cur.length?'<button type="button" class="aeclear" data-ae="">Togli tutte le assegnazioni</button>':''):'<p class="hint">Puoi solo leggere questa cartella.</p>'}
+      </div>`;
+    };
+    openSheet(draw(), {
+      click(e){
+        const ab=e.target.closest('[data-ae]'); if(!ab || ab.disabled) return;
+        const v=ab.dataset.ae, p=getP(key), f=p&&findNode(p,nid); if(!f) return;
+        const c={guest:isG, sid:isG?sid:null, pid:isG?null:key};
+        const cur=aeList(f.n), on=v && !cur.includes(v), next = !v ? [] : on ? [...cur, v] : cur.filter(x=>x!==v);
+        doMutate(c, ()=>{ if(next.length) f.n.ae=next.join(','); else delete f.n.ae; }, on?'ha assegnato «'+f.n.title+'» a '+personName(v,false,true):'ha cambiato l’assegnazione di «'+f.n.title+'»');
+        Sound.play('pick');
+        setTimeout(()=>{ sheetEl.innerHTML='<div class="grabber" data-grab></div>'+draw(); }, 30);
+      }
+    });
   }
   // cronologia della cartella, giorno per giorno
   function histSheet(sid){
