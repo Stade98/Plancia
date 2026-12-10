@@ -44,6 +44,36 @@ service cloud.firestore {
                  .hasOnly(['nodes', 'deletedNodes', 'updatedAt', 'log']));
     }
 
+    // Chi fa parte di una cartella condivisa: l'autore, chi può modificare e chi può solo leggere.
+    function membro(sid) {
+      return proprietario(sid)
+        || (ammesso(sid) && (request.auth.token.email in get(/databases/$(database)/documents/condivisi/$(sid)).data.editors
+            || request.auth.token.email in get(/databases/$(database)/documents/condivisi/$(sid)).data.readers));
+    }
+    // Commenti e risposte rapide sulle voci: li vedono i membri, ognuno scrive e cancella solo i propri.
+    match /condivisi/{sid}/attivita/{id} {
+      allow read: if membro(sid);
+      allow create, update: if membro(sid) && request.resource.data.e == request.auth.token.email
+        && request.resource.data.keys().hasOnly(['n', 'k', 'x', 'r', 'e', 't'])
+        && request.resource.data.n is string && request.resource.data.n.size() <= 80
+        && (!('x' in request.resource.data) || (request.resource.data.x is string && request.resource.data.x.size() <= 600))
+        && (!('r' in request.resource.data) || (request.resource.data.r is string && request.resource.data.r.size() <= 30));
+      allow delete: if membro(sid) && resource.data.e == request.auth.token.email;
+    }
+    // Chi è dentro adesso: ognuno segna solo la propria presenza.
+    match /condivisi/{sid}/presenza/{uid} {
+      allow read: if membro(sid);
+      allow write: if membro(sid) && request.auth.uid == uid
+        && (request.resource == null || (request.resource.data.keys().hasOnly(['e', 't']) && request.resource.data.e == request.auth.token.email));
+    }
+
+    // Pillole del giorno: le leggono tutti gli account, le scrive solo l'amministratore.
+    match /pillole/{id} {
+      allow read: if collegato();
+      allow write: if amministratore()
+        && (request.resource == null || request.resource.data.img.size() <= 300000);
+    }
+
     // Statistiche d'uso: ognuno scrive solo le proprie, solo l'amministratore le legge tutte.
     match /statistiche/{uid} {
       allow read: if amministratore() || (collegato() && request.auth.uid == uid);

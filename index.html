@@ -21,7 +21,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Fragment+Mono&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Fragment+Mono&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,sans-serif;
@@ -1784,6 +1784,210 @@ body{font-size:15px;letter-spacing:0}
 .toast.k-isl .txt{display:flex;flex-direction:column;-webkit-line-clamp:unset}
 .toast.k-isl .txt b{font-weight:500;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .toast.k-isl small{font-size:12px;color:rgba(255,255,255,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* v44: ciò che è condiviso ha il contorno anche nel Tabellone */
+.prow.shrow{margin:10px -10px;padding:10px 10px 10px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line2));border-radius:16px;background:color-mix(in srgb,var(--accent) 3%,var(--card))}
+.prow.shrow+.prow{border-top:0}
+.shtag{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:12px;color:var(--accent);font-weight:500;min-width:0}
+.shtag>svg{width:14px;height:14px;flex:0 0 auto}
+.shtag>span:first-of-type{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shtag-av{display:flex;flex:0 0 auto}
+.shtag-av .pav{width:20px;height:20px;font-size:8.5px;border:2px solid var(--card);margin-left:-6px}
+.shtag-av .pav:first-child{margin-left:0}
+.tsh-open{margin:4px 0 4px calc(var(--d)*18px);padding:8px 6px 6px;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line2));border-radius:14px;background:color-mix(in srgb,var(--accent) 3%,var(--card))}
+.tsh-open .shtag{margin:0 4px 4px}
+.tsh-open>.tn{padding-left:calc((var(--d) - var(--d0,0))*18px + 4px)}
+
+/* v44: cartelle condivise */
+.pav.xs{width:16px;height:16px;font-size:7px;border-width:0}
+.pchip{position:relative}
+.pchip.here .pav,.shav.here .pav{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px #34c759}
+.pchip small{font-size:11px;color:#2f9e4f;font-weight:500;margin-left:-2px}
+.shav{display:inline-flex;border-radius:50%;margin-left:-6px} .shav:first-child{margin-left:0}
+.shav .pav{margin-left:0!important}
+.shbar-top .shbar-hist{display:grid;place-items:center;width:28px;height:28px;margin:-6px -6px -6px 2px;border-radius:50%;color:var(--sec);transition:background .2s,transform .35s var(--bounce)}
+.shbar-hist:hover{background:var(--raise)} .shbar-hist:active{transform:scale(.9)} .shbar-hist svg{width:16px;height:16px}
+.cap.aecap{gap:5px;padding-left:3px}
+.rxl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rx{--rc:var(--sec);display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 4px;border-radius:12px;font-size:12px;color:color-mix(in srgb,var(--rc) 85%,var(--ink));background:color-mix(in srgb,var(--rc) 11%,transparent);border:1px solid color-mix(in srgb,var(--rc) 22%,transparent);animation:rowPop .45s var(--springy) backwards}
+.rx b{font-weight:600;color:var(--ink)}
+.rx.more{padding:0 8px;color:var(--ter)}
+.rx-letto{--rc:#8a8f98}.rx-lavoro{--rc:#2a6fdb}.rx-penso{--rc:#7d5ba6}.rx-discutere{--rc:#c08a2e}.rx-rivedere{--rc:#d4693a}.rx-ok{--rc:#2f9e4f}.rx-no{--rc:#a0565e}
+.discb{display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 6px;border-radius:14px;color:var(--ter);font-size:12px;font-family:var(--mono);align-self:flex-start;margin-top:1px;transition:background .2s,opacity .2s,transform .35s var(--bounce)}
+.discb svg{width:16px;height:16px}
+.discb.has{color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.discb:active{transform:scale(.9)}
+.discb.ghost{opacity:0}
+.row:hover .discb.ghost,.discb.ghost:focus-visible{opacity:.7}
+@media (hover:none){ .discb.ghost{display:none} }
+.dsc{display:flex;flex-direction:column;gap:20px;padding:2px 2px 8px}
+.dsc-t{font-size:17px;font-weight:600;line-height:1.3}
+.dsc-t small{display:block;font-size:12.5px;font-weight:400;color:var(--ter);margin-top:2px}
+.dsc-sec h4{margin:0 0 10px;font-size:12px;font-weight:600;color:var(--ter);letter-spacing:.01em}
+.dsc-sec h4 span{font-family:var(--mono);font-weight:400}
+.rxpick{display:flex;flex-wrap:wrap;gap:8px}
+.rxpick .rx{height:34px;padding:0 14px;font-size:13.5px;border-radius:17px;background:transparent;border-color:var(--line2);color:var(--sec);transition:background .25s,border-color .25s,color .25s,transform .4s var(--bounce)}
+.rxpick .rx:active{transform:scale(.94)}
+.rxpick .rx.on{background:color-mix(in srgb,var(--rc) 14%,transparent);border-color:color-mix(in srgb,var(--rc) 45%,transparent);color:color-mix(in srgb,var(--rc) 80%,var(--ink));font-weight:600;animation:rxOn .5s var(--springy)}
+@keyframes rxOn{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:none}}
+.dsc-h{margin-top:12px}
+.aepick{display:flex;flex-wrap:wrap;gap:8px}
+.aep{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px 0 5px;border-radius:18px;border:1px solid var(--line2);font-size:13.5px;color:var(--ink);transition:background .25s,border-color .25s,transform .4s var(--bounce)}
+.aep .pav{width:26px;height:26px;font-size:10px}
+.aep.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent);font-weight:600}
+.aep.none{padding:0 14px;color:var(--sec)}
+.aep:disabled{opacity:.55}
+.cmlist{display:flex;flex-direction:column;gap:14px;margin-bottom:14px}
+.cm{display:flex;gap:10px;align-items:flex-start;animation:rowPop .45s var(--springy) backwards}
+.cm .pav{width:28px;height:28px;font-size:10px;flex:0 0 auto}
+.cmb{flex:1;min-width:0}
+.cmh{display:flex;align-items:baseline;gap:8px;font-size:13px}
+.cmh b{font-weight:600}
+.cmh span{font-family:var(--mono);font-size:11px;color:var(--ter)}
+.cmdel{margin-left:auto;font-size:12px;color:var(--ter)}
+.cmdel:hover{color:var(--red)}
+.cmb p{margin:3px 0 0;font-size:14.5px;line-height:1.45;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.cmnew{display:flex;align-items:flex-end;gap:8px;padding:6px 6px 6px 14px;border:1px solid var(--line2);border-radius:20px;background:var(--card)}
+.cmnew textarea{flex:1;border:0;outline:0;resize:none;background:none;font:inherit;font-size:15px;line-height:1.4;padding:6px 0;color:var(--ink);max-height:140px}
+.cmsend{flex:0 0 auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);transition:transform .35s var(--bounce)}
+.cmsend:active{transform:scale(.88)} .cmsend svg{width:16px;height:16px}
+.hist{display:flex;flex-direction:column;gap:4px;padding-bottom:8px}
+.hday{margin:14px 0 6px;font-size:12px;font-weight:600;color:var(--ter);text-transform:none}
+.hday:first-letter{text-transform:uppercase}
+.hlist{margin:0}
+.hlist .wh{text-align:left;width:100%;padding:5px 0;border-radius:8px;animation:rowPop .4s var(--springy) backwards;animation-delay:calc(var(--i)*25ms)}
+.hlist .wh:hover{background:var(--raise)}
+.invqr{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border-radius:15px;border:1px solid var(--line2);font-size:13px;color:var(--ink)}
+.invqr svg{width:15px;height:15px}
+.qrimg{align-self:center;width:min(240px,70vw);aspect-ratio:1;padding:16px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--line2);display:grid;place-items:center;animation:welIn .7s var(--springy)}
+.qrimg svg{width:100%;height:100%;display:block}
+.qrimg svg path,.qrimg svg rect{shape-rendering:crispEdges}
+.qr-wait{font-size:13px;color:#888;text-align:center}
+.qr-p{margin:0;font-size:13.5px;line-height:1.5;color:var(--sec);text-align:center}
+/* traguardi */
+.gchip{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 7px;margin-left:6px;border-radius:10px;font-family:var(--mono);font-size:11px;color:var(--sec);background:var(--raise);vertical-align:middle}
+.gchip svg{width:11px;height:11px}
+.gchip.near{color:#a86a12;background:color-mix(in srgb,#e8a33a 15%,transparent)}
+.gchip.today{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.goals{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.goal{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:18px;background:var(--card);border:1px solid var(--line2);animation:rowPop .7s var(--springy) backwards;animation-delay:calc(.15s + var(--i)*.08s)}
+.gring{width:46px;height:46px;flex:0 0 auto;transform:rotate(-90deg)}
+.gr-bg{fill:none;stroke:var(--line2);stroke-width:3}
+.gr-fg{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dashoffset:var(--off);animation:gringIn 1.2s cubic-bezier(.22,1,.36,1) .2s backwards}
+@keyframes gringIn{from{stroke-dashoffset:138.2px}}
+.goal.near .gr-fg{stroke:#e8a33a} .goal.today .gr-fg{stroke:var(--accent)}
+.gtx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.gtx small{font-size:11.5px;color:var(--ter);font-weight:500}
+.gtx b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gtx span{font-size:12.5px;color:var(--sec)}
+.gtx span:first-letter{text-transform:uppercase}
+.gnum{display:flex;flex-direction:column;align-items:flex-end;line-height:1}
+.gnum b{font-family:var(--num,var(--mono));font-size:30px;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.gnum span{font-size:11.5px;color:var(--ter);margin-top:3px}
+.goal.near .gnum b{color:#b87414} .gnum .gtoday{font-family:inherit;font-size:20px;color:var(--accent);font-weight:600}
+
+/* v44: messa a fuoco del progetto */
+.proj.focusin{transform-origin:var(--ox) var(--oy);animation:projFocus .72s cubic-bezier(.2,1.12,.32,1) both}
+.proj.focusout{transform-origin:var(--ox) var(--oy);animation:projUnfocus .46s cubic-bezier(.5,0,.75,.2) both;visibility:visible}
+@keyframes projFocus{0%{transform:scale(.18);opacity:0;border-radius:44px;filter:blur(6px)}35%{opacity:1;filter:none}100%{transform:none;opacity:1}}
+@keyframes projUnfocus{0%{transform:none;opacity:1}100%{transform:scale(.2);opacity:0;border-radius:44px;filter:blur(4px)}}
+#app{transition:transform .6s cubic-bezier(.2,.9,.3,1),filter .6s ease}
+@media (max-width:959px){ body.recede #app{transform:scale(.93);filter:blur(7px) brightness(.97);transform-origin:50% 30%} .proj.focusin,.proj.focusout{border-radius:inherit;overflow:hidden} }
+@media (min-width:960px){ body.recede #v-board .group,body.recede #v-oggi .osec,body.recede #v-cal .glass{transition:filter .5s ease,opacity .5s ease} }
+@media (prefers-reduced-motion:reduce){ .proj.focusin,.proj.focusout{animation:none} body.recede #app{transform:none;filter:none} }
+
+/* v44: icone degli ambiti */
+.aico{display:grid;place-items:center;width:22px;height:22px;flex:0 0 auto;color:var(--ac,var(--sec))}
+.aico svg{width:20px;height:20px;stroke-width:1.6}
+.side .nv .aico{width:18px;height:18px;margin:0 2px}
+.side .nv .aico svg{width:17px;height:17px}
+#v-board.fresh .group .aico{animation:aicoIn .8s var(--springy) backwards;animation-delay:calc(var(--d0) + 620ms + min(var(--i,0),8)*90ms)}
+@keyframes aicoIn{0%{transform:scale(.3) rotate(-25deg);opacity:0}60%{transform:scale(1.15) rotate(4deg);opacity:1}100%{transform:none}}
+
+/* v44: cifre */
+:root{--num:"Geist","Instrument Sans",-apple-system,system-ui,sans-serif;--mono:"Geist Mono","Fragment Mono",ui-monospace,"SF Mono",Menlo,monospace}
+.pt .pc,.gsl .pc,.bigline .pc,.tpc,.side .nv .n,.nums b,.dvtile b,.gnum b,.br-sum b,.cnt{font-family:var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.bigline .pc{font-weight:600}
+.odo{display:inline-block;height:1.2em;line-height:1.2em;overflow:hidden;vertical-align:top}
+.odo-s{display:flex;flex-direction:column;transform:translateY(calc(var(--d) * -1.2em));transition:transform 1.05s cubic-bezier(.18,1.15,.3,1)}
+.odo-s i{display:block;height:1.2em;font-style:normal;text-align:center}
+.odo-u{display:inline-block;vertical-align:top}
+
+/* v44: notte e stagioni */
+html.night::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:#ff9a3c;mix-blend-mode:multiply;opacity:calc(var(--night,0) * .13);transition:opacity 4s ease}
+html.night body{filter:none}
+.season{position:fixed;inset:0;width:100vw;height:100vh;z-index:55;pointer-events:none}
+.srow-sub{display:block;font-size:12px;color:var(--ter);font-weight:400;margin-top:1px}
+
+/* v44: il tuo anno */
+.br-year{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;padding:14px 16px;border-radius:16px;text-align:left;color:#fff;background:linear-gradient(135deg,#1f2430,#3a4256);animation:rowPop .6s var(--springy) backwards;animation-delay:calc(.12s + var(--i)*.06s)}
+.br-year span{flex:1;font-size:15px;font-weight:600} .br-year small{order:3;width:100%;font-size:12.5px;color:rgba(255,255,255,.7)} .br-year svg{width:16px;height:16px;opacity:.7}
+.year{position:fixed;inset:0;z-index:98;background:var(--bg);display:flex;flex-direction:column;padding:calc(var(--safe-t) + 12px) 22px calc(var(--safe-b) + 22px);animation:welFade .35s var(--ease)}
+.year.out{opacity:0;transition:opacity .3s}
+.ytop{display:flex;align-items:center;gap:14px}
+.ydots{flex:1;display:flex;gap:5px}
+.ydots i{flex:1;height:3px;border-radius:2px;background:var(--line2);overflow:hidden;cursor:pointer}
+.ydots i b{display:block;height:100%;width:0;background:var(--ink)}
+.ydots i.done b{width:100%} .ydots i.now b{animation:ydot 5.6s linear forwards}
+@keyframes ydot{to{width:100%}}
+.yx{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--sec)} .yx svg{width:18px;height:18px}
+.ystage{flex:1;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-user-select:none;user-select:none}
+.yslide{width:min(100%,560px);display:flex;flex-direction:column;gap:18px;animation:yIn .8s cubic-bezier(.2,1.1,.3,1) both}
+@keyframes yIn{from{opacity:0;transform:translateY(40px) scale(.96);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.yk{font-family:var(--mono);font-size:13px;color:var(--ac,var(--accent));letter-spacing:.01em}
+.yh{margin:0;font-size:clamp(36px,9vw,64px);font-weight:500;letter-spacing:-.035em;line-height:1.02;color:var(--ink)}
+.yh.cap1:first-letter{text-transform:uppercase}
+.ybig{font-family:var(--num);font-size:clamp(96px,30vw,190px);font-weight:500;letter-spacing:-.05em;line-height:.95;color:var(--ac,var(--accent));font-variant-numeric:tabular-nums}
+.ybig .odo,.ybig .odo-s i{height:1em;line-height:1em} .ybig .odo-s{transform:translateY(calc(var(--d) * -1em));transition-duration:1.6s}
+.yp{margin:0;font-size:17px;line-height:1.45;color:var(--sec);max-width:30em}
+.ybars{display:flex;align-items:flex-end;gap:6px;height:120px}
+.ybars i{flex:1;height:var(--h);min-height:3px;border-radius:4px;background:var(--line2);transform-origin:bottom;animation:ybar .9s cubic-bezier(.2,1.2,.3,1) backwards;animation-delay:calc(.2s + var(--k)*45ms)}
+.ybars i.top{background:var(--accent)}
+@keyframes ybar{from{transform:scaleY(0)}}
+.ycat{display:flex;align-items:center;gap:14px;color:var(--ac)} .ycat .aico{width:48px;height:48px} .ycat .aico svg{width:44px;height:44px}
+.yppl{display:flex;gap:18px;flex-wrap:wrap}
+.yppl span{display:flex;flex-direction:column;align-items:center;gap:8px;animation:rowPop .7s var(--springy) backwards;animation-delay:calc(.2s + var(--k)*90ms)}
+.yppl .pav{width:64px;height:64px;font-size:22px}
+.yppl small{font-size:13px;color:var(--sec)}
+.ybtns{display:flex;gap:10px;margin-top:10px}
+.ysave{height:48px;padding:0 22px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px}
+.yclose2{height:48px;padding:0 18px;border-radius:14px;color:var(--sec);font-size:15px}
+
+/* v44: pillole scelte e infografiche */
+.pill.cur{--ac:var(--accent)}
+.pill.cur.t-frase h3{font-size:20px;letter-spacing:-.015em}
+.pill.cur.t-frase p{font-size:15.5px;color:var(--ink);line-height:1.55}
+.pfig{margin:6px 0 12px;padding:14px 14px 10px;border-radius:14px;background:var(--raise);max-width:520px}
+.pfig svg{display:block;width:100%;height:auto;overflow:visible}
+.pfig img{display:block;width:100%;height:auto;border-radius:8px}
+.pfonte{font-size:12.5px;color:var(--ter);min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pfonte a{color:var(--sec)}
+.br-src{display:block;margin-top:6px;font-size:11.5px;color:var(--ter)}
+.ig-l{stroke:var(--line2);stroke-width:2}
+.ig-al{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.ig-d{fill:var(--card);stroke:var(--sec);stroke-width:1.6}
+.ig-a{fill:var(--accent);stroke:var(--card);stroke-width:2}
+.ig-t{font:500 10.5px var(--font);fill:var(--sec)} .ig-t.b{font-weight:600;fill:var(--ink)}
+.ig-t2{font:400 10px var(--font);fill:var(--ter)}
+.ig-y{font-family:var(--mono);fill:var(--ink)}
+.ig-big{font:500 22px var(--num);fill:var(--ink);letter-spacing:-.02em} .ig-big.l{font-size:26px}
+.ig-ring{fill:none;stroke:var(--line2);stroke-width:5}
+.ig-arc{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round}
+.ig-box{fill:var(--card);stroke:var(--line2)}
+.ig-bar.r{fill:#d4693a} .ig-bar.g{fill:#2f9e4f}
+
+.apills .pillbtn svg{width:15px;height:15px;margin-right:4px;vertical-align:-2px}
+.aplist{display:flex;flex-direction:column}
+.aprow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);text-align:left;width:100%}
+.aprow:first-child{border-top:0} .aprow.off{opacity:.55}
+.aprow .apt{flex:1;min-width:0;font-size:14.5px;color:var(--ink)} .aprow .apt small{display:block;font-size:12px;color:var(--ter)}
+.aprow svg{width:14px;height:14px;color:var(--ter)}
+.apf{display:flex;flex-direction:column;gap:12px;padding-bottom:10px}
+.apf textarea.field{resize:vertical;min-height:110px;line-height:1.45;font:inherit;font-size:15px}
+.apcount{align-self:flex-end;margin-top:-8px;font-family:var(--mono);font-size:11px;color:var(--ter)}
+.apimg{display:flex;align-items:center;gap:12px}
+.apprev .pill{margin:0}
+.linkbtn.red{color:var(--red);align-self:flex-start}
 </style>
 </head>
 <body>
@@ -1848,6 +2052,7 @@ body{font-size:15px;letter-spacing:0}
 
   <section class="view" id="v-admin" aria-label="Amministrazione" hidden>
     <div class="large"><div><small style="text-transform:none">Solo per te</small><h1>Amministrazione</h1></div><button type="button" class="pillbtn" id="adm-refresh">Aggiorna</button></div>
+    <div id="adm-pills"></div>
     <div id="adm-body" class="view"></div>
   </section>
 
@@ -1902,6 +2107,9 @@ body{font-size:15px;letter-spacing:0}
         <div class="srow" style="flex-wrap:wrap;row-gap:10px"><span class="lab">Colore</span><div class="swatches" id="set-accent"></div></div>
         <label class="srow"><span class="lab">Ambiti richiudibili nel Tabellone</span><input type="checkbox" class="switch" id="set-fold"></label>
         <label class="srow"><span class="lab">Suoni</span><input type="checkbox" class="switch" id="set-sound"></label>
+        <label class="srow"><span class="lab">Vibrazioni</span><input type="checkbox" class="switch" id="set-hapt"></label>
+        <label class="srow"><span class="lab">Modalità notte<small class="srow-sub">Dalle 22 alle 6 colori più caldi e attenuati</small></span><input type="checkbox" class="switch" id="set-night"></label>
+        <label class="srow"><span class="lab">Effetti di stagione<small class="srow-sub">Neve, petali, luce o foglie all’apertura</small></span><input type="checkbox" class="switch" id="set-season"></label>
       </div>
     </div>
 
@@ -1957,6 +2165,7 @@ body{font-size:15px;letter-spacing:0}
         <button class="srow act" type="button" id="install-help">Come aggiungerla alla schermata Home</button>
         <button class="srow act" type="button" id="welcome-again">Presentazione di Plancia</button>
         <button class="srow act" type="button" id="news-again">Novità di questa versione</button>
+        <button class="srow act" type="button" id="year-open" hidden></button>
         <button class="srow act" type="button" id="tour-again">Rivedi le schede introduttive</button>
         <button class="srow act" type="button" id="install" hidden>Installa sul dispositivo</button>
       </div>
@@ -2023,6 +2232,8 @@ body{font-size:15px;letter-spacing:0}
 
 <div class="news" id="news" hidden role="dialog" aria-modal="true" aria-labelledby="news-t"><div class="newscard" id="news-card"></div></div>
 <div class="news brief" id="brief" hidden role="dialog" aria-modal="true"><div class="newscard" id="brief-card"></div></div>
+<div class="year" id="year" hidden role="dialog" aria-modal="true" aria-label="Il tuo anno"></div>
+<div class="news qrbox" id="qrbox" hidden role="dialog" aria-modal="true" aria-labelledby="qr-t"><div class="newscard" id="qr-card"></div></div>
 
 <div class="wel" id="welcome" hidden role="dialog" aria-modal="true" aria-label="Benvenuto in Plancia">
   <div class="welcard">
@@ -2037,6 +2248,7 @@ body{font-size:15px;letter-spacing:0}
 
 <script src="modello.js"></script>
 <script src="icone.js"></script>
+<script src="pillole.js"></script>
 <script>
 (function(){
   'use strict';
@@ -2075,6 +2287,11 @@ body{font-size:15px;letter-spacing:0}
     pin:sv('<path d="M9 4h6l-1 5 4 4H6l4-4z"/><path d="M12 13v8"/>'), repeat:sv('<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>'),
     pause:sv('<path d="M9 5v14M15 5v14"/>'), play:sv('<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/>'), user:sv('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
     users:sv('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>'),
+    bubble:sv('<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/>'),
+    send:sv('<path d="M12 19V5M6 11l6-6 6 6"/>'),
+    qr:sv('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 18v3M17.5 17.5v.01"/>'),
+    hist:sv('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>'),
+    flagc:sv('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),
     target:sv('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'),
     inbox:sv('<path d="M4 13l3-8h10l3 8v6H4z"/><path d="M4 13h5l1 2h4l1-2h5"/>'), x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),
     board:sv('<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>'),
@@ -2093,6 +2310,8 @@ body{font-size:15px;letter-spacing:0}
   const iconSvg = k => k && IC.byKey[k] ? sv(IC.byKey[k].d) : '';
   const catKey = c => { c=String(c||'').trim(); if(!c) return ''; const m=(prefs.catIcons||{})[c]; if(m==='none') return ''; return m || IC.guess(c); };
   const catIcon = c => iconSvg(catKey(c));
+  // icona dell'ambito nel suo colore; il pallino resta solo se l'ambito non ha icona
+  const areaMark = c => { const ic=catIcon(c); return ic ? `<span class="aico" aria-hidden="true">${ic}</span>` : '<i class="adot" aria-hidden="true"></i>'; };
   const projKey = p => p.icon==='none' ? '' : (p.icon || IC.guess(p.title) || catKey(p.category));
   const projIcon = p => iconSvg(projKey(p));
   function iconPicker(cur){
@@ -2165,9 +2384,9 @@ body{font-size:15px;letter-spacing:0}
   const ui = Object.assign({collapsed:[], tab:'board', doneOpen:[], archiveOpen:false, weeklySeen:'', oggiMode:'week', closed:[], layout:'auto', pos:{}, tlRange:'mese', tlImp:'tutti', tlShut:false, detail:'full'}, store.get(UIKEY, {}));
   if(!['board','oggi','cal','cerca','set','admin'].includes(ui.tab) || ui.tab==='admin') ui.tab='board';
   const collapsed=new Set(ui.collapsed), doneOpen=new Set(ui.doneOpen);
-  const settings = Object.assign({lead:1, notif:false, name:'', theme:'auto', focusMin:25, sound:true, foldGroups:true}, store.get(SETKEY, {}));
+  const settings = Object.assign({lead:1, notif:false, name:'', theme:'auto', focusMin:25, sound:true, foldGroups:true, haptics:true, night:true, season:true}, store.get(SETKEY, {}));
   // conteggio leggero delle funzioni usate (inviato insieme alle statistiche d'uso, mai i contenuti)
-  const APPV='43';
+  const APPV='44';
   let usage={};
   const bump = k => { usage[k]=(usage[k]||0)+1; };
   const appTitle = () => (prefs.title||'').trim() || 'Plancia';
@@ -2297,7 +2516,7 @@ body{font-size:15px;letter-spacing:0}
 
   /* ---------- modifiche (con registrazione di cosa è cambiato) ---------- */
   // chi ha fatto cosa: nelle voci si annotano autore e ultima modifica, con l'elenco di ciò che è cambiato
-  const CAMPI=['titolo','stato','data','data','data','data','data','urgenza','nota','link','assegnazione','ripetizione',null,'immagini','posizione',null];
+  const CAMPI=['titolo','stato','data','data','data','data','data','urgenza','nota','link','assegnazione','ripetizione',null,'immagini','posizione','traguardo'];
   const FEMM=new Set(['data','urgenza','nota','assegnazione','ripetizione','immagini','posizione']);
   function markAuthors(p, before, after, now){
     const me = syncUser && syncUser.email ? String(syncUser.email).toLowerCase() : ''; if(!me) return;
@@ -2316,7 +2535,7 @@ body{font-size:15px;letter-spacing:0}
   }
   function sigs(p){
     const m={};
-    walk(p.items,(n,path,d,i)=>{ m[n.id]=JSON.stringify([n.title,n.status,n.deadline,n.time,n.start,n.endTime,n.allDay,n.priority,n.note,n.link,n.assignee,n.repeat,n.share||null,(n.imgs||[]).map(x=>x.id).join(','),path.length?path[path.length-1].id:'r',i]); });
+    walk(p.items,(n,path,d,i)=>{ m[n.id]=JSON.stringify([n.title,n.status,n.deadline,n.time,n.start,n.endTime,n.allDay,n.priority,n.note,n.link,n.assignee+'|'+(n.ae||''),n.repeat,n.share||null,(n.imgs||[]).map(x=>x.id).join(','),path.length?path[path.length-1].id:'r',i,n.goal?1:0]); });
     return m;
   }
   const metaSig = p => JSON.stringify([p.title,p.category,p.priority,p.deadline,p.note,p.archived,p.template,p.pinned,p.order,p.icon,p.share||null]);
@@ -2642,10 +2861,46 @@ body{font-size:15px;letter-spacing:0}
     store.set(PILLKEY,{day, k, pill, hidden:st.day===day?st.hidden:false});
     renderPill(true);
   }
+  // infografiche delle pillole: disegnate a mano, sobrie, nei colori dell'app
+  const INFO={
+    giorni7:()=>`<svg viewBox="0 0 320 70"><line x1="16" y1="34" x2="304" y2="34" class="ig-l"/>${[0,7,30].map((d,i)=>{ const x=16+d/30*288; return `<circle cx="${x}" cy="34" r="${i?6:5}" class="${i===1?'ig-a':'ig-d'}"/><text x="${x}" y="${i===1?20:58}" text-anchor="${i===0?'start':i===2?'end':'middle'}" class="ig-t">${i===0?'richiesta':i===1?'7 giorni: documentazione':'30 giorni: integrazioni'}</text>`; }).join('')}<path d="M16 34 H${16+7/30*288}" class="ig-al"/></svg>`,
+    riposo11:()=>{ const r=26, c=2*Math.PI*r, f=11/24; return `<svg viewBox="0 0 320 76"><g transform="translate(46 38) rotate(-90)"><circle r="${r}" class="ig-ring"/><circle r="${r}" class="ig-arc" style="stroke-dasharray:${(c*f).toFixed(1)} ${c.toFixed(1)}"/></g><text x="46" y="43" text-anchor="middle" class="ig-big">11h</text><text x="96" y="30" class="ig-t">riposo consecutivo ogni 24 ore</text><text x="96" y="50" class="ig-t2">per il personale SSN dal 25 novembre 2015</text></svg>`; },
+    storia:()=>{ const pts=[[1974,'Mansionario'],[1994,'Profilo'],[1999,'L. 42'],[2000,'L. 251'],[2006,'L. 43'],[2018,'Ordini']]; const x=i=>22+i*(276/5); return `<svg viewBox="0 0 320 80"><line x1="22" y1="38" x2="298" y2="38" class="ig-l"/>${pts.map(([y,l],i)=>`<circle cx="${x(i)}" cy="38" r="4.5" class="${y===1999?'ig-a':'ig-d'}"/><text x="${x(i)}" y="22" text-anchor="middle" class="ig-t ig-y">${y}</text><text x="${x(i)}" y="60" text-anchor="middle" class="ig-t2">${l}</text>`).join('')}</svg>`; },
+    dm77:()=>{ const it=[['1','IFeC','ogni 3.000'],['1','CdC hub','ogni 40-50.000'],['20','letti OdC','ogni 100.000'],['1','COT','ogni 100.000']]; return `<svg viewBox="0 0 320 70">${it.map(([n,a,b],i)=>`<g transform="translate(${i*80} 0)"><text x="4" y="30" class="ig-big l">${n}</text><text x="4" y="48" class="ig-t">${a}</text><text x="4" y="62" class="ig-t2">${b}</text></g>`).join('')}</svg>`; },
+    gelli:()=>`<svg viewBox="0 0 320 84"><rect x="10" y="10" width="140" height="64" rx="12" class="ig-box"/><rect x="170" y="10" width="140" height="64" rx="12" class="ig-box"/><text x="80" y="34" text-anchor="middle" class="ig-t b">Struttura</text><text x="80" y="54" text-anchor="middle" class="ig-t2">artt. 1218 e 1228 c.c.</text><text x="80" y="66" text-anchor="middle" class="ig-t2">responsabilità contrattuale</text><text x="240" y="34" text-anchor="middle" class="ig-t b">Professionista</text><text x="240" y="54" text-anchor="middle" class="ig-t2">art. 2043 c.c.</text><text x="240" y="66" text-anchor="middle" class="ig-t2">extracontrattuale</text></svg>`,
+    rn4cast:()=>`<svg viewBox="0 0 320 76"><text x="10" y="22" class="ig-t">+1 paziente per infermiere</text><rect x="10" y="30" width="${7*14}" height="10" rx="5" class="ig-bar r"/><text x="${16+7*14}" y="39" class="ig-t b">+7%</text><text x="170" y="22" class="ig-t">+10% infermieri laureati</text><rect x="170" y="30" width="${7*14}" height="10" rx="5" class="ig-bar g"/><text x="${176+7*14}" y="39" class="ig-t b">−7%</text><text x="10" y="64" class="ig-t2">probabilità di morte entro 30 giorni dopo un intervento chirurgico</text></svg>`
+  };
+
+  // pillole scelte: normativa, diritto e management sanitario, frasi d'autore (pillole.js e quelle aggiunte dall'amministratore)
+  const CURKEY='plancia-pillola-scelta';
+  let adminPills = store.get('plancia-pillole-admin', []) || [];
+  const dayNum = () => Math.floor(today().getTime()/864e5);
+  function curPool(){ const own=(window.PlanciaPillole||[]), adm=adminPills.filter(x=>x.attiva!==false && !x.data); return [...own, ...adm.map(x=>Object.assign({id:'a_'+x.id}, x))].sort((a,b)=>String(a.id).localeCompare(String(b.id))); }
+  function pillSlot(){
+    const day=isoOf(today()), dated=adminPills.find(x=>x.attiva!==false && x.data===day);
+    const cs=store.get(CURKEY,{})||{};
+    if(dated && !(cs.day===day && cs.k)) return {kind:'cur', p:Object.assign({id:'a_'+dated.id}, dated)};
+    const pool=curPool(), n=dayNum();
+    if(!pool.length || (n%3===0 && pillTopics().length && !(cs.day===day && cs.k))) return {kind:'wiki'};
+    const k = cs.day===day ? (cs.k||0) : 0;
+    return {kind:'cur', p:pool[(n*7 + k) % pool.length]};
+  }
+  const TIPI={normativa:'Normativa', diritto:'Diritto sanitario', management:'Management sanitario', frase:'Frase del giorno'};
+  function curCard(x, fresh){
+    const g = x.img ? `<figure class="pfig"><img src="${esc(x.img)}" alt=""></figure>` : (x.grafico && INFO[x.grafico] ? `<figure class="pfig" aria-hidden="true">${INFO[x.grafico]()}</figure>` : '');
+    return `<section class="pill cur t-${esc(x.tipo||'normativa')} ${fresh?'swap':''}" aria-label="Pillola del giorno">
+      <div class="pih"><span class="pibook" aria-hidden="true">${x.tipo==='frase'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></svg>'}</span><span class="pik">${esc(TIPI[x.tipo]||'Pillola del giorno')}</span><button class="xbtn" type="button" id="pill-close" aria-label="Nascondi fino a domani">${I.x}</button></div>
+      <h3>${esc(x.titolo)}</h3>
+      ${g}
+      <p>${esc(x.testo)}</p>
+      <div class="pif"><span class="pfonte">${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.fonte||'Fonte')}</a>`:esc(x.fonte||'')}</span><button type="button" id="pill-next-cur" class="pinext">Un’altra</button></div>
+    </section>`;
+  }
   function renderPill(fresh){
     const el=$('#pill'); if(!el) return;
     const day=isoOf(today()), st=store.get(PILLKEY,{})||{};
     if(reorder==='board' || (st.day===day && st.hidden)){ el.innerHTML=''; return; }
+    const slot=pillSlot(); if(slot.kind==='cur'){ el.innerHTML=curCard(slot.p, fresh); return; }
     if(st.day!==day || !st.pill){ el.innerHTML=''; loadPill(); return; }
     const x=st.pill;
     el.innerHTML=`<section class="pill ${fresh?'swap':''}" style="--ac:${areaColor(x.c)}" aria-label="Pillola del giorno">
@@ -2656,6 +2911,7 @@ body{font-size:15px;letter-spacing:0}
     </section>`;
   }
   document.addEventListener('click', e=>{
+    if(e.target.closest('#pill-next-cur')){ const day=isoOf(today()), cs=store.get(CURKEY,{})||{}; store.set(CURKEY,{day, k:(cs.day===day?(cs.k||0):0)+1}); Sound.play('pick'); renderPill(true); return; }
     if(e.target.closest('#pill-next')){ const b=e.target.closest('#pill-next'); b.textContent='Cerco…'; b.disabled=true; loadPill(true); return; }
     if(e.target.closest('#pill-close')){ const st=store.get(PILLKEY,{})||{}; st.hidden=true; store.set(PILLKEY,st); const sec=$('#pill .pill'); if(sec){ sec.classList.add('bye'); setTimeout(renderPill,380); } else renderPill(); }
   });
@@ -2748,7 +3004,7 @@ body{font-size:15px;letter-spacing:0}
       const live=rows.filter(([,p])=>projStatus(p)!=='done'), done=rows.filter(([,p])=>projStatus(p)==='done'), showDone=doneOpen.has(c)&&!ro;
       const fold=settings.foldGroups && !ro, shut=fold && (ui.closed||[]).includes(c);
       return `<section class="group glass ${fold?'foldable':''} ${shut?'shut':''} ${fx.opened.has('g:'+c)?'opening':''}" data-cat="${esc(c)}" style="--i:${gi++};--ac:${areaColor(c)}">
-        <div class="gh"><span class="grip" data-drag="group" aria-label="Trascina per riordinare gli ambiti">${I.grip}</span><i class="adot" aria-hidden="true"></i><h2>${esc(c)}</h2>
+        <div class="gh"><span class="grip" data-drag="group" aria-label="Trascina per riordinare gli ambiti">${I.grip}</span>${areaMark(c)}<h2>${esc(c)}</h2>
           ${ro && live.length>1 ? `<button type="button" class="gsorter" data-sort-group="${esc(c)}">${manual(c)?'Ordine personale':'Per scadenza'}</button>` : `<span class="cnt">${live.length} ${live.length===1?'attivo':'attivi'}</span>`}${fold?`<span class="gfold" aria-hidden="true">${I.chev}</span>`:''}</div>
         ${shut ? groupSummary(live) : live.map(([id,p])=>boardRow(id,p,i++)).join('')}
         ${done.length && !ro && !shut ? `<button type="button" class="gdone" data-done-group="${esc(c)}">${I.checki}${done.length} ${done.length===1?'completato':'completati'} · ${showDone?'nascondi':'mostra'}</button>`:''}
@@ -2811,12 +3067,16 @@ body{font-size:15px;letter-spacing:0}
   function boardRow(id,p,i,label){
     const st=projStatus(p), pct=Math.round(progress(p)*100), a=st==='done'?0:alerts(p);
     const ico = label ? '' : projIcon(p);
-    return `<div class="prow ${st==='done'?'done':''} ${fx.celebrate===id?'celebrate':''}" role="button" tabindex="0" data-goto="${esc(id)}" style="--i:${i}">
-      <div class="pt">${label?'':`<span class="grip" data-drag="board" aria-label="Trascina per riordinare">${I.grip}</span>`}${ico?`<span class="pico">${ico}</span>`:''}<b>${p.pinned?'':''}${esc(label||p.title)}</b>${!label && p.share?`<span class="pshare" title="Condiviso come cartella">${I.users}</span>`:''}${st!=='done' && anyDoing(p.items)?'<span class="cap doing">In corso</span>':''}${a?`<span class="alert">${a}</span>`:''}<span class="pc" data-count="b${esc(id)}" data-to="${pct}">${pct}%</span></div>
+    const whole = !label && p.share && Object.keys(p.share.members||{}).length;
+    return `<div class="prow ${st==='done'?'done':''} ${whole?'shrow':''} ${fx.celebrate===id?'celebrate':''}" role="button" tabindex="0" data-goto="${esc(id)}" style="--i:${i}">
+      ${whole?shTag(Object.keys(p.share.members), p.share.sid):''}
+      <div class="pt">${label?'':`<span class="grip" data-drag="board" aria-label="Trascina per riordinare">${I.grip}</span>`}${ico?`<span class="pico">${ico}</span>`:''}<b>${p.pinned?'':''}${esc(label||p.title)}</b>${goalChip(p)}${!label && p.share && !whole?`<span class="pshare" title="Condiviso come cartella">${I.users}</span>`:''}${st!=='done' && anyDoing(p.items)?'<span class="cap doing">In corso</span>':''}${a?`<span class="alert">${a}</span>`:''}<span class="pc" data-count="b${esc(id)}" data-to="${pct}">${pct}%</span></div>
       <div class="line"><i data-bar="b${esc(id)}" data-to="${pct}"></i></div>
       ${st==='done'?'':(ui.detail!=='compact' && reorder!=='board' && p.items.length ? miniTree(id,p,label) : headline(p))}
     </div>`;
   }
+  // etichetta sopra ciò che è condiviso: icona e foto di chi partecipa
+  function shTag(people, sid){ const ppl=people.slice(0,4); return `<div class="shtag">${I.users}<span>Condivisa con ${esc(ppl.map(e=>personName(e,false,true)).join(', '))}${people.length>4?' e altri':''}</span><span class="shtag-av">${ppl.map(e=>`<span class="shav ${isHere(sid,e)?'here':''}">${avatar(e,'sm')}</span>`).join('')}</span></div>`; }
   // vista estesa: tutte le fasi del progetto dentro la bolla, con spunta e date
   function miniTree(id,p,label){
     const rows=[], nodes = label && p.items[0] && !(id.startsWith('g:') && gWhole(id.slice(2))) ? [p.items[0]] : p.items;
@@ -2824,6 +3084,8 @@ body{font-size:15px;letter-spacing:0}
       const par=n.children.length>0, done=isDone(n), shut=par && collapsed.has(n.id), v=Math.round(value(n)*100);
       const late=!done && n.deadline && lateOf(n.deadline, n.allDay?'':(n.endTime||n.time));
       const when = n.deadline && !done ? `<span class="tdate ${late?'r':''}">${esc(n.start?rangeTxt(n.start,n.deadline):dayTxt(n.deadline))}${n.time&&!n.allDay&&!n.start?' '+esc(n.time):''}</span>` : '';
+      const shN = !label && !p.share && n.share && Object.keys(n.share.members||{}).length; let shStart=-1;
+      if(shN){ rows.push(`<div class="tsh-open" style="--d:${d};--d0:${d}">${shTag(Object.keys(n.share.members), n.share.sid)}`); shStart=rows.length; }
       rows.push(`<div class="tn ${done?'done':''} ${par?'par':''}" data-nid="${esc(n.id)}" style="--d:${d}">
         <span class="tslot">${par ? `<button type="button" class="tchev ${shut?'':'open'}" data-act="toggle" aria-label="${shut?'Mostra':'Nascondi'} le sottofasi di ${esc(n.title)}">${I.chev}</button>` : ''}</span>
         <button type="button" class="tchk ${done?'done':''}" data-act="check" aria-label="${done?'Riapri':'Completa'} ${esc(n.title)}">${I.check}</button>
@@ -2831,6 +3093,7 @@ body{font-size:15px;letter-spacing:0}
         ${n.imgs&&n.imgs.length?`<span class="timg" title="${n.imgs.length} immagini">${I.image}${n.imgs.length>1?n.imgs.length:''}</span>`:''}${!done && n.priority ? '<span class="tpri" title="Urgente">!</span>' : ''}${!done && !par && n.status==='doing' ? '<i class="tdo" title="In corso"></i>' : ''}${when}${par?`<span class="tpc">${v}%</span>`:''}
       </div>`);
       if(par && !shut) rec(n.children, d+1);
+      if(shN) rows.push('</div>');
     });
     rec(nodes,0);
     return `<div class="ptree" data-key="${esc(id)}">${rows.join('')}</div>`;
@@ -2959,15 +3222,21 @@ body{font-size:15px;letter-spacing:0}
       ${ui.archiveOpen?`<section class="group glass" style="margin-top:6px"><div class="gh"><span class="gico">${I.box}</span><h2>Archivio</h2></div>${arch.map(([id,p],i)=>boardRow(id,p,i)).join('')}</section>`:''}`;
   }
   const prevBar={}, prevCount={};
+  // cifre che scorrono come un contachilometri
+  function roll(el, from, to, suf, delay){
+    const a=String(to), b=String(from).padStart(a.length,' ').slice(-a.length);
+    el.setAttribute('aria-label', to+suf);
+    el.innerHTML=a.split('').map((c,i)=>`<span class="odo" aria-hidden="true"><span class="odo-s" style="--d:${/\d/.test(b[i])?b[i]:0}">${'0123456789'.split('').map(x=>`<i>${x}</i>`).join('')}</span></span>`).join('')+(suf?`<span class="odo-u" aria-hidden="true">${suf}</span>`:'');
+    setTimeout(()=>requestAnimationFrame(()=>{ el.querySelectorAll('.odo-s').forEach((x,i)=>{ x.style.transitionDelay=(a.length-1-i)*60+'ms'; x.style.setProperty('--d', a[i]); }); }), 30+delay);
+  }
   function animateBars(){
     $$('[data-count]').forEach(el=>{
       const k=el.dataset.count, to=+el.dataset.to, from=prevCount[k]; prevCount[k]=to;
       const start = from===undefined ? (intro?0:to) : from;
       if(start===to || reduce){ el.textContent=to+'%'; return; }
-      const t0=performance.now()+(from===undefined?650:0), dur=700;
-      el.textContent=start+'%';
-      (function step(now){ const q=Math.min(1, Math.max(0,(now-t0)/dur)), e=1-Math.pow(1-q,3); el.textContent=Math.round(start+(to-start)*e)+'%'; if(q<1 && el.isConnected) requestAnimationFrame(step); })(performance.now());
+      roll(el, start, to, '%', from===undefined?650:0);
     });
+    $$('[data-roll]').forEach(el=>{ const to=+el.dataset.roll, k='r'+(el.closest('[data-key]')||{dataset:{}}).dataset.key, from=prevCount[k]; prevCount[k]=to; if(reduce) return; roll(el, from===undefined?Math.min(99,to+7):from, to, '', from===undefined?300:0); });
     $$('[data-bar]').forEach(b=>{
       const k=b.dataset.bar, to=+b.dataset.to, from=prevBar[k]; prevBar[k]=to;
       const start = from===undefined ? (intro?0:to) : from;
@@ -2989,7 +3258,7 @@ body{font-size:15px;letter-spacing:0}
     box.dataset.key=cur;
     const whole = isG && gWhole(cur.slice(2));
     const nodes = isG && !whole ? (p.items[0] ? [p.items[0]] : []) : p.items;
-    const opt={ro, guest:isG, rootId:isG && !whole && p.items[0] ? p.items[0].id : null, key:cur, shared: isG || !!p.share,
+    const opt={ro, guest:isG, rootId:isG && !whole && p.items[0] ? p.items[0].id : null, key:cur, shared: isG || !!p.share, sid: isG ? cur.slice(2) : (p.share ? p.share.sid : null),
       log: isG ? (g.meta.log||[]) : (p.share ? (shareLogs[p.share.sid]||[]) : []), owner: isG ? (g.meta.ownerEmail||'') : (syncUser&&syncUser.email||'')};
     const last = isG ? (g.meta.log||[]).slice(-1)[0] : null;
     box.innerHTML = `
@@ -3016,6 +3285,7 @@ body{font-size:15px;letter-spacing:0}
           ${lc.t ? `<span>${lc.d} di ${lc.t} ${lc.t===1?'voce':'voci'}</span>` : ''}
         </div>
         <div class="bigline"><span class="bar"><i data-bar="p${esc(cur)}" data-to="${pct}"></i></span><span class="pc" data-count="p${esc(cur)}" data-to="${pct}">${pct}%</span></div>
+        ${goalBanner(p)}
         ${!isG && (p.note || noteEdit.has('p:'+cur)) ? `<div class="nt" data-edit="p-note" data-ph="Scrivi una nota">${linkify(p.note)}</div>` : ''}
         ${last ? `<div class="lastlog">Ultima modifica: ${esc(String(last.who||'').replace(/@.*/,''))} ${esc(last.what||'')} · ${esc(agoText(last.t))}</div>` : ''}
       </div>
@@ -3094,16 +3364,18 @@ body{font-size:15px;letter-spacing:0}
     return lines.length ? `<div class="whohist">${lines.map(([e,t,w])=>`<div class="wh">${avatar(e,'sm')}<span class="wht">${t}</span>${w?`<span class="whw">${esc(shortAgo(w))}</span>`:''}</div>`).join('')}</div>` : '';
   }
   function withArticles(mf){
-    const ART={titolo:'il titolo',stato:'lo stato',data:'la data',urgenza:'l’urgenza',nota:'la nota',link:'il link',assegnazione:'l’assegnazione',ripetizione:'la ripetizione',immagini:'le immagini',posizione:'la posizione'};
+    const ART={titolo:'il titolo',stato:'lo stato',data:'la data',urgenza:'l’urgenza',nota:'la nota',link:'il link',assegnazione:'l’assegnazione',ripetizione:'la ripetizione',immagini:'le immagini',posizione:'la posizione',traguardo:'il traguardo'};
     const f=String(mf||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>ART[x]||x);
     return f.length>1 ? f.slice(0,-1).join(', ')+' e '+f[f.length-1] : (f[0]||'');
   }
   // in cima alla cartella: chi partecipa, per nome, e da quando è ferma
   function shareBar(label, people, scope, opt){
     let last=0; walk(scope, n=>{ if(n.ma && n.ma>last) last=n.ma; });
-    const ppl=[...new Set(people.filter(Boolean).map(e=>String(e).toLowerCase()))].sort((a,b)=>(a===meMail()?-1:b===meMail()?1:0));
-    return `<div class="shbar"><div class="shbar-top"><span class="shbar-ic">${I.users}</span><b>${esc(label)}</b>${last?`<span class="shbar-when">modificata ${esc(agoText(last))}</span>`:''}</div>
-      <div class="shbar-ppl">${ppl.map(e=>`<span class="pchip">${avatar(e)}<span>${esc(e===meMail()?'Tu':personName(e,false,true))}</span></span>`).join('')}</div></div>`;
+    const sid = (scope.length===1 && scope[0].share && scope[0].share.sid) || (opt && opt.sid) || '';
+    const extra = sid && guest[sid] && guest[sid].meta.people ? guest[sid].meta.people : [];
+    const ppl=[...new Set(people.concat(extra).filter(Boolean).map(e=>String(e).toLowerCase()))].sort((a,b)=>(a===meMail()?-1:b===meMail()?1:0));
+    return `<div class="shbar"><div class="shbar-top"><span class="shbar-ic">${I.users}</span><b>${esc(label)}</b>${last?`<span class="shbar-when">modificata ${esc(agoText(last))}</span>`:''}${sid?`<button type="button" class="shbar-hist" data-hist="${esc(sid)}" aria-label="Cronologia della cartella">${I.hist}</button>`:''}</div>
+      <div class="shbar-ppl">${ppl.map(e=>`<span class="pchip ${isHere(sid,e)?'here':''}">${avatar(e)}<span>${esc(e===meMail()?'Tu':personName(e,false,true))}</span>${isHere(sid,e)?'<small>qui ora</small>':''}</span>`).join('')}</div></div>`;
   }
   function nodeHTML(x, opt, depth, k){
     const c=x.children, leaf=!c.length, done=isDone(x), isCol=collapsed.has(x.id), ro=opt.ro, isRoot=opt.rootId===x.id;
@@ -3118,7 +3390,7 @@ body{font-size:15px;letter-spacing:0}
       dateCap(x.deadline, done, x.time, x.start, x.endTime, x.allDay),
       x.repeat ? `<span class="cap" title="${esc(RIPETI[x.repeat])}">${I.repeat}${esc(RIPETI[x.repeat].toLowerCase())}</span>` : '',
       isNewByOther(x) ? '<span class="cap nuova">Nuova</span>' : '',
-      whoTag(x.assignee), linkCap(x.link),
+      whoTag(x.assignee), x.ae ? aeCap(x.ae) : '', linkCap(x.link),
       shareN ? `<span class="cap acc" title="Condiviso con ${shareN} ${shareN===1?'persona':'persone'}">${I.users}${shareN}</span>` : '',
       hiddenNotes ? `<span class="cap">${I.note}${hiddenNotes} ${hiddenNotes===1?'nota':'note'}</span>` : ''
     ].join('');
@@ -3133,14 +3405,15 @@ body{font-size:15px;letter-spacing:0}
         <div class="row ${done?'done':''}">
           ${ro||isRoot?'':`<span class="grip" data-drag="node" aria-label="Trascina per riordinare">${I.grip}</span><span class="nest"><button type="button" data-act="outdent" ${depth>(opt.rootId?1:0)?'':'disabled'} aria-label="Sposta fuori dalla fase superiore" title="Sposta fuori">${I.out}</button><button type="button" data-act="indent" ${k>0?'':'disabled'} aria-label="Metti dentro la fase sopra" title="Metti dentro la fase sopra">${I.into}</button></span>`}
           <button class="chk ${done?'done':''} ${fx.pop.has(x.id)?'pop':''}" type="button" data-act="check" ${ro?'disabled':''} aria-pressed="${done}" aria-label="${done?'Completata':'Da completare'}${ro?'':'. Tocca per cambiare'}">${I.check}</button>
-          <div class="rb"><div class="ttl" ${ro?'':'data-edit="n-title"'} data-ph="Titolo">${esc(x.title)}</div><div class="caps">${caps}</div>${(opt.shared || x.share) && whoOpen.has(x.id) ? authorBox(x, x.share && !opt.shared ? Object.assign({},opt,{log:shareLogs[x.share.sid]||[], owner:(syncUser&&syncUser.email)||''}) : opt) : ''}${imgStrip(x)}${x.note || noteEdit.has(x.id) ? `<div class="nt" ${ro?'':'data-edit="n-note"'} data-ph="Scrivi una nota">${linkify(x.note)}</div>` : ''}</div>
+          <div class="rb"><div class="ttl" ${ro?'':'data-edit="n-title"'} data-ph="Titolo">${esc(x.title)}</div><div class="caps">${caps}</div>${(opt.shared || x.share) ? rxLine(opt.sid || (x.share && x.share.sid), x.id) : ''}${(opt.shared || x.share) && whoOpen.has(x.id) ? authorBox(x, x.share && !opt.shared ? Object.assign({},opt,{log:shareLogs[x.share.sid]||[], owner:(syncUser&&syncUser.email)||''}) : opt) : ''}${imgStrip(x)}${x.note || noteEdit.has(x.id) ? `<div class="nt" ${ro?'':'data-edit="n-note"'} data-ph="Scrivi una nota">${linkify(x.note)}</div>` : ''}</div>
           ${c.length ? `<button class="disc cnt" type="button" data-act="toggle" aria-expanded="${!isCol}" aria-label="${isCol?'Mostra':'Nascondi'} le sottofasi"><span>${lc.d}/${lc.t}</span>${I.chev}</button>` : ''}
+          ${(opt.shared || x.share) && (opt.sid || (x.share && x.share.sid)) ? discBtn(opt.sid || x.share.sid, x.id, ro) : ''}
           ${opt.shared || x.share ? whoChip(x, x.share && !opt.shared ? Object.assign({},opt,{log:shareLogs[x.share.sid]||[], owner:(syncUser&&syncUser.email)||''}) : opt) : ''}
           ${ro?'':`<button class="dots-btn" type="button" data-act="menu" aria-label="Azioni">${I.more}</button>`}
         </div>
       </div>
       ${showKids ? `<div class="kids ${fx.opened.has(x.id)?'opening':''}" data-box="${x.id}">
-        ${!isCol ? c.map((y,j)=>nodeHTML(y, x.share && !opt.shared ? Object.assign({},opt,{shared:true, log:shareLogs[x.share.sid]||[], owner:(syncUser&&syncUser.email)||''}) : opt, depth+1, j)).join('') : ''}
+        ${!isCol ? c.map((y,j)=>nodeHTML(y, x.share && !opt.shared ? Object.assign({},opt,{shared:true, sid:x.share.sid, log:shareLogs[x.share.sid]||[], owner:(syncUser&&syncUser.email)||''}) : opt, depth+1, j)).join('') : ''}
         ${adding.has(x.id)?`<div class="addline" style="--ind:${depth<5?(depth+1)*22:ind+10}px"><span class="plusc">${I.plusb}</span><input type="text" id="nc-${x.id}" data-add="child" placeholder="Nuova sottofase" aria-label="Nuova sottofase" enterkeyhint="done" autocomplete="off"></div>`:''}
       </div>` : ''}
     </div>`;
@@ -3310,7 +3583,7 @@ body{font-size:15px;letter-spacing:0}
     if(!desk()) return;
     $('#side-brand').innerHTML = `${appIcon()}<b>${esc(appTitle())}</b>`;
     const og=orderedGroups(ownActive());
-    $('#side-cats').innerHTML = og.length ? `<div class="sl">Ambiti</div>` + og.map(([c,rows])=>`<button class="nv" type="button" data-side-cat="${esc(c)}" style="--ac:${areaColor(c)}"><i class="adot" aria-hidden="true"></i><span>${esc(c)}</span><span class="n">${rows.filter(([,p])=>projStatus(p)!=='done').length}</span></button>`).join('') : '';
+    $('#side-cats').innerHTML = og.length ? `<div class="sl">Ambiti</div>` + og.map(([c,rows])=>`<button class="nv" type="button" data-side-cat="${esc(c)}" style="--ac:${areaColor(c)}">${areaMark(c)}<span>${esc(c)}</span><span class="n">${rows.filter(([,p])=>projStatus(p)!=='done').length}</span></button>`).join('') : '';
     const gs=Object.entries(guest);
     $('#side-shared').innerHTML = gs.length ? `<div class="sl">Condivisi con me</div>` + gs.map(([sid,g])=>`<button class="nv" type="button" data-goto="g:${esc(sid)}">${I.users}<span>${esc(g.meta.projTitle||'Progetto')}</span></button>`).join('') : '';
   }
@@ -3365,6 +3638,22 @@ body{font-size:15px;letter-spacing:0}
   /* ---------- pagina del progetto ---------- */
   const projEl=$('#proj');
   let closingT=null, histPushed=false;
+  // messa a fuoco: il progetto nasce dal punto toccato, il Tabellone si allontana e si sfoca
+  let lastTap={x:innerWidth/2, y:innerHeight/2, t:0};
+  document.addEventListener('pointerdown', e=>{ lastTap={x:e.clientX, y:e.clientY, t:Date.now()}; }, true);
+  function focusFrom(){
+    if(reduce) return;
+    const fresh=Date.now()-lastTap.t<1500, x=fresh?lastTap.x:innerWidth/2, y=fresh?lastTap.y:innerHeight*.4;
+    const L = desk() ? innerWidth-16-488 : 0, T = desk() ? 16 : 0;
+    projEl.style.setProperty('--ox', (x-L)+'px'); projEl.style.setProperty('--oy', (y-T)+'px');
+    projEl.classList.remove('focusout'); projEl.classList.add('focusin'); document.body.classList.add('recede');
+    clearTimeout(focusFrom.t); focusFrom.t=setTimeout(()=>projEl.classList.remove('focusin'), 760);
+  }
+  function focusBack(){
+    if(reduce) return;
+    projEl.classList.remove('focusin'); projEl.classList.add('focusout'); document.body.classList.remove('recede');
+    clearTimeout(focusFrom.t); focusFrom.t=setTimeout(()=>projEl.classList.remove('focusout'), 520);
+  }
   function openProj(key, nid){
     bump('progetto_aperto');
     if(!getP(key)) return;
@@ -3375,7 +3664,7 @@ body{font-size:15px;letter-spacing:0}
     renderProj(); animateBars();
     projEl.setAttribute('aria-hidden','false');
     if(!was){
-      projEl.scrollTop=0; projEl.style.transform=''; void projEl.offsetWidth; projEl.classList.add('open');
+      projEl.scrollTop=0; projEl.style.transform=''; void projEl.offsetWidth; focusFrom(); projEl.classList.add('open');
       document.body.classList.add('panel'); if(!desk()){ $('#tabbar').classList.add('away'); document.documentElement.style.overflow='hidden'; }
       try{ history.pushState({proj:1}, ''); histPushed=true; }catch(err){}
       Sound.play('open');
@@ -3385,7 +3674,7 @@ body{font-size:15px;letter-spacing:0}
   function closeProj(fromPop){
     if(!cur) return;
     cur=null; if(reorder && reorder!=='board') reorder=null; adding.clear(); noteEdit.clear();
-    projEl.classList.remove('open'); projEl.setAttribute('aria-hidden','true'); projEl.style.transform='';
+    focusBack(); projEl.classList.remove('open'); projEl.setAttribute('aria-hidden','true'); projEl.style.transform='';
     document.body.classList.remove('panel'); $('#tabbar').classList.remove('away'); document.documentElement.style.overflow='';
     Sound.play('close');
     if(histPushed && !fromPop){ histPushed=false; try{ history.back(); }catch(err){} }
@@ -3434,6 +3723,7 @@ body{font-size:15px;letter-spacing:0}
       if(a==='check' || a==='done'){ doCheck(c); return; }
       if(a==='doing'){ doFlag(c,'doing'); return; }
       if(a==='more' || a==='menu'){ nodeMenu(c, b.closest('.node')||b); return; }
+      if(a==='disc'){ discSheet(c.key, c.node.id); return; }
       if(a==='who'){ const id=c.node.id; if(whoOpen.has(id)) whoOpen.delete(id); else { whoOpen.add(id); fx.opened.add('w:'+id); } Sound.play('tap'); render(true); return; }
       if(a==='toggle'){ const id=c.node.id; if(collapsed.has(id)){ collapsed.delete(id); fx.opened.add(id); Sound.play('open'); } else { collapsed.add(id); Sound.play('close'); } saveUi(); render(true); return; }
       if(a==='goto'){ openProj(c.key, c.node && c.node.id); return; }
@@ -3666,7 +3956,8 @@ body{font-size:15px;letter-spacing:0}
         {label:'Aggiungi sottofase', icon:I.plus, fn:()=>{ const x=cc(); if(!inProj) openProj(k.key, k.nid); adding.add(k.nid); if(collapsed.has(k.nid)){ collapsed.delete(k.nid); fx.opened.add(k.nid); saveUi(); } render(true); focusLater('nc-'+k.nid); }},
         {label:n.note?'Modifica nota':'Nota', icon:I.note, fn:()=>{ if(!inProj) openProj(k.key, k.nid); noteEdit.add(k.nid); render(true); requestAnimationFrame(()=>{ const el=projEl.querySelector(`[data-nid="${CSS.escape(k.nid)}"] > .sw [data-edit="n-note"]`); if(el) startEdit(el); }); }},
         {label:'Link', icon:I.link, fn:()=>textSheet(cc(),'link')},
-        {label:'Assegna', icon:I.user, fn:()=>textSheet(cc(),'who')} ],
+        sidFor(k.key, k.nid) ? {label:'Commenta e rispondi', icon:I.bubble, fn:()=>discSheet(k.key, k.nid)} : {label:'Assegna', icon:I.user, fn:()=>textSheet(cc(),'who')},
+        n.deadline ? {label:n.goal?'Togli dai traguardi':'Traguardo con conto alla rovescia', icon:I.flagc, cls:n.goal?'on':'', fn:()=>{ const x=cc(); doMutate(x, ()=>{ if(x.node.goal) delete x.node.goal; else x.node.goal=true; }, (x.node.goal?'ha tolto il traguardo «':'ha segnato come traguardo «')+x.node.title+'»'); Sound.play(x.node.goal?'tap':'done'); }} : null ],
       [ leaf ? {label:'Concentrazione', icon:I.target, fn:()=>openFocus(cc())} : null,
         n.deadline ? {label:'Al calendario', icon:I.bell, fn:()=>{ const x=cc(); downloadICS([{id:x.node.id, d:x.node.deadline, s:x.node.start, time:x.node.allDay?'':x.node.time, te:x.node.allDay?'':x.node.endTime, t:x.node.title, path:[x.title,...x.path.map(y=>y.title)].join(' › ')}], `scadenza-${slug(x.node.title)}.ics`); }} : null,
         !c.guest ? {label:'Condividi', icon:I.users, fn:()=>shareSheet(cc())} : null ],
@@ -3749,6 +4040,7 @@ body{font-size:15px;letter-spacing:0}
       async click(e){
         if(e.target.closest('[data-goacc]')){ closeSheet(); if(cur && !desk()) closeProj(); switchTab('set'); return; }
         const pp=e.target.closest('[data-p]'); if(pp){ $$('#sha-perm [data-p]').forEach(b=>b.setAttribute('aria-pressed', b===pp)); Sound.play('tap'); return; }
+        const qb=e.target.closest('[data-qr]'); if(qb){ showQR(pid, '__all', qb.dataset.qr, projects[pid].title); return; }
         const iv=e.target.closest('[data-invite]'); if(iv){ const q=projects[pid]; await sendInviteTo(pid, '__all', iv.dataset.invite, q.title, true, iv.dataset.perm2, iv.closest('.minv').querySelector('.invstat'), iv); return; }
         const u=e.target.closest('[data-unshare]'); if(u){ try{ await window.PlanciaSync.remove(pid, '__all', u.dataset.unshare); redraw('Persona rimossa: non vede più il progetto.'); }catch(er){ redraw(err(er)); } return; }
         const b=e.target.closest('[data-sh]'); if(!b) return; const f=findNode(projects[pid], b.dataset.sh); if(!f) return; closeSheet(); setTimeout(()=>shareSheet({key:pid, pid, p:projects[pid], node:f.n, sib:f.sib, path:f.path, title:projects[pid].title}), 380);
@@ -4212,6 +4504,7 @@ body{font-size:15px;letter-spacing:0}
       async click(e){
         if(e.target.closest('[data-goacc]')){ closeSheet(); if(cur && !desk()) closeProj(); switchTab('set'); return; }
         const p=e.target.closest('[data-p]'); if(p){ $$('#sh-perm [data-p]').forEach(b=>b.setAttribute('aria-pressed', b===p)); return; }
+        const qb=e.target.closest('[data-qr]'); if(qb){ const x=node(); showQR(k.pid, k.nid, qb.dataset.qr, x?x.title:''); return; }
         const iv=e.target.closest('[data-invite]'); if(iv){ const x=node(); await sendInviteTo(k.pid, k.nid, iv.dataset.invite, x?x.title:'', false, iv.dataset.perm2, iv.closest('.minv').querySelector('.invstat'), iv); return; }
         const u=e.target.closest('[data-unshare]'); if(u){ try{ await window.PlanciaSync.remove(k.pid, k.nid, u.dataset.unshare); redraw('Persona rimossa.'); }catch(er){ redraw(err(er)); } }
       },
@@ -4658,7 +4951,7 @@ body{font-size:15px;letter-spacing:0}
     catch(er){ btn.disabled=false; btn.textContent=lab; statEl.innerHTML=`${esc(PS().message(er))} <a href="${esc(inviteMail(mail,title,whole,perm))}">Scrivi tu l’email</a>`; }
   }
   const memberRow = (e, perm, title, whole) => `<div class="mrow mrow2"><div class="mtop"><span class="mmail">${esc(e)}</span><select data-perm="${esc(e)}" aria-label="Permesso per ${esc(e)}"><option value="edit" ${perm==='edit'?'selected':''}>Può modificare</option><option value="read" ${perm==='read'?'selected':''}>Solo lettura</option></select><button class="xbtn" type="button" data-unshare="${esc(e)}" aria-label="Rimuovi ${esc(e)}">${I.x}</button></div>
-      <div class="minv"><button type="button" class="invbtn" data-invite="${esc(e)}" data-perm2="${perm}">${sentInfo(e)?'Invia di nuovo l’invito':'Invia l’invito'}</button><a class="invmail" href="${esc(inviteMail(e,title,whole,perm))}">Scrivi tu l’email</a><span class="invstat">${esc(sentInfo(e))}</span></div></div>`;
+      <div class="minv"><button type="button" class="invbtn" data-invite="${esc(e)}" data-perm2="${perm}">${sentInfo(e)?'Invia di nuovo l’invito':'Invia l’invito'}</button><button type="button" class="invqr" data-qr="${esc(e)}" aria-label="Mostra il QR dell’invito per ${esc(e)}">${I.qr}QR</button><a class="invmail" href="${esc(inviteMail(e,title,whole,perm))}">Scrivi tu l’email</a><span class="invstat">${esc(sentInfo(e))}</span></div></div>`;
 
   /* --- presentazione di Plancia per chi riceve una condivisione: si mostra una volta, si può saltare --- */
   const WELKEY='plancia-benvenuto';
@@ -4787,6 +5080,11 @@ body{font-size:15px;letter-spacing:0}
 
   /* --- novità: alla prima apertura dopo un aggiornamento, cosa è cambiato --- */
   const NOVITA = [
+    { v:'44', items:[
+      ['users','Cartelle condivise, vive','Contorno anche nel Tabellone, commenti, risposte rapide, voci assegnate con la foto, chi è dentro adesso, cronologia e inviti con un QR.'],
+      ['sun','Il riepilogo del giorno','Ogni mattina scadenze, novità delle condivise e la pillola. Se qualcuno cambia una cartella mentre l’app è aperta, scende una capsula dall’alto.'],
+      ['star','Pillole che pochi conoscono','Normativa, diritto e management sanitario, frasi d’autore: ogni voce verificata sulla fonte, a volte con un’infografica.'],
+      ['spark','Più cura nei dettagli','Il progetto si apre dal punto toccato, traguardi con conto alla rovescia, icone degli ambiti, cifre che scorrono, modalità notte, stagioni, suoni nuovi e la tua foto, ritagliabile.'] ] },
     { v:'43', items:[
       ['sun','Il riepilogo del giorno','Alla prima apertura della giornata: scadenze di oggi, cosa è cambiato nelle cartelle condivise e la pillola del giorno.'],
       ['users','Le modifiche degli altri','Se qualcuno cambia una cartella condivisa mentre sei via, lo trovi appena apri. Se l’app è aperta, scende una capsula dall’alto con la sua foto.'],
@@ -4835,38 +5133,176 @@ body{font-size:15px;letter-spacing:0}
     setTimeout(go, 600);
   }
 
+  /* --- traguardi: conto alla rovescia sulle scadenze che contano --- */
+  function goals(p){ const out=[]; walk(p.items, n=>{ if(n.goal && n.deadline && !isDone(n) && daysTo(n.deadline)>=0) out.push(n); }); return out.sort((a,b)=>a.deadline.localeCompare(b.deadline)); }
+  function goalChip(p){ const g=goals(p)[0]; if(!g) return ''; const d=daysTo(g.deadline); return `<span class="gchip ${d===0?'today':d<=3?'near':''}" title="Traguardo: ${esc(g.title)}">${I.flagc}${d===0?'oggi':d+' g'}</span>`; }
+  function goalBanner(p){
+    const gs=goals(p); if(!gs.length) return '';
+    return `<div class="goals">${gs.slice(0,2).map((g,i)=>{ const d=daysTo(g.deadline), start=g.ba||p.createdAt||Date.now(), tot=Math.max(1,(new Date(g.deadline+'T00:00:00')-new Date(start))/864e5), fr=Math.max(0,Math.min(1,d/tot));
+      const C=2*Math.PI*22;
+      return `<div class="goal ${d===0?'today':d<=3?'near':''}" style="--i:${i}"><svg class="gring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" class="gr-bg"/><circle cx="26" cy="26" r="22" class="gr-fg" style="stroke-dasharray:${C.toFixed(1)}px;--off:${(C*(1-fr)).toFixed(1)}px"/></svg>
+        <div class="gtx"><small>Traguardo</small><b>${esc(g.title)}</b><span>${esc(new Date(g.deadline+'T00:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}</span></div>
+        <div class="gnum">${d===0?'<b class="gtoday">Oggi</b>':`<b data-roll="${d}">${d}</b><span>${d===1?'giorno':'giorni'}</span>`}</div></div>`; }).join('')}</div>`;
+  }
+
+  /* --- cartelle condivise: commenti, risposte rapide, assegnazione, presenza, cronologia, QR --- */
+  const act={}, pres={};
+  const RISP=[['letto','Letto'],['lavoro','Ci sto lavorando'],['penso','Ci sto pensando'],['discutere','Da discutere'],['rivedere','Da rivedere'],['ok','Approvato'],['no','Non ancora']];
+  const RISPL=Object.fromEntries(RISP);
+  const lc = e => String(e||'').toLowerCase();
+  const isHere=(sid,e)=>{ if(!sid || !e) return false; e=lc(e); if(e===meMail()) return false; const t=(pres[sid]||{})[e]; return !!t && Date.now()-t<150000; };
+  const members = sh => sh && Object.keys(sh.members||{}).length;
+  function folders(){
+    const out=[], me=meMail();
+    ownActive().forEach(([pid,p])=>{
+      if(members(p.share)) out.push({sid:p.share.sid, key:pid, nodes:p.items, title:p.title, people:[me, ...Object.keys(p.share.members)]});
+      else walk(p.items, n=>{ if(members(n.share)) out.push({sid:n.share.sid, key:pid, nodes:[n], title:p.title+' › '+n.title, people:[me, ...Object.keys(n.share.members)]}); });
+    });
+    Object.entries(guest).forEach(([sid,g])=>out.push({sid, key:'g:'+sid, nodes:g.p.items, title:g.meta.projTitle||'Cartella condivisa', people:[g.meta.ownerEmail, ...(g.meta.people||[]), me], guest:true, perm:g.meta.perm}));
+    out.forEach(f=>{ f.people=[...new Set(f.people.filter(Boolean).map(lc))]; });
+    return out;
+  }
+  function sidFor(key, nid){
+    if(!key) return null; if(key.startsWith('g:')) return key.slice(2);
+    const p=projects[key]; if(!p) return null; if(members(p.share)) return p.share.sid;
+    let sid=null; const rec=(list,s0)=>list.forEach(n=>{ const s1=members(n.share)?n.share.sid:s0; if(n.id===nid) sid=s1; rec(n.children,s1); }); rec(p.items,null);
+    return sid;
+  }
+  const nodeAct=(sid,nid)=>(act[sid]||[]).filter(a=>a.n===nid);
+  const aeCap = e => `<span class="cap aecap" title="Assegnata a ${esc(personName(e,false))}">${avatar(e,'xs')}${esc(lc(e)===meMail()?'A te':personName(e,false,true))}</span>`;
+  function rxLine(sid, nid){
+    if(!sid) return ''; const r=nodeAct(sid,nid).filter(a=>a.k==='r' && RISPL[a.r]).sort((a,b)=>b.t-a.t); if(!r.length) return '';
+    return `<div class="rxl">${r.slice(0,3).map(a=>`<span class="rx rx-${esc(a.r)}">${avatar(a.e,'xs')}<b>${esc(lc(a.e)===meMail()?'Tu':personName(a.e,false,true))}</b>${esc(RISPL[a.r])}</span>`).join('')}${r.length>3?`<span class="rx more">+${r.length-3}</span>`:''}</div>`;
+  }
+  function discBtn(sid, nid, ro){
+    const l=nodeAct(sid,nid), c=l.filter(a=>a.k==='c').length;
+    return `<button class="discb ${c?'has':''} ${!c && !ro?'ghost':''}" type="button" data-act="disc" aria-label="${c?c+(c===1?' commento':' commenti'):'Commenti e risposte'}">${I.bubble}${c?`<span>${c}</span>`:''}</button>`;
+  }
+  let discOpen=null;
+  function discSheet(key, nid){
+    const sid=sidFor(key, nid); if(!sid) return;
+    const isG=key.startsWith('g:'), canEdit = !isG || (guest[sid] && guest[sid].meta.perm==='edit');
+    const fold=folders().find(f=>f.sid===sid); const people=fold?fold.people:[meMail()];
+    const draw=()=>{
+      const p=getP(key), f=p&&findNode(p,nid); if(!f) return '<p class="hint">La voce non c’è più.</p>';
+      const n=f.n, l=nodeAct(sid,nid), me=meMail(), mine=l.find(a=>a.k==='r' && lc(a.e)===me);
+      const others=l.filter(a=>a.k==='r' && lc(a.e)!==me && RISPL[a.r]).sort((a,b)=>b.t-a.t), cm=l.filter(a=>a.k==='c').sort((a,b)=>a.t-b.t);
+      return `<div class="shead"><span></span><h3>Discussione</h3><button class="navb strong" type="button" data-close>Fine</button></div>
+      <div class="dsc">
+        <div class="dsc-t">${esc(n.title)}<small>${esc(fold?fold.title:'')}</small></div>
+        <section class="dsc-sec"><h4>La tua risposta</h4><div class="rxpick">${RISP.map(([k2,l2])=>`<button type="button" class="rx rx-${k2} ${mine&&mine.r===k2?'on':''}" data-rx="${k2}" aria-pressed="${!!(mine&&mine.r===k2)}">${esc(l2)}</button>`).join('')}</div>
+          ${others.length?`<div class="whohist dsc-h">${others.map(a=>`<div class="wh">${avatar(a.e,'sm')}<span class="wht"><b class="ppl">${esc(personName(a.e,false,true))}</b> · ${esc(RISPL[a.r])}</span><span class="whw">${esc(shortAgo(a.t))}</span></div>`).join('')}</div>`:''}</section>
+        <section class="dsc-sec"><h4>Assegnata a</h4><div class="aepick">${people.map(e=>`<button type="button" class="aep ${n.ae===e?'on':''}" data-ae="${esc(e)}" ${canEdit?'':'disabled'}>${avatar(e)}<span>${esc(e===me?'Tu':personName(e,false,true))}</span></button>`).join('')}${n.ae&&canEdit?'<button type="button" class="aep none" data-ae="">Nessuno</button>':''}</div></section>
+        <section class="dsc-sec"><h4>Commenti${cm.length?` <span>${cm.length}</span>`:''}</h4>
+          ${cm.length?`<div class="cmlist">${cm.map(a=>{ const m=lc(a.e)===me; return `<div class="cm ${m?'me':''}">${avatar(a.e,'sm')}<div class="cmb"><div class="cmh"><b>${esc(m?'Tu':personName(a.e,false,true))}</b><span>${esc(shortAgo(a.t))}</span>${m?`<button type="button" class="cmdel" data-cmdel="${esc(a.id)}">Elimina</button>`:''}</div><p>${linkify(a.x)}</p></div></div>`; }).join('')}</div>`:'<p class="hint">Nessun commento: scrivi il primo.</p>'}
+          <div class="cmnew"><textarea id="cm-x" rows="1" maxlength="600" placeholder="Scrivi un commento" aria-label="Nuovo commento"></textarea><button type="button" class="cmsend" id="cm-send" aria-label="Invia">${I.send}</button></div>
+          <span class="stat" id="cm-stat"></span></section>
+      </div>`;
+    };
+    const redraw=()=>{ const ta=$('#cm-x'), v=ta?ta.value:'', foc=document.activeElement===ta, sc=sheetEl.scrollTop; sheetEl.innerHTML='<div class="grabber" data-grab></div>'+draw(); const t2=$('#cm-x'); if(t2){ t2.value=v; if(foc) t2.focus(); } sheetEl.scrollTop=sc; };
+    const need=()=>{ if(!PS() || !PS().postActivity){ const st=$('#cm-stat'); if(st) st.textContent='Serve la connessione a internet e un account.'; return false; } return true; };
+    const send=async()=>{ const ta=$('#cm-x'), x=ta.value.trim(); if(!x || !need()) return; ta.value=''; ta.style.height=''; Sound.play('send');
+      try{ await PS().postActivity(sid,{n:nid,k:'c',x}); }catch(er){ ta.value=x; $('#cm-stat').textContent=PS().message?PS().message(er):'Non è stato possibile inviare.'; } };
+    discOpen={sid, nid, redraw};
+    openSheet(draw(), {
+      async click(e){
+        const rb=e.target.closest('[data-rx]');
+        if(rb){ if(!need()) return; const k2=rb.dataset.rx, l=nodeAct(sid,nid), mine=l.find(a=>a.k==='r' && lc(a.e)===meMail());
+          Sound.play('pick');
+          try{ if(mine && mine.r===k2) await PS().removeActivity(sid, mine.id); else await PS().postActivity(sid,{n:nid,k:'r',r:k2}); }catch(er){ $('#cm-stat').textContent=PS().message?PS().message(er):'Non è stato possibile salvare.'; } return; }
+        const ab=e.target.closest('[data-ae]');
+        if(ab && !ab.disabled){ const v=ab.dataset.ae, p=getP(key), f=p&&findNode(p,nid); if(!f) return;
+          const c={guest:isG, sid:isG?sid:null, pid:isG?null:key};
+          doMutate(c, ()=>{ if(v) f.n.ae=v; else delete f.n.ae; }, v?'ha assegnato «'+f.n.title+'» a '+personName(v,false,true):'ha tolto l’assegnazione di «'+f.n.title+'»');
+          Sound.play('pick'); setTimeout(redraw, 30); return; }
+        const del=e.target.closest('[data-cmdel]'); if(del){ if(need()) try{ await PS().removeActivity(sid, del.dataset.cmdel); }catch(er){} return; }
+        if(e.target.closest('#cm-send')) send();
+      },
+      input(e){ if(e.target.id==='cm-x'){ const t=e.target; t.style.height='auto'; t.style.height=Math.min(140,t.scrollHeight)+'px'; } },
+      keydown(e){ if(e.target.id==='cm-x' && e.key==='Enter' && !e.shiftKey){ e.preventDefault(); send(); } }
+    }, ()=>{ discOpen=null; });
+  }
+  // cronologia della cartella, giorno per giorno
+  function histSheet(sid){
+    const f=folders().find(x=>x.sid===sid); if(!f) return;
+    const ev=sharedEvents(0, true).filter(e=>e.sid===sid).slice(0,250);
+    const day=t=>{ const d=new Date(t), t0=today().getTime(); return d.getTime()>=t0?'Oggi':d.getTime()>=t0-864e5?'Ieri':d.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}); };
+    let html='', last='';
+    ev.forEach((e,i)=>{ const dl=day(e.t); if(dl!==last){ if(last) html+='</div>'; html+=`<h4 class="hday">${esc(dl)}</h4><div class="whohist hlist">`; last=dl; }
+      html+=`<button type="button" class="wh" data-hkey="${esc(e.key)}" data-hnid="${esc(e.n.id)}" style="--i:${Math.min(i,20)}">${avatar(e.who,'sm')}<span class="wht">${evText(e)}</span><span class="whw">${esc(new Date(e.t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}))}</span></button>`; });
+    if(last) html+='</div>';
+    openSheet(`<div class="shead"><span></span><h3>Cronologia</h3><button class="navb strong" type="button" data-close>Fine</button></div>
+      <div class="hist"><p class="hint">${esc(f.title)}</p>${html||'<p class="hint">Ancora nessuna attività registrata.</p>'}</div>`, {
+      click(e){ const r=e.target.closest('[data-hkey]'); if(r){ closeSheet(); setTimeout(()=>openProj(r.dataset.hkey, r.dataset.hnid), 260); } } });
+  }
+  document.addEventListener('click', e=>{ const h=e.target.closest('[data-hist]'); if(h){ e.stopPropagation(); histSheet(h.dataset.hist); } }, true);
+  // invito con un QR: chi è accanto a te lo inquadra con la fotocamera
+  let qrLib=null;
+  const loadQR = () => qrLib || (qrLib = new Promise((res, rej)=>{ if(window.qrcode) return res(window.qrcode); const sc=document.createElement('script'); sc.src='qr.js'; sc.onload=()=>res(window.qrcode); sc.onerror=()=>{ qrLib=null; rej(); }; document.head.appendChild(sc); }));
+  async function showQR(pid, nid, mail, title){
+    const ov=$('#qrbox'), card=$('#qr-card');
+    card.innerHTML=`<span class="news-v">Invito</span><h2 id="qr-t">Inquadra il codice</h2><div class="qrimg"><span class="qr-wait">Preparo il codice…</span></div><p class="qr-p">Il link è personale per <b>${esc(mail)}</b>: chi lo apre entra in «${esc(title)}» dopo aver creato l’account con questo indirizzo.</p><button class="news-ok" type="button" id="qr-ok">Fatto</button>`;
+    ov.hidden=false; Sound.play('open');
+    try{
+      if(!PS() || !PS().inviteLink) throw 0;
+      const [link, qr] = await Promise.all([PS().inviteLink(pid, nid, mail, title), loadQR()]);
+      const q=qr(0,'M'); q.addData(link); q.make();
+      card.querySelector('.qrimg').innerHTML = q.createSvgTag({cellSize:6, margin:0, scalable:true});
+    }catch(er){ card.querySelector('.qrimg').innerHTML='<span class="qr-wait">Serve la connessione a internet per creare il codice.</span>'; }
+  }
+  $('#qrbox').addEventListener('click', e=>{ if(e.target.closest('#qr-ok') || e.target===$('#qrbox')){ const el=$('#qrbox'); el.classList.add('out'); setTimeout(()=>{ el.hidden=true; el.classList.remove('out'); }, 300); } });
+  // ascolti di commenti e presenza per le cartelle che ci sono adesso
+  let watchSig='', presNow=null;
+  function folderSync(){
+    if(!PS()) return;
+    const f=folders(), sig=f.map(x=>x.sid).sort().join('|');
+    if(sig!==watchSig && PS().watchFolders){ watchSig=sig; PS().watchFolders(f.map(x=>x.sid)); }
+    let ps=null; if(cur){ if(cur.startsWith('g:')) ps=cur.slice(2); else { const p=projects[cur]; if(p && members(p.share)) ps=p.share.sid; } }
+    if(ps!==presNow && PS().setPresence){ presNow=ps; PS().setPresence(ps); }
+  }
+  setInterval(()=>{ if(!document.hidden && Object.keys(pres).length) render(); }, 60000);
+
   /* --- cartelle condivise: cosa hanno fatto gli altri, e il riepilogo del giorno --- */
   const SEENKEY='plancia-condivisi-visto', DAYKEY='plancia-riepilogo-giorno', bootT=Date.now();
   if(!store.get(SEENKEY,0)) store.set(SEENKEY, bootT-2*864e5);
   const notified=new Set(); let briefDone=false, briefOpen=false;
-  function sharedEvents(since){
+  function sharedEvents(since, withMe){
     const me=meMail(), out=[]; if(!me) return out;
-    const scan=(nodes, key, folder)=>walk(nodes, n=>{
-      const by=String(n.by||'').toLowerCase(), mb=String(n.mb||'').toLowerCase();
-      if(by && by!==me && n.ba>since) out.push({k:n.id+':a'+n.ba, who:by, t:n.ba, add:true, n, key, folder});
-      if(mb && mb!==me && n.ma>since && n.mf && n.mf!=='creata' && !(mb===by && Math.abs(n.ma-(n.ba||0))<3000)) out.push({k:n.id+':m'+n.ma, who:mb, t:n.ma, n, key, folder});
+    folders().forEach(f=>{
+      const byId={};
+      walk(f.nodes, n=>{ byId[n.id]=n;
+        const by=String(n.by||'').toLowerCase(), mb=String(n.mb||'').toLowerCase();
+        if(by && (withMe || by!==me) && n.ba>since) out.push({k:n.id+':a'+n.ba, who:by, t:n.ba, add:true, n, key:f.key, folder:f.title, sid:f.sid});
+        if(mb && (withMe || mb!==me) && n.ma>since && n.mf && n.mf!=='creata' && !(mb===by && Math.abs(n.ma-(n.ba||0))<3000))
+          out.push({k:n.id+':m'+n.ma, who:mb, t:n.ma, n, key:f.key, folder:f.title, sid:f.sid, assign: n.ae===me && mb!==me && /assegnazione/.test(n.mf)});
+      });
+      (act[f.sid]||[]).forEach(a=>{ const e=String(a.e||'').toLowerCase(), n=byId[a.n]; if(!n || !(a.t>since) || (!withMe && e===me)) return;
+        out.push({k:'x:'+a.id+':'+a.t, who:e, t:a.t, n, key:f.key, folder:f.title, sid:f.sid, c:a.k==='c'?String(a.x||''):null, r:a.k==='r'?a.r:null}); });
     });
-    ownActive().forEach(([pid,p])=>{ if(p.share) scan(p.items, pid, p.title); else walk(p.items, n=>{ if(n.share) scan([n], pid, p.title+' › '+n.title); }); });
-    Object.entries(guest).forEach(([sid,g])=>scan(g.p.items, 'g:'+sid, g.meta.projTitle||'Cartella condivisa'));
     return out.sort((a,b)=>b.t-a.t);
   }
   function evText(e){
-    const who=esc(personName(e.who,false,true)), t='«'+esc(e.n.title||'senza titolo')+'»';
-    if(e.add) return `${who} ha aggiunto ${t}`;
-    if(String(e.n.mf)==='stato' && e.n.status==='done') return `${who} ha completato ${t}`;
-    return `${who} ha cambiato ${esc(withArticles(e.n.mf))} di ${t}`;
+    const mine=e.who===meMail(), t='«'+esc(e.n.title||'senza titolo')+'»';
+    const say=(he,you)=> mine ? you.charAt(0).toUpperCase()+you.slice(1) : esc(personName(e.who,false,true))+' '+he;
+    if(e.c!=null){ const x=e.c.length>70?e.c.slice(0,68).trim()+'…':e.c; return say('ha commentato','hai commentato')+` ${t}: “${esc(x)}”`; }
+    if(e.r) return say('ha risposto','hai risposto')+` «${esc(RISPL[e.r]||e.r)}» su ${t}`;
+    if(e.assign) return say('ti ha assegnato','ti sei assegnato')+` ${t}`;
+    if(e.add) return say('ha aggiunto','hai aggiunto')+` ${t}`;
+    if(String(e.n.mf)==='stato' && e.n.status==='done') return say('ha completato','hai completato')+` ${t}`;
+    return say('ha cambiato','hai cambiato')+` ${esc(withArticles(e.n.mf))} di ${t}`;
   }
   // capsula in alto, come l'isola dell'iPhone: compare quando qualcuno modifica una cartella mentre l'app è aperta
   function islandNote(e, more){
     const box=$('#toasts'); [...box.querySelectorAll('.toast')].forEach(o=>{ o.classList.add('out'); setTimeout(()=>o.remove(), 420); });
     const t=document.createElement('button'); t.type='button'; t.className='toast k-isl';
     t.innerHTML=`<span class="ico isl-av">${avatar(e.who)}</span><span class="txt"><b>${evText(e)}</b><small>${esc(e.folder)}${more?` · e altre ${more}`:''}</small></span>`;
-    box.appendChild(t); Sound.play('open'); buzz([8]);
+    box.appendChild(t); Sound.play('glass');
     const close=()=>{ if(t.classList.contains('out')) return; t.classList.add('out'); setTimeout(()=>t.remove(),420); };
     t.addEventListener('click', ()=>{ close(); openProj(e.key, e.n.id); });
     setTimeout(close, 5200);
   }
   function sharedWatch(){
+    try{ folderSync(); }catch(e){}
     clearTimeout(sharedWatch.t); sharedWatch.t=setTimeout(()=>{
       if(!briefDone || briefOpen) return;
       const seen=store.get(SEENKEY,0), ev=sharedEvents(seen).filter(e=>!notified.has(e.k));
@@ -4880,7 +5316,7 @@ body{font-size:15px;letter-spacing:0}
     const ev=sharedEvents(seen); ev.forEach(e=>notified.add(e.k));
     const items=agenda(), late=items.filter(x=>!x.doneToday && x.n.deadline && lateOf(x.n.deadline,x.n.time)),
       todayI=items.filter(x=>!x.doneToday && x.n.deadline && x.d===0 && !lateOf(x.n.deadline,x.n.allDay?'':(x.n.endTime||x.n.time)));
-    const pill=(()=>{ const st=store.get(PILLKEY,{})||{}; return st.day===day && st.pill ? st.pill : null; })();
+    const pill=(()=>{ const sl=pillSlot(); if(sl.kind==='cur') return {title:sl.p.titolo, text:sl.p.testo, c:'', tipo:sl.p.tipo, fonte:sl.p.fonte}; const st=store.get(PILLKEY,{})||{}; return st.day===day && st.pill ? st.pill : null; })();
     if(!daily && !ev.length) return false;
     const h=new Date().getHours(), hello=(h<5?'Buonanotte':h<13?'Buongiorno':h<18?'Buon pomeriggio':'Buonasera')+(settings.name?', '+settings.name:'');
     const row=(x,i)=>{ const p=getP(x.key)||{}; return `<button class="br-row" type="button" data-bkey="${esc(x.key)}" data-bnid="${x.n.id}" style="--i:${i}"><i class="adot" style="--ac:${areaColor(p.category)}"></i><span class="br-t">${esc(x.n.title)}<small>${esc(x.path)}</small></span><span class="br-m ${lateOf(x.n.deadline,x.n.time)?'red':''}">${lateOf(x.n.deadline,x.n.time)?(x.d<0?esc(fmtShort(x.n.deadline)):'in ritardo'):(x.n.allDay||!x.n.time?'oggi':esc(x.n.time))}</span></button>`; };
@@ -4893,7 +5329,8 @@ body{font-size:15px;letter-spacing:0}
       if(dueL.length) html+=`<div class="br-sec"><h3>Da fare oggi</h3>${dueL.map(x=>row(x,i++)).join('')}${dueMore>0?`<span class="br-more">e altre ${dueMore}</span>`:''}</div>`;
     }
     if(evL.length) html+=`<div class="br-sec br-sh"><h3>${I.users}Nelle cartelle condivise</h3>${evL.map(e=>`<button class="br-row" type="button" data-bkey="${esc(e.key)}" data-bnid="${e.n.id}" style="--i:${i++}">${avatar(e.who,'sm')}<span class="br-t">${evText(e)}<small>${esc(e.folder)}</small></span><span class="br-m">${esc(shortAgo(e.t))}</span></button>`).join('')}${ev.length>evL.length?`<span class="br-more">e altre ${ev.length-evL.length}</span>`:''}</div>`;
-    if(daily && pill) html+=`<div class="br-sec br-pill" style="--i:${i++};--ac:${areaColor(pill.c)}"><h3>Pillola del giorno</h3><b>${esc(pill.title)}</b><p>${esc(pill.text)}</p></div>`;
+    if(daily && pill) html+=`<div class="br-sec br-pill" style="--i:${i++};--ac:${areaColor(pill.c)}"><h3>${esc(pill.tipo?TIPI[pill.tipo]:'Pillola del giorno')}</h3><b>${esc(pill.title)}</b><p>${esc(pill.text)}</p>${pill.fonte?`<small class="br-src">${esc(pill.fonte)}</small>`:''}</div>`;
+    { const d=new Date(); if(daily && ((d.getMonth()===11 && d.getDate()>=20) || d.getMonth()===0) && store.get('plancia-anno-visto',0)!==yearOf()) html+=`<button type="button" class="br-year" id="brief-year" style="--i:${i++}"><span>Il tuo ${yearOf()} è pronto</span><small>Un anno di ${esc(appTitle())}, in poche schede</small>${I.chev}</button>`; }
     html+=`<button class="news-ok" type="button" id="brief-ok">${daily?'Inizia la giornata':'Ho visto'}</button>`;
     $('#brief-card').innerHTML=html; $('#brief').hidden=false; briefOpen=true; Sound.play('open');
     store.set(DAYKEY, day);
@@ -4905,6 +5342,7 @@ body{font-size:15px;letter-spacing:0}
   }
   $('#brief').addEventListener('click', e=>{
     const r=e.target.closest('[data-bkey]'); if(r){ closeBrief(()=>openProj(r.dataset.bkey, r.dataset.bnid)); return; }
+    if(e.target.closest('#brief-year')){ closeBrief(()=>openYear()); return; }
     if(e.target.closest('#brief-ok') || e.target===$('#brief')) closeBrief();
   });
   document.addEventListener('keydown', e=>{ if(!$('#brief').hidden && e.key==='Escape') closeBrief(); });
@@ -4921,13 +5359,118 @@ body{font-size:15px;letter-spacing:0}
   }
   document.addEventListener('visibilitychange', ()=>{ if(document.hidden || briefOpen || !briefDone) return; if(store.get(DAYKEY,'')!==isoOf(today())) openBrief(); });
 
+  /* --- modalità notte: dalle 22 alle 6 i colori si scaldano e si attenuano, con passaggi graduali --- */
+  function nightLevel(){ const d=new Date(), m=d.getHours()*60+d.getMinutes(); if(m>=1290) return Math.min(1,(m-1290)/60); if(m<=390) return Math.min(1,(390-m)/60); return 0; }
+  function nightTick(){ const v=settings.night!==false?nightLevel():0; const r=document.documentElement; r.style.setProperty('--night', v.toFixed(3)); r.classList.toggle('night', v>0); }
+  nightTick(); setInterval(nightTick, 60000);
+
+  /* --- effetti di stagione: pochi secondi dopo l'apertura, poi tutto torna fermo --- */
+  function seasonFx(force){
+    if(reduce || settings.season===false) return;
+    if(!force){ try{ if(sessionStorage.getItem('plancia-stagione')) return; sessionStorage.setItem('plancia-stagione','1'); }catch(e){} }
+    const mo=new Date().getMonth(), kind = mo===11||mo<=1 ? 'snow' : mo<=4 ? 'petals' : mo<=7 ? 'light' : 'leaves';
+    const cv=document.createElement('canvas'); cv.className='season'; cv.setAttribute('aria-hidden','true'); document.body.appendChild(cv);
+    const dpr=Math.min(2, devicePixelRatio||1), W=innerWidth, H=innerHeight; cv.width=W*dpr; cv.height=H*dpr; const g=cv.getContext('2d'); g.scale(dpr,dpr);
+    const th=document.documentElement.dataset.theme, dark = th==='dark' || (th!=='light' && matchMedia('(prefers-color-scheme: dark)').matches);
+    const R=(a,b)=>a+Math.random()*(b-a), n = kind==='light' ? 26 : Math.round(Math.min(46, W/18));
+    const ps=Array.from({length:n},(_,i)=>({x:R(0,W), y:R(-H*.2,H*.85), r:kind==='snow'?R(1.8,3.8):kind==='light'?R(1,2.4):R(4,7), vy:kind==='snow'?R(26,56):kind==='light'?R(-6,-14):R(30,60), sw:R(.6,1.6), ph:R(0,6.28), rot:R(0,6.28), vr:R(-1.6,1.6), hue:R(0,1)}));
+    if(kind==='light') ps.forEach(q=>{ q.y=R(H*.1,H*.8); });
+    const COL={ snow:dark?'rgba(255,255,255,.75)':'rgba(125,148,185,.62)', petals:['#f4b6c2','#f7cdd5','#eba3b5'], leaves:['#c9862c','#b5652a','#d9a441','#9c5a2e'], light:'rgba(255,196,92,' };
+    let t0=performance.now(), last=t0, life=7200;
+    (function frame(now){
+      const t=now-t0, dt=Math.min(.05,(now-last)/1000); last=now; g.clearRect(0,0,W,H);
+      const fade = t<900 ? t/900 : t>life-1600 ? Math.max(0,(life-t)/1600) : 1;
+      if(kind==='light'){ const gr=g.createRadialGradient(W*.5,-H*.1,0,W*.5,-H*.1,H*.9); gr.addColorStop(0,`rgba(255,190,90,${.20*fade})`); gr.addColorStop(1,'rgba(255,190,90,0)'); g.fillStyle=gr; g.fillRect(0,0,W,H); }
+      ps.forEach(q=>{ q.ph+=dt*q.sw; q.y+=q.vy*dt; q.x+=Math.sin(q.ph)*(kind==='snow'?12:kind==='light'?6:28)*dt; q.rot+=q.vr*dt;
+        g.globalAlpha=fade;
+        if(kind==='snow'){ g.fillStyle=COL.snow; g.beginPath(); g.arc(q.x,q.y,q.r,0,6.283); g.fill(); }
+        else if(kind==='light'){ g.fillStyle=COL.light+(.35+.3*Math.sin(q.ph*2))+')'; g.beginPath(); g.arc(q.x,q.y,q.r,0,6.283); g.fill(); }
+        else { const arr=COL[kind]; g.save(); g.translate(q.x,q.y); g.rotate(q.rot); g.scale(1, .55+.45*Math.cos(q.ph*1.7)); g.fillStyle=arr[Math.floor(q.hue*arr.length)];
+          g.beginPath(); if(kind==='petals'){ g.ellipse(0,0,q.r,q.r*.62,0,0,6.283); } else { g.moveTo(-q.r,0); g.quadraticCurveTo(0,-q.r*.9,q.r,0); g.quadraticCurveTo(0,q.r*.9,-q.r,0); } g.fill(); g.restore(); }
+      });
+      g.globalAlpha=1;
+      if(t<life) requestAnimationFrame(frame); else cv.remove();
+    })(t0);
+  }
+  setTimeout(()=>{ if(!document.hidden) seasonFx(false); }, intro ? 2500 : 700);
+
+  /* --- il tuo anno: a fine dicembre, una piccola rivista a schede --- */
+  const yearOf = () => { const d=new Date(); return d.getMonth()===0 ? d.getFullYear()-1 : d.getFullYear(); };
+  const yearWindow = () => { const d=new Date(); return d.getMonth()===11 || (d.getMonth()===0 && d.getDate()<=31); };
+  function yearStats(){
+    const Y=yearOf(), a=new Date(Y,0,1).getTime(), b=new Date(Y+1,0,1).getTime(), months=Array(12).fill(0), byCat={};
+    let done=0; const projDone=[], people={};
+    Object.entries(projects).forEach(([pid,p])=>{
+      if(p.inbox) return;
+      let leaves=0, last=0;
+      walk(p.items, n=>{ if(n.children.length) return; leaves++; if(n.status==='done' && n.completedAt>=a && n.completedAt<b){ done++; months[new Date(n.completedAt).getMonth()]++; const c=p.category||'Senza ambito'; byCat[c]=(byCat[c]||0)+1; } if(n.completedAt>last) last=n.completedAt; });
+      if(projStatus(p)==='done' && last>=a && last<b && leaves) projDone.push({p, leaves});
+      const sh=[]; if(members(p.share)) sh.push(p.share); walk(p.items,n=>{ if(members(n.share)) sh.push(n.share); });
+      sh.forEach(x=>Object.keys(x.members).forEach(e=>{ people[lc(e)]=(people[lc(e)]||0)+1; }));
+    });
+    Object.values(guest).forEach(g=>{ const o=lc(g.meta.ownerEmail); if(o) people[o]=(people[o]||0)+1; });
+    const mi=months.indexOf(Math.max(...months)), cat=Object.entries(byCat).sort((x,y)=>y[1]-x[1])[0];
+    projDone.sort((x,y)=>y.leaves-x.leaves);
+    return {Y, done, months, month: done?mi:-1, cat, big: projDone[0]||null, nDone: projDone.length, people:Object.entries(people).sort((x,y)=>y[1]-x[1]).map(x=>x[0]).slice(0,5)};
+  }
+  const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  let yearIdx=0, yearT=null, yearSlides=[];
+  function openYear(){
+    const st=yearStats(), Y=st.Y; yearIdx=0;
+    const bars=st.months.map((v,i)=>`<i style="--h:${st.done?Math.round(v/Math.max(...st.months)*100):0}%;--k:${i}" class="${i===st.month?'top':''}"></i>`).join('');
+    yearSlides=[
+      {ac:'var(--accent)', html:`<span class="yk">Il tuo ${Y}</span><h2 class="yh">Un anno di ${esc(appTitle())}</h2><p class="yp">Ecco com’è andata. Tocca per andare avanti.</p>`},
+      {ac:'var(--accent)', html:`<span class="yk">Voci completate</span><b class="ybig" data-yroll="${st.done}">${st.done}</b><p class="yp">${st.done?'Una per una, spuntate nel corso dell’anno.':'Il conto parte da qui: l’anno prossimo sarà pieno.'}</p>`},
+      st.month>=0 ? {ac:'var(--accent)', html:`<span class="yk">Il mese più intenso</span><h2 class="yh cap1">${MESI[st.month]}</h2><div class="ybars">${bars}</div><p class="yp">${st.months[st.month]} ${st.months[st.month]===1?'voce completata':'voci completate'} in un solo mese.</p>`} : null,
+      st.cat ? {ac:areaColor(st.cat[0]), html:`<span class="yk">L’ambito a cui hai dato di più</span><div class="ycat">${areaMark(st.cat[0])}<h2 class="yh">${esc(st.cat[0])}</h2></div><p class="yp">${st.cat[1]} ${st.cat[1]===1?'voce completata':'voci completate'}.</p>`} : null,
+      st.big ? {ac:areaColor(st.big.p.category), html:`<span class="yk">Il progetto concluso più grande</span><h2 class="yh">${esc(st.big.p.title)}</h2><p class="yp">${st.big.leaves} ${st.big.leaves===1?'voce':'voci'}, tutte completate.${st.nDone>1?` In tutto hai chiuso ${st.nDone} progetti.`:''}</p>`} : null,
+      st.people.length ? {ac:'var(--accent)', html:`<span class="yk">Con chi hai condiviso di più</span><div class="yppl">${st.people.map((e,i)=>`<span style="--k:${i}">${avatar(e,'lg')}<small>${esc(personName(e,false,true))}</small></span>`).join('')}</div><p class="yp">Cartelle condivise, aggiornate insieme.</p>`} : null,
+      {ac:'var(--accent)', html:`<span class="yk">${Y+1}</span><h2 class="yh">${esc(appTitle())}</h2><p class="yp">Pronta per il prossimo anno.</p><div class="ybtns"><button type="button" class="ysave" id="year-save">Salva come immagine</button><button type="button" class="yclose2" id="year-close2">Chiudi</button></div>`}
+    ].filter(Boolean);
+    const el=$('#year');
+    el.innerHTML=`<div class="ytop"><div class="ydots">${yearSlides.map((_, i)=>`<i data-yd="${i}"><b></b></i>`).join('')}</div><button type="button" class="yx" id="year-x" aria-label="Chiudi">${I.x}</button></div><div class="ystage" id="ystage"></div>`;
+    el.hidden=false; Sound.play('project'); yearGo(0);
+  }
+  function yearGo(i){
+    if(i<0) i=0; if(i>=yearSlides.length){ closeYear(); return; }
+    yearIdx=i; const sl=yearSlides[i], st=$('#ystage'); clearTimeout(yearT);
+    st.style.setProperty('--ac', sl.ac); st.innerHTML=`<div class="yslide">${sl.html}</div>`;
+    $$('#year .ydots i').forEach((d,k)=>{ d.className = k<i?'done':k===i?'now':''; });
+    const r=st.querySelector('[data-yroll]'); if(r && !reduce){ roll(r, 0, +r.dataset.yroll, '', 250); }
+    Sound.play(i?'tap':'open');
+    if(i<yearSlides.length-1) yearT=setTimeout(()=>yearGo(i+1), 5600);
+  }
+  function closeYear(){ clearTimeout(yearT); const el=$('#year'); el.classList.add('out'); setTimeout(()=>{ el.hidden=true; el.classList.remove('out'); el.innerHTML=''; }, 320); store.set('plancia-anno-visto', yearOf()); }
+  $('#year').addEventListener('click', e=>{
+    if(e.target.closest('#year-x') || e.target.closest('#year-close2')){ closeYear(); return; }
+    if(e.target.closest('#year-save')){ yearImage(); return; }
+    const d=e.target.closest('[data-yd]'); if(d){ yearGo(+d.dataset.yd); return; }
+    if(e.target.closest('.ystage')){ yearGo(yearIdx + (e.clientX < innerWidth*0.3 ? -1 : 1)); }
+  });
+  document.addEventListener('keydown', e=>{ if($('#year').hidden) return; if(e.key==='Escape') closeYear(); else if(e.key==='ArrowRight') yearGo(yearIdx+1); else if(e.key==='ArrowLeft') yearGo(yearIdx-1); });
+  // immagine riassuntiva, da salvare o condividere
+  async function yearImage(){
+    const st=yearStats(), c=document.createElement('canvas'), W=1080, H=1350; c.width=W; c.height=H; const g=c.getContext('2d');
+    const css=getComputedStyle(document.documentElement), acc=css.getPropertyValue('--accent').trim()||'#2a56c6', font=css.getPropertyValue('--font').trim()||'system-ui';
+    g.fillStyle='#fbfbfa'; g.fillRect(0,0,W,H);
+    g.fillStyle=acc; g.font=`500 34px ${font}`; g.fillText('Il tuo '+st.Y, 90, 150);
+    g.fillStyle='#161616'; g.font=`600 76px ${font}`; g.fillText(appTitle(), 90, 240);
+    const rows=[[String(st.done),'voci completate'], [st.month>=0?MESI[st.month]:'—','il mese più intenso'], [st.cat?st.cat[0]:'—','l’ambito a cui hai dato di più'], [st.big?st.big.p.title:'—','il progetto concluso più grande']];
+    rows.forEach(([v,l],i)=>{ const y=420+i*220; g.fillStyle='#161616'; g.font=`500 ${i?64:120}px ${font}`; let t=v; while(g.measureText(t).width>900 && t.length>3) t=t.slice(0,-2); if(t!==v) t+='…'; g.fillText(t, 90, y); g.fillStyle='#8a8a8a'; g.font=`400 32px ${font}`; g.fillText(l, 92, y+50); g.fillStyle='rgba(0,0,0,.07)'; g.fillRect(90, y+100, 900, 2); });
+    g.fillStyle='#8a8a8a'; g.font=`400 28px ${font}`; g.fillText('Plancia', 90, H-90);
+    c.toBlob(async b=>{ const f=new File([b], `il-mio-${st.Y}.png`, {type:'image/png'});
+      try{ if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:'Il mio '+st.Y}); return; } }catch(e){ if(e && e.name==='AbortError') return; }
+      const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=f.name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000); }, 'image/png');
+  }
+  { const yb=$('#year-open'); if(yearWindow()){ yb.hidden=false; yb.textContent='Il tuo '+yearOf(); } yb.addEventListener('click', openYear); }
+
   /* ---------- easter egg ---------- */
   function egg(key, head, text, accent){
     const fresh=!eggs()[key]; if(fresh) bump('easter_egg');
     if(fresh){ prefs.eggs=Object.assign({}, eggs(), {[key]:Date.now()}); if(accent) prefs.accent=accent; prefs.u=Date.now(); save(); }
     else if(accent){ setPref('accent', accent); }
     $('#set-accent').innerHTML=swatches(); applyTheme();
-    if(fresh || accent){ Sound.play('project'); buzz([12,40,12]); eggPop(key, head, text); }
+    if(fresh || accent){ Sound.play('project'); eggPop(key, head, text); }
   }
   // la scoperta compare al centro dello schermo, con un'illustrazione animata
   const EGGART = {
@@ -5027,6 +5570,12 @@ body{font-size:15px;letter-spacing:0}
   $('#set-theme').addEventListener('click', e=>{ const b=e.target.closest('[data-v]'); if(!b) return; settings.theme=b.dataset.v; store.set(SETKEY,settings); applyTheme(); Sound.play('tap'); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
   $('#set-sound').checked = settings.sound!==false;
+  $('#set-hapt').checked = settings.haptics!==false;
+  $('#set-hapt').addEventListener('change', e=>{ settings.haptics=e.target.checked; store.set(SETKEY,settings); if(settings.haptics) buzz([10,40,14]); });
+  $('#set-night').checked = settings.night!==false;
+  $('#set-night').addEventListener('change', e=>{ settings.night=e.target.checked; store.set(SETKEY,settings); nightTick(); });
+  $('#set-season').checked = settings.season!==false;
+  $('#set-season').addEventListener('change', e=>{ settings.season=e.target.checked; store.set(SETKEY,settings); if(settings.season) seasonFx(true); });
   $('#set-sound').addEventListener('change', e=>{ settings.sound = e.target.checked; store.set(SETKEY,settings); if(settings.sound) Sound.play('done'); });
   $('#tpl-list').addEventListener('click', e=>{ const b=e.target.closest('[data-del-tpl]'); if(!b) return; const id=b.dataset.delTpl, t=projects[id]; if(!t) return;
     withUndo('Modello: '+t.title, ()=>{ delete projects[id]; deleted[id]=Date.now(); }); });
@@ -5154,28 +5703,44 @@ body{font-size:15px;letter-spacing:0}
       const src=a.createBufferSource(); src.buffer=buf; const f=a.createBiquadFilter(); f.type='lowpass'; f.frequency.setValueAtTime(2200,t); f.frequency.exponentialRampToValueAtTime(300,t+dur);
       const g=a.createGain(); g.gain.value=vol; src.connect(f).connect(g).connect(a.destination); src.start(t);
     }
+    // una sola famiglia di suoni, tutti in re maggiore: brevi, morbidi, con un piccolo riverbero
+    let rv=null;
+    function room(a){ if(rv) return rv; const d=a.createDelay(), fb=a.createGain(), lp=a.createBiquadFilter(), out=a.createGain(); d.delayTime.value=.085; fb.gain.value=.28; lp.type='lowpass'; lp.frequency.value=2400; out.gain.value=.35; d.connect(lp).connect(fb).connect(d); lp.connect(out).connect(a.destination); rv=d; return rv; }
+    function bell(f, t0, dur, vol){
+      const a=actx(); if(!a) return; const t=a.currentTime+t0, g=a.createGain(), wet=room(a);
+      [[1,1],[2,.22],[3.01,.07]].forEach(([m,v])=>{ const o=a.createOscillator(), og=a.createGain(); o.type='sine'; o.frequency.value=f*m; og.gain.value=v; o.connect(og).connect(g); o.start(t); o.stop(t+dur+.05); });
+      g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.006); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      g.connect(a.destination); g.connect(wet);
+    }
+    function tick(f, vol){ const a=actx(); if(!a) return; const t=a.currentTime, o=a.createOscillator(), g=a.createGain(), hp=a.createBiquadFilter(); o.type='triangle'; o.frequency.value=f; hp.type='highpass'; hp.frequency.value=1200; g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(0.0001,t+.03); o.connect(hp).connect(g).connect(a.destination); o.start(t); o.stop(t+.04); }
+    const N={D5:587.3,E5:659.3,Fs5:740,A5:880,B5:987.8,D6:1174.7,Fs6:1480,A6:1760};
     const S={
-      tap:()=>tone(1800,0,.025,.012),
-      doing:()=>tone(660,0,.09,.028,820),
-      todo:()=>tone(560,0,.08,.022,440),
-      done:()=>{ tone(880,0,.09,.03); tone(1320,.06,.14,.024); },
-      project:()=>[660,880,1100,1320].forEach((f,i)=>tone(f,i*.07,.22,.026)),
-      add:()=>tone(740,0,.07,.024,1000),
-      del:()=>soft(.16,.05),
-      open:()=>tone(520,0,.06,.016,640),
-      close:()=>tone(600,0,.05,.014,480),
-      pick:()=>tone(1000,0,.03,.018),
-      drop:()=>{ tone(760,0,.04,.02); tone(1020,.035,.05,.016); },
-      menu:()=>tone(900,0,.035,.014,1050)
+      tap:()=>tick(2350,.010),
+      pick:()=>tick(1975,.012),
+      menu:()=>tick(2637,.009),
+      drop:()=>{ tick(1760,.012); bell(N.D6,.02,.09,.008); },
+      open:()=>{ tone(N.A5,0,.09,.012,N.D6); },
+      close:()=>{ tone(N.D6,0,.08,.010,N.A5); },
+      add:()=>bell(N.Fs6,0,.18,.016),
+      doing:()=>bell(N.E5,0,.22,.016),
+      todo:()=>{ bell(N.A5,0,.12,.013); bell(N.Fs5,.06,.16,.011); },
+      done:()=>{ bell(N.A5,0,.16,.02); bell(N.D6,.075,.34,.022); },
+      project:()=>{ [N.D5,N.Fs5,N.A5,N.D6].forEach((f,i)=>bell(f,i*.075,.5,.016)); bell(N.A6,.32,.7,.008); },
+      send:()=>{ tone(N.D6,0,.07,.010,N.A6); bell(N.D6,.05,.16,.010); },
+      glass:()=>{ bell(N.B5,0,.35,.014); bell(N.Fs6,.03,.4,.008); },
+      del:()=>{ soft(.16,.045); tone(220,0,.08,.02,150); }
     };
-    return { play(n){ if(settings.sound===false) return; try{ S[n] && S[n](); }catch(e){} } };
+    // a ogni suono la sua vibrazione: un colpetto, un doppio, un'onda
+    const H={ tap:[4], pick:[6], drop:[8], add:[10], doing:[8], todo:[6], done:[10,40,14], project:[14,50,14,50,30], send:[6,30,6], glass:[8,60,8], del:[18], menu:[4] };
+    return { play(n){ if(settings.haptics!==false && H[n] && n!=='tap') buzz(H[n]); if(settings.sound===false) return; try{ S[n] && S[n](); }catch(e){} } };
   })();
   // vibrazione leggera: su Android con vibrate, su iPhone recenti con l'interruttore nascosto di Safari
   let haptL=null;
   const buzz = p => {
     if(navigator.vibrate){ try{ navigator.vibrate(p); }catch(e){} return; }
     if(!/iPhone|iPad/.test(navigator.userAgent)) return;
-    try{ if(!haptL){ haptL=document.createElement('label'); haptL.className='hapt'; haptL.setAttribute('aria-hidden','true'); const i=document.createElement('input'); i.type='checkbox'; i.setAttribute('switch',''); i.tabIndex=-1; haptL.appendChild(i); document.body.appendChild(haptL); } haptL.click(); }catch(e){}
+    const pulses=p.filter((x,i)=>i%2===0).length, gaps=p.filter((x,i)=>i%2===1);
+    try{ if(!haptL){ haptL=document.createElement('label'); haptL.className='hapt'; haptL.setAttribute('aria-hidden','true'); const i=document.createElement('input'); i.type='checkbox'; i.setAttribute('switch',''); i.tabIndex=-1; haptL.appendChild(i); document.body.appendChild(haptL); } let at=0; for(let k=0;k<pulses;k++){ setTimeout(()=>haptL.click(), at); at+=(gaps[k]||40)+30; } }catch(e){}
   };
 
   /* ---------- avvisi in alto e anello di luce ---------- */
@@ -5278,7 +5843,7 @@ body{font-size:15px;letter-spacing:0}
       const local = cg ? M.flatten(cg.p.items) : [];
       const m = M.mergeFlat(local, d.nodes||[], cg?cg.p.deletedNodes:{}, d.deletedNodes||{});
       const items = M.unflatten(m.list, M.ROOT).map(n=>M.normalizeNode(n));
-      const meta = {projTitle:d.projTitle||'', ownerEmail:d.ownerEmail||'', perm:d.perm, log:d.log||[], rootId:d.rootId};
+      const meta = {projTitle:d.projTitle||'', ownerEmail:d.ownerEmail||'', perm:d.perm, log:d.log||[], rootId:d.rootId, people:[...(d.editors||[]), ...(d.readers||[])].map(x=>String(x).toLowerCase())};
       const pendingLocal = cg && JSON.stringify(M.mergeFlat(d.nodes||[],[],{},{}).list.map(x=>[x.id,x.u]).sort()) !== JSON.stringify(m.list.map(x=>[x.id,x.u]).sort());
       guest[sid]={meta, p:{items, deletedNodes:m.del}, lastAction:cg?cg.lastAction:''};
       saveGuest(); render();
@@ -5293,6 +5858,9 @@ body{font-size:15px;letter-spacing:0}
     inviteBusy(on){ gateBusy=!!on; updateGate(); },
     inviteError(m){ gateBusy=false; gateMsg=m||''; updateGate(); },
     version: APPV,
+    activity(sid, list){ act[sid]=list||[]; clearTimeout(this._at); this._at=setTimeout(()=>{ render(); if(discOpen && discOpen.sid===sid) discOpen.redraw(); sharedWatch(); }, 120); },
+    pills(list){ adminPills=(list||[]).map(x=>({id:x.id, tipo:x.tipo, titolo:x.titolo, testo:x.testo, fonte:x.fonte, link:x.link, img:x.img, data:x.data, attiva:x.attiva, t:x.t})); store.set('plancia-pillole-admin', adminPills); renderPill(); renderAdminPills(); },
+    presence(sid, m){ pres[sid]=m||{}; clearTimeout(this._pt); this._pt=setTimeout(()=>render(), 200); },
     usageCounts(){
       let voci=0, fatte=0, cond=0; const act=ownActive();
       act.forEach(([,p])=>walk(p.items,n=>{ if(!n.children.length){ voci++; if(n.status==='done') fatte++; } if(n.share) cond++; }));
@@ -5326,7 +5894,63 @@ body{font-size:15px;letter-spacing:0}
     try{ adminData = await window.PlanciaSync.loadStats(); }catch(e){ adminData=null; adminErr = e && e.code==='permission-denied' ? 'Firebase non permette la lettura: aggiorna le regole di sicurezza (vedi LEGGIMI, sezione 2).' : 'Non è stato possibile caricare le statistiche. Riprova.'; }
     renderAdmin();
   }
+  // pillole scritte dall'amministratore: le vedono tutti, nella rotazione o nel giorno scelto
+  function renderAdminPills(){
+    const el=$('#adm-pills'); if(!el) return;
+    if(!(window.PlanciaSync && window.PlanciaSync.isAdmin && window.PlanciaSync.isAdmin())){ el.innerHTML=''; return; }
+    const list=adminPills.slice().sort((a,b)=>(b.t||0)-(a.t||0));
+    el.innerHTML=`<section class="dvcard glass apills"><div class="dvh"><h3>Pillole</h3><button type="button" class="pillbtn" id="apill-new">${I.plus}Nuova pillola</button></div>
+      ${list.length?`<div class="aplist">${list.map(x=>`<button type="button" class="aprow ${x.attiva===false?'off':''}" data-apill="${esc(x.id)}"><span class="cap">${esc(TIPI[x.tipo]||x.tipo)}</span><span class="apt">${esc(x.titolo||'Senza titolo')}<small>${x.data?'Esce il '+esc(fmtShort(x.data)):'Nella rotazione'}${x.attiva===false?' · sospesa':''}</small></span>${I.chev}</button>`).join('')}</div>`
+        :'<p class="dvnote">Le pillole che scrivi qui le vedono tutti gli utenti, alternate a quelle già presenti. Con una data, escono proprio quel giorno.</p>'}</section>`;
+  }
+  document.addEventListener('click', e=>{ if(e.target.closest('#apill-new')){ pillSheet(null); return; } const r=e.target.closest('[data-apill]'); if(r){ pillSheet(adminPills.find(x=>x.id===r.dataset.apill)||null); } });
+  function pillSheet(p0){
+    const p=Object.assign({tipo:'normativa', titolo:'', testo:'', fonte:'', link:'', img:'', data:'', attiva:true}, p0||{});
+    const prev=()=>{ const b=$('#ap-prev'); if(b) b.innerHTML=curCard(Object.assign({}, p, {grafico:''}), false); };
+    const html=`<div class="shead"><button class="navb" type="button" data-close>Annulla</button><h3>${p0?'Pillola':'Nuova pillola'}</h3><button class="navb strong" type="button" id="ap-save">Salva</button></div>
+      <div class="apf">
+        <div class="chips" id="ap-tipo">${Object.entries(TIPI).map(([k,l])=>`<button type="button" class="chip" data-tipo="${k}" aria-pressed="${p.tipo===k}">${esc(l)}</button>`).join('')}</div>
+        <input class="field" id="ap-titolo" maxlength="120" placeholder="Titolo, una riga" value="${esc(p.titolo)}">
+        <textarea class="field" id="ap-testo" rows="4" maxlength="600" placeholder="Il testo: breve, preciso, verificato">${esc(p.testo)}</textarea>
+        <span class="apcount" id="ap-count">${p.testo.length}/600</span>
+        <input class="field" id="ap-fonte" maxlength="200" placeholder="Fonte, per esempio L. 24/2017, art. 4" value="${esc(p.fonte)}">
+        <input class="field" id="ap-link" type="url" maxlength="400" placeholder="Link alla fonte (facoltativo)" value="${esc(p.link)}">
+        <label class="srow apdate"><span class="lab">Esce in un giorno preciso</span><input type="date" id="ap-data" value="${esc(p.data)}"></label>
+        <label class="srow"><span class="lab">Attiva</span><input type="checkbox" class="switch" id="ap-attiva" ${p.attiva!==false?'checked':''}></label>
+        <div class="apimg"><button type="button" class="pillbtn" id="ap-pick">${I.image}${p.img?'Cambia immagine':'Aggiungi un’immagine'}</button>${p.img?'<button type="button" class="linkbtn" id="ap-noimg">Togli</button>':''}<input type="file" id="ap-file" accept="image/*" hidden></div>
+        <div class="flabel">Anteprima</div><div id="ap-prev" class="apprev"></div>
+        ${p0?'<button type="button" class="linkbtn red" id="ap-del">Elimina la pillola</button>':''}
+        <span class="stat" id="ap-stat"></span>
+      </div>`;
+    openSheet(html, {
+      input(e){ const id=e.target.id; if(id==='ap-titolo') p.titolo=e.target.value; if(id==='ap-testo'){ p.testo=e.target.value; $('#ap-count').textContent=p.testo.length+'/600'; } if(id==='ap-fonte') p.fonte=e.target.value; if(id==='ap-link') p.link=e.target.value; prev(); },
+      async change(e){ const id=e.target.id; if(id==='ap-data') p.data=e.target.value; if(id==='ap-attiva') p.attiva=e.target.checked;
+        if(id==='ap-file' && e.target.files[0]){ try{ p.img=await shrinkImg(e.target.files[0], 900, .82); $('#ap-stat').textContent='Immagine pronta.'; }catch(er){ $('#ap-stat').textContent='Questa immagine non si può usare.'; } }
+        prev(); },
+      async click(e){
+        const t=e.target.closest('[data-tipo]'); if(t){ p.tipo=t.dataset.tipo; $$('#ap-tipo .chip').forEach(c=>c.setAttribute('aria-pressed', c===t)); prev(); return; }
+        if(e.target.closest('#ap-pick')){ $('#ap-file').click(); return; }
+        if(e.target.closest('#ap-noimg')){ p.img=''; prev(); e.target.remove(); return; }
+        if(e.target.closest('#ap-del')){ try{ await PS().deletePill(p.id); Sound.play('del'); closeSheet(); }catch(er){ $('#ap-stat').textContent='Non è stato possibile eliminarla.'; } return; }
+        if(e.target.closest('#ap-save')){
+          if(!p.titolo.trim() || !p.testo.trim()){ $('#ap-stat').textContent='Servono almeno titolo e testo.'; return; }
+          $('#ap-stat').textContent='Salvataggio…';
+          try{ await PS().savePill(p); Sound.play('done'); closeSheet(); toast({kind:'done', head:'Pillola salvata', text:p.data?'Uscirà il '+fmtShort(p.data):'Entra nella rotazione'}); }
+          catch(er){ $('#ap-stat').textContent = PS().message ? PS().message(er) : 'Non è stato possibile salvare.'; }
+        }
+      }
+    });
+    prev();
+  }
+  // immagine ridotta e compressa, per le pillole
+  function shrinkImg(file, max, q){
+    return new Promise((res, rej)=>{ const url=URL.createObjectURL(file), im=new Image();
+      im.onload=()=>{ const k=Math.min(1, max/Math.max(im.width, im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(url);
+        let qq=q, out=c.toDataURL('image/jpeg', qq); while(out.length>290000 && qq>.4){ qq-=.1; out=c.toDataURL('image/jpeg', qq); } res(out); };
+      im.onerror=()=>{ URL.revokeObjectURL(url); rej(); }; im.src=url; });
+  }
   function renderAdmin(){
+    renderAdminPills();
     const el=$('#adm-body');
     if(!(window.PlanciaSync && window.PlanciaSync.isAdmin())){ el.innerHTML='<div class="ozero glass">Questa sezione è riservata all’amministratore.</div>'; return; }
     if(adminErr){ el.innerHTML=`<div class="ozero glass">${esc(adminErr)}</div>`; return; }

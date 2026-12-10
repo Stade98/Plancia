@@ -263,6 +263,32 @@ Le cartelle condivise hanno un bordo colorato attorno a tutte le fasi, con la sc
 
 Disegno preparato in Subframe (pagina «Cartella condivisa» del progetto Plancia) e riportato nell'app. La cartella o la fase condivisa ha una sola linea di colore sottile, senza alone e senza sfondo. Sopra compare una scritta semplice con i nomi: «Condivisa con Tiziana Lala» per chi condivide, «Condivisa da …» per chi riceve. Sotto ogni voce: «Aggiunta da Tiziana Lala · data cambiata da te · 1 h fa». I nomi si ricavano dalla parte dell'indirizzo email prima della chiocciola. Anche il riquadro «Condivisi con me» sul Tabellone è più sobrio.
 
+## Cartelle condivise vive, pillole e dettagli (versione 44)
+
+Contiene anche le versioni 42 e 43 (sezioni successive). File nuovi da caricare: `pillole.js` e `qr.js`.
+
+**Contorno nel Tabellone.** Un progetto condiviso per intero ha un bordo blu leggero con «Condivisa con …» e le foto; se è condivisa solo una fase, il bordo racchiude soltanto quella fase. Su telefono e computer.
+
+**Commenti, risposte rapide, assegnazione.** Nelle cartelle condivise, l’icona a fumetto accanto a una voce (o «Commenta e rispondi» nel menu) apre la Discussione: la tua risposta (Letto, Ci sto lavorando, Ci sto pensando, Da discutere, Da rivedere, Approvato, Non ancora), a chi è assegnata la voce e i commenti. Le risposte compaiono sotto la voce con foto e nome; la persona assegnata compare tra le etichette. Commenti e risposte stanno su Firebase in `condivisi/{id}/attivita`: li vedono solo i membri della cartella, ognuno può cancellare solo i propri. Arrivano anche come capsula dall’alto e nel riepilogo «Mentre eri via».
+
+**Chi è dentro adesso.** Mentre una cartella condivisa è aperta, l’app segna la tua presenza ogni minuto in `condivisi/{id}/presenza`. Gli altri vedono un anello verde sulla tua foto e «qui ora».
+
+**Cronologia.** L’icona con l’orologio nella barra della cartella apre tutto ciò che è successo, giorno per giorno. Toccando una riga si apre la voce.
+
+**Invito con un QR.** Accanto a ogni persona nella condivisione c’è «QR»: il codice contiene il link personale dell’invito, da inquadrare con la fotocamera.
+
+**Traguardi.** Su una voce con data, «Traguardo con conto alla rovescia» nel menu. In cima al progetto compare il conto dei giorni con un anello che si svuota; nel Tabellone, accanto al progetto, «23 g». Ambra negli ultimi 3 giorni, blu il giorno stesso.
+
+**Messa a fuoco.** Il progetto si apre dal punto toccato, mentre il Tabellone dietro si allontana e si sfoca; chiudendolo torna indietro verso lo stesso punto.
+
+**Icone, cifre, notte, stagioni, suoni.** Gli ambiti mostrano la loro icona nel colore dell’ambito. Percentuali e numeri usano il carattere Geist e scorrono come un contachilometri. Dalle 22 alle 6 i colori si scaldano gradualmente (Impostazioni, «Modalità notte»). All’apertura, per pochi secondi, neve da dicembre a febbraio, petali in primavera, luce d’estate, foglie in autunno (Impostazioni, «Effetti di stagione»). I suoni sono stati rifatti in un’unica tonalità, ognuno con la sua vibrazione (Impostazioni, «Vibrazioni»); su iPhone la vibrazione usa l’interruttore di Safari e funziona solo con i colpi singoli o ripetuti.
+
+**Il tuo anno.** Da dicembre in Impostazioni c’è «Il tuo 2026»; dal 20 dicembre compare anche nel riepilogo del mattino. Schede a scorrimento con voci completate, mese più intenso, ambito, progetto concluso più grande e persone con cui hai condiviso; l’ultima permette di salvare un’immagine riassuntiva.
+
+**Pillole.** La pillola del giorno alterna la voce di Wikipedia legata ai tuoi progetti con una raccolta di pillole su normativa, diritto e management sanitario e frasi d’autore (`pillole.js`), ognuna verificata sulla fonte indicata, alcune con un’infografica. Nella pagina Amministrazione la sezione «Pillole» permette di scriverne di nuove, con immagine facoltativa e una data di uscita: le vedono tutti gli utenti, le scrive solo l’amministratore (raccolta `pillole` su Firebase).
+
+**Regole Firebase.** Servono le nuove sezioni di `regole-firestore.txt`: funzione `membro`, `condivisi/{sid}/attivita`, `condivisi/{sid}/presenza`, `pillole`.
+
 ## Riepilogo del giorno e modifiche degli altri (versione 43)
 
 Contiene anche tutto ciò che era nella versione 42 (sezione successiva).

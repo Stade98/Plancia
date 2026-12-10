@@ -34,6 +34,9 @@
     // chi ha aggiunto la voce e chi l'ha modificata per ultimo (utile nelle cartelle condivise)
     if (n.by) { out.by = String(n.by).slice(0, 120); if (n.ba) out.ba = +n.ba || 0; }
     if (n.mb) { out.mb = String(n.mb).slice(0, 120); out.mf = String(n.mf || '').slice(0, 80); out.ma = +n.ma || 0; }
+    // traguardo con il conto alla rovescia, e persona della cartella a cui è assegnata la voce
+    if (n.goal && okDate(n.deadline)) out.goal = true;
+    if (n.ae) out.ae = String(n.ae).toLowerCase().slice(0, 120);
     return out;
   }
 

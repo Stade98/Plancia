@@ -258,7 +258,7 @@ async function avvia() {
       return utente.emailVerified;
     },
     // invito automatico: Firebase manda all'invitato un'email con il link che lo fa entrare
-    async sendInvite(pid, nodeId, e, titolo, intero, perm) {
+    async sendInvite(pid, nodeId, e, titolo, intero, perm, soloLink) {
       e = String(e || '').trim().toLowerCase();
       if (!utente || !autore) throw { code: 'not-owner' };
       const sid = utente.uid + '_' + (nodeId === '__all' ? 'P' + pid : nodeId);
@@ -268,6 +268,7 @@ async function avvia() {
       const u = new URL(location.origin + location.pathname);
       u.searchParams.set('invito', e); u.searchParams.set('da', email); if (titolo) u.searchParams.set('p', titolo);
       u.searchParams.set('s', sid); u.searchParams.set('c', code);
+      if (soloLink) return u.toString();
       if (MAILER && /^https:/.test(MAILER)) {
         let r;
         try {
@@ -304,8 +305,66 @@ async function avvia() {
       if (rimasti) await inviaRamo(info.sid);
       else { await F.deleteDoc(F.doc(db, 'condivisi', info.sid)).catch(() => {}); if (subsShare[info.sid]) { subsShare[info.sid](); delete subsShare[info.sid]; } }
     },
-    pushGuest(sid) { programma('ospite:' + sid, () => inviaOspite(sid), 700); }
+    pushGuest(sid) { programma('ospite:' + sid, () => inviaOspite(sid), 700); },
+    // cartelle condivise: commenti, risposte rapide e chi è dentro adesso
+    watchFolders(sids) { seguiCartelle(sids || []); },
+    setPresence(sid) { presenza(sid || null); },
+    async postActivity(sid, a) {
+      if (!utente) throw { code: 'not-signed-in' };
+      const d = { n: String(a.n), k: a.k === 'r' ? 'r' : 'c', e: email, t: Date.now() };
+      if (d.k === 'c') d.x = String(a.x || '').slice(0, 600); else d.r = String(a.r || '').slice(0, 30);
+      if (d.k === 'r') return F.setDoc(F.doc(db, 'condivisi', sid, 'attivita', 'r_' + d.n + '_' + utente.uid), d);
+      return F.addDoc(F.collection(db, 'condivisi', sid, 'attivita'), d);
+    },
+    async removeActivity(sid, id) { if (utente) await F.deleteDoc(F.doc(db, 'condivisi', sid, 'attivita', id)); },
+    // pillole del giorno scritte dall'amministratore: le leggono tutti, le scrive solo lui
+    async savePill(p) {
+      if (!utente || email !== ADMIN) throw { code: 'permission-denied' };
+      const d = M.clean({ tipo: String(p.tipo || 'normativa'), titolo: String(p.titolo || '').slice(0, 120), testo: String(p.testo || '').slice(0, 600),
+        fonte: String(p.fonte || '').slice(0, 200), link: String(p.link || '').slice(0, 400), img: String(p.img || ''), data: String(p.data || ''), attiva: p.attiva !== false, t: Date.now() });
+      if (d.img.length > 300000) throw { code: 'foto/grande' };
+      if (p.id) await F.setDoc(F.doc(db, 'pillole', p.id), d); else await F.addDoc(F.collection(db, 'pillole'), d);
+    },
+    async deletePill(id) { if (utente && email === ADMIN) await F.deleteDoc(F.doc(db, 'pillole', id)); },
+    async inviteLink(pid, nodeId, e, titolo) { return this.sendInvite(pid, nodeId, e, titolo, false, '', true); }
   };
+
+  /* ---------- attività nelle cartelle condivise ---------- */
+  const subsAtt = {}, subsPres = {};
+  let presSid = null, presTimer = null, stopPillole = null;
+  function seguiCartelle(sids) {
+    if (!utente) return;
+    const want = new Set(sids);
+    want.forEach(sid => {
+      if (subsAtt[sid]) return;
+      subsAtt[sid] = F.onSnapshot(F.query(F.collection(db, 'condivisi', sid, 'attivita'), F.orderBy('t', 'desc'), F.limit(300)),
+        snap => P.activity && P.activity(sid, snap.docs.map(d => Object.assign({ id: d.id }, d.data()))), () => { if (subsAtt[sid]) { subsAtt[sid](); delete subsAtt[sid]; } });
+      subsPres[sid] = F.onSnapshot(F.collection(db, 'condivisi', sid, 'presenza'), snap => {
+        const m = {}; snap.docs.forEach(d => { const x = d.data(); if (x.e && x.t) m[String(x.e).toLowerCase()] = x.t; });
+        P.presence && P.presence(sid, m);
+      }, () => { if (subsPres[sid]) { subsPres[sid](); delete subsPres[sid]; } });
+    });
+    Object.keys(subsAtt).forEach(sid => { if (!want.has(sid)) { subsAtt[sid](); delete subsAtt[sid]; if (subsPres[sid]) { subsPres[sid](); delete subsPres[sid]; } } });
+  }
+  function fermaCartelle() {
+    Object.values(subsAtt).forEach(f => f()); Object.keys(subsAtt).forEach(k => delete subsAtt[k]);
+    Object.values(subsPres).forEach(f => f()); Object.keys(subsPres).forEach(k => delete subsPres[k]);
+    clearInterval(presTimer); presSid = null;
+    if (stopPillole) { stopPillole(); stopPillole = null; }
+  }
+  function presenza(sid) {
+    if (!utente) return;
+    const prev = presSid; presSid = sid; clearInterval(presTimer);
+    if (prev && prev !== sid) F.deleteDoc(F.doc(db, 'condivisi', prev, 'presenza', utente.uid)).catch(() => {});
+    if (!sid) return;
+    const battito = () => { if (!document.hidden && presSid === sid) F.setDoc(F.doc(db, 'condivisi', sid, 'presenza', utente.uid), { e: email, t: Date.now() }).catch(() => {}); };
+    battito(); presTimer = setInterval(battito, 60000);
+  }
+  document.addEventListener('visibilitychange', () => { if (!utente || !presSid) return; if (document.hidden) F.deleteDoc(F.doc(db, 'condivisi', presSid, 'presenza', utente.uid)).catch(() => {}); else F.setDoc(F.doc(db, 'condivisi', presSid, 'presenza', utente.uid), { e: email, t: Date.now() }).catch(() => {}); });
+  function ascoltaPillole() {
+    if (stopPillole) stopPillole();
+    stopPillole = F.onSnapshot(F.collection(db, 'pillole'), snap => P.pills && P.pills(snap.docs.map(d => Object.assign({ id: d.id }, d.data()))), () => {});
+  }
 
   /* ---------- rami condivisi con me ---------- */
   async function inviaOspite(sid) {
@@ -358,6 +417,7 @@ async function avvia() {
     if (stopInviti) { stopInviti(); stopInviti = null; }
     Object.values(subsShare).forEach(f => f()); Object.keys(subsShare).forEach(k => delete subsShare[k]);
     Object.values(subsOspite).forEach(f => f()); Object.keys(subsOspite).forEach(k => delete subsOspite[k]);
+    fermaCartelle();
     utente = u; email = u ? String(u.email || '').toLowerCase() : ''; ref = null; autore = true; confermato = false;
     P.syncUser(u ? { email, uid: u.uid } : null);
     if (!u) { P.clearGuest(); stato('out'); return; }
@@ -389,7 +449,7 @@ async function avvia() {
         stato('ok', 'Account ospite: vedi e modifichi solo ciò che è condiviso con te. I tuoi progetti personali restano su questo dispositivo.');
       } else stato('err', msg(e));
     });
-    ascoltaInviti();
+    ascoltaInviti(); ascoltaPillole();
   });
 
   // modulo di accesso
