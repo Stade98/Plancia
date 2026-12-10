@@ -263,6 +263,24 @@ Le cartelle condivise hanno un bordo colorato attorno a tutte le fasi, con la sc
 
 Disegno preparato in Subframe (pagina «Cartella condivisa» del progetto Plancia) e riportato nell'app. La cartella o la fase condivisa ha una sola linea di colore sottile, senza alone e senza sfondo. Sopra compare una scritta semplice con i nomi: «Condivisa con Tiziana Lala» per chi condivide, «Condivisa da …» per chi riceve. Sotto ogni voce: «Aggiunta da Tiziana Lala · data cambiata da te · 1 h fa». I nomi si ricavano dalla parte dell'indirizzo email prima della chiocciola. Anche il riquadro «Condivisi con me» sul Tabellone è più sobrio.
 
+## Riepilogo del giorno e modifiche degli altri (versione 43)
+
+Contiene anche tutto ciò che era nella versione 42 (sezione successiva).
+
+**Riepilogo del giorno.** Alla prima apertura di ogni giornata, su telefono e computer, compare una scheda con il saluto («Buongiorno», «Buon pomeriggio», «Buonasera», con il nome scritto in Impostazioni), il conteggio di scadenze di oggi, voci in ritardo e novità nelle condivise, fino a quattro voci da fare oggi, le ultime modifiche degli altri nelle cartelle condivise e la pillola del giorno. Ogni riga apre il progetto. Si chiude con «Inizia la giornata». Se l'app resta aperta oltre la mezzanotte, compare quando torni a guardarla.
+
+**Mentre eri via.** Se nelle cartelle condivise (le tue condivise con altri e quelle condivise con te) qualcuno ha aggiunto, completato o cambiato qualcosa dall'ultima volta che hai guardato, all'apertura compare la stessa scheda con il titolo «Mentre eri via», anche se il riepilogo del giorno l'hai già visto. La scheda aspetta qualche secondo che le condivise arrivino da Firebase.
+
+**Capsula dall'alto.** Se una modifica arriva mentre l'app è aperta, scende dall'alto una capsula nera con la foto della persona, cosa ha fatto e in quale cartella («e altre 2» se sono più d'una). Toccandola si apre la voce. Su iPhone parte da sotto l'isola, sul computer in alto al centro.
+
+## Foto in primo piano, ritaglio e apertura dall'isola (versione 42)
+
+**Foto nella testata.** In Tabellone, Oggi e Calendario la tua foto profilo sta in alto a destra al posto delle iniziali: 46 punti sul telefono, 58 sul computer, dove prima il pulsante non c'era. Il pallino del collegamento resta nell'angolo. Toccandola si apre Impostazioni.
+
+**Ritaglio.** Dopo aver scelto una foto si apre «Ritaglia»: trascini per spostarla, avvicini le dita, usi il cursore o la rotella del mouse per ingrandirla (fino a quattro volte). «Usa» salva un quadrato di 320 pixel; se il file supera il limite della regola Firebase la qualità scende da sola.
+
+**Apertura dall'isola.** Sul telefono, alla prima apertura della sessione, una capsula nera grande quanto l'isola scende dall'alto, si allunga come una goccia, atterra al centro e diventa l'icona con un rimbalzo; poi seguono anello, riflesso e lettere. Una pagina web non può comandare la Dynamic Island, quindi l'effetto parte dal bordo superiore subito sotto. Sul computer l'apertura resta quella della versione 40.
+
 ## Profilo e novità (versione 41)
 
 **Foto e nome.** In Impostazioni, la riga dell'account apre la scheda «Profilo»: tocca il cerchio per scegliere una foto (viene ritagliata al centro e ridotta, così resta leggera) e scrivi nome e cognome. Nelle cartelle condivise, al posto delle iniziali compaiono la foto e il nome abbreviato («Tiziana L.»). Chi non ha ancora una foto continua a vedersi con le iniziali.
