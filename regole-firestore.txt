@@ -66,6 +66,15 @@ service cloud.firestore {
         && request.resource.data.shares is list;
     }
 
+    // Il profilo (nome e foto piccola): lo legge chi ha un account, lo scrive solo il titolare dell'indirizzo.
+    match /profili/{email} {
+      allow read: if collegato();
+      allow write: if collegato() && request.auth.token.email == email
+        && request.resource.data.keys().hasOnly(['name', 'photo', 't'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40
+        && request.resource.data.photo is string && request.resource.data.photo.size() <= 60000;
+    }
+
     // Il codice personale di un invito: lo scrive solo chi ha creato la condivisione, nessuno lo legge.
     match /codici/{id} {
       allow create, update: if proprietario(id) && request.resource.data.keys().hasOnly(['code', 't']);

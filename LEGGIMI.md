@@ -263,6 +263,16 @@ Le cartelle condivise hanno un bordo colorato attorno a tutte le fasi, con la sc
 
 Disegno preparato in Subframe (pagina «Cartella condivisa» del progetto Plancia) e riportato nell'app. La cartella o la fase condivisa ha una sola linea di colore sottile, senza alone e senza sfondo. Sopra compare una scritta semplice con i nomi: «Condivisa con Tiziana Lala» per chi condivide, «Condivisa da …» per chi riceve. Sotto ogni voce: «Aggiunta da Tiziana Lala · data cambiata da te · 1 h fa». I nomi si ricavano dalla parte dell'indirizzo email prima della chiocciola. Anche il riquadro «Condivisi con me» sul Tabellone è più sobrio.
 
+## Profilo e novità (versione 41)
+
+**Foto e nome.** In Impostazioni, la riga dell'account apre la scheda «Profilo»: tocca il cerchio per scegliere una foto (viene ritagliata al centro e ridotta, così resta leggera) e scrivi nome e cognome. Nelle cartelle condivise, al posto delle iniziali compaiono la foto e il nome abbreviato («Tiziana L.»). Chi non ha ancora una foto continua a vedersi con le iniziali.
+
+**Novità a ogni aggiornamento.** Al primo accesso dopo un aggiornamento si apre una scheda che descrive cosa è cambiato. Si chiude con «Continua» e non ricompare fino alla versione successiva; la si ritrova in Impostazioni, «Novità». Non compare al primo avvio e a chi entra da un invito.
+
+**Cartella condivisa più ordinata.** Disegno in Subframe («Cartella condivisa · C»). In alto: icona, «Cartella condivisa» e, a destra, da quanto è stata modificata; sotto, le persone con foto e nome, tu per primo. Ogni voce ha a destra una colonna fissa con la foto di chi l'ha toccata per ultimo. Toccandola si apre la storia: una riga per evento, con foto, testo e ora allineata a destra.
+
+**Da fare una volta in Firebase.** Le foto e i nomi stanno nella raccolta `profili`. Va pubblicata la nuova regola presente in `regole-firestore.txt` (sezione `profili`): senza, la scheda «Profilo» segnala l'errore di salvataggio e si continuano a vedere le iniziali.
+
 ## Collaborazione e apertura (versione 40)
 
 **Cartelle condivise.** Disegno in Subframe («Cartella condivisa · proposta B»). In cima alla cartella o alla fase condivisa c'è una barra con «Cartella condivisa», l'ultima modifica («Ultima modifica di Tiziana Lala, 1 h fa») e i cerchi con le iniziali di chi partecipa. A destra di ogni voce compaiono l'iniziale di chi l'ha toccata per ultimo e da quanto tempo; toccandola si apre il dettaglio: chi l'ha aggiunta e quando, chi ha cambiato cosa. Le voci aggiunte da altri nelle ultime 24 ore hanno l'etichetta «Nuova». Quando un'altra persona modifica una voce mentre la stai guardando, la riga si illumina un istante. Tutto questo compare solo nelle condivise.

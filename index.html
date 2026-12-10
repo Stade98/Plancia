@@ -1644,15 +1644,15 @@ body{font-size:15px;letter-spacing:0}
 .whoc.on{background:var(--raise)}
 .whoc.on .pav{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--av)}
 .whot{min-width:30px;text-align:left;font-family:var(--mono);font-size:10.5px;color:var(--ter)}
-.authbox{display:flex;flex-direction:column;gap:3px;margin:8px 0 2px;padding:8px 12px;border-radius:10px;background:var(--raise);font-size:12.5px;line-height:1.45;color:var(--sec);transform-origin:top left;animation:boxPop .45s var(--springy)}
-.authbox b.ppl{font-weight:600;color:var(--ink)}
+.whohist{display:flex;flex-direction:column;gap:3px;margin:8px 0 2px;padding:8px 12px;border-radius:10px;background:var(--raise);font-size:12.5px;line-height:1.45;color:var(--sec);transform-origin:top left;animation:boxPop .45s var(--springy)}
+.whohist b.ppl{font-weight:600;color:var(--ink)}
 @keyframes boxPop{0%{opacity:0;transform:translateY(-6px) scale(.96)}100%{opacity:1;transform:none}}
 .cap.nuova{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .node.flash>.sw>.row{animation:flashRow 1.6s var(--ease)}
 .node.flash .whoc .pav{animation:avIn .7s var(--bounce)}
 @keyframes flashRow{0%{background:color-mix(in srgb,var(--accent) 14%,transparent)}100%{background:transparent}}
 .auth{display:none}
-@media (prefers-reduced-motion:reduce){ .avstack .pav,.authbox,.node.flash>.sw>.row,.node.flash .whoc .pav{animation:none} }
+@media (prefers-reduced-motion:reduce){ .avstack .pav,.whohist,.node.flash>.sw>.row,.node.flash .whoc .pav{animation:none} }
 
 /* ===== versione 40: apertura dell'app ===== */
 .splash{overflow:hidden;transition:opacity .55s var(--ease),visibility .55s}
@@ -1681,6 +1681,57 @@ body{font-size:15px;letter-spacing:0}
 .splash-credit{opacity:0;animation:spCredit .8s var(--ease) 1.3s forwards}
 @keyframes spCredit{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){ .splash *{animation:none!important;opacity:1!important;filter:none!important;transform:none!important} .sp-ring circle{stroke-dashoffset:0} .sp-lanes i:before{width:var(--w)} }
+
+/* ===== versione 41: cartella condivisa ordinata, profili, novità ===== */
+.shbar{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:0 0 2px;padding:14px 16px 12px 14px;background:none;border-bottom:1px solid var(--line2)}
+.shbar-top{display:flex;align-items:center;gap:8px}
+.shbar-top b{flex:1;font-size:13px;font-weight:600;color:var(--accent)}
+.shbar-ic{color:var(--accent)} .shbar-ic svg{width:16px;height:16px}
+.shbar-when{font-family:var(--mono);font-size:11px;color:var(--ter)}
+.shbar-ppl{display:flex;flex-wrap:wrap;gap:8px 16px}
+.pchip{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink)}
+.pchip .pav{width:24px;height:24px;font-size:10px}
+.shbar-t,.avstack{display:none}
+.pav{display:inline-grid;place-items:center;flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--av,var(--ter));color:#fff;font-size:9px;font-weight:600;font-style:normal;object-fit:cover}
+.pav.sm{width:16px;height:16px;font-size:8px}
+.pav.lg{width:36px;height:36px;font-size:13px}
+.whoc{padding:2px;border-radius:50%;margin-top:0;align-self:flex-start;background:none!important}
+.whoc .pav{transition:box-shadow .2s}
+.whoc.on .pav{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--accent)}
+.whot{display:none}
+.whohist{display:flex;flex-direction:column;gap:6px;margin:8px 0 2px;padding:2px 0 2px 12px;border-left:2px solid var(--line2);background:none;border-radius:0;transform-origin:top left;animation:boxPop .4s var(--springy)}
+.whohist .wh{display:flex;align-items:center;gap:7px;font-size:12.5px;line-height:1.35;color:var(--sec)}
+.whohist .wht{min-width:0}
+.whohist .whw{margin-left:auto;padding-left:10px;font-family:var(--mono);font-size:10.5px;color:var(--ter);white-space:nowrap}
+.prow-me{display:flex;align-items:center;gap:12px}
+.prow-me .lab{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.prow-me .lab small{font-size:12.5px;color:var(--sec);font-weight:400}
+.prow-me .lab b{font-weight:500}
+.pme-hint{font-size:13px;color:var(--accent)}
+.pf{display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 4px 8px}
+.pf .linkbtn{align-self:center}
+.pf-photo{position:relative;width:96px;height:96px;border-radius:50%;background:var(--raise);display:grid;place-items:center;overflow:visible;transition:transform .4s var(--bounce)}
+.pf-photo:active{transform:scale(.94)}
+.pf-photo img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.pf-photo span{font-size:32px;font-weight:500;color:var(--sec)}
+.pf-photo i{position:absolute;right:0;bottom:0;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-style:normal;border:3px solid var(--card)}
+.pf-photo i svg{width:14px;height:14px}
+.pf .field{width:100%}
+.news{position:fixed;inset:0;z-index:97;display:flex;align-items:center;justify-content:center;padding:calc(var(--safe-t) + 16px) 18px calc(var(--safe-b) + 16px);background:rgba(20,20,22,.28);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:welFade .35s var(--ease)}
+.news.out{opacity:0;transition:opacity .3s}
+.newscard{width:min(100%,420px);max-height:100%;overflow-y:auto;background:var(--card);border-radius:26px;padding:28px 24px 22px;box-shadow:0 30px 80px rgba(0,0,0,.22);display:flex;flex-direction:column;gap:20px;animation:welIn .7s var(--springy)}
+.news.out .newscard{transform:scale(.96);transition:transform .3s}
+.news-v{font-family:var(--mono);font-size:11.5px;color:var(--accent);margin-bottom:-14px}
+.newscard h2{margin:0;font-size:26px;font-weight:500;letter-spacing:-.02em}
+.news-list{display:flex;flex-direction:column;gap:16px}
+.news-it{display:flex;align-items:flex-start;gap:12px;animation:rowPop .7s var(--springy) backwards;animation-delay:calc(.15s + var(--i)*.08s)}
+.news-ic{flex:0 0 auto;width:36px;height:36px;border-radius:10px;background:var(--raise);display:grid;place-items:center;color:var(--ink)}
+.news-ic svg{width:18px;height:18px}
+.news-it b{display:block;font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.news-it p{margin:0;font-size:14px;line-height:1.45;color:var(--sec)}
+.news-ok{height:48px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;transition:transform .4s var(--bounce)}
+.news-ok:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){ .newscard,.news-it,.whohist{animation:none} }
 </style>
 </head>
 <body>
@@ -1774,7 +1825,7 @@ body{font-size:15px;letter-spacing:0}
           </div>
         </div>
         <div id="sync-in" hidden>
-          <div class="srow"><span class="lab" id="sync-who"></span></div>
+          <button class="srow act prow-me" type="button" id="profile-edit"><span id="profile-av"></span><span class="lab" id="sync-who"></span><span class="pme-hint">Foto e nome</span></button>
           <button class="srow act" type="button" id="sync-now">Sincronizza ora</button>
           <button class="srow red" type="button" id="sync-logout">Esci da questo dispositivo</button>
         </div>
@@ -1853,6 +1904,7 @@ body{font-size:15px;letter-spacing:0}
         <button class="srow act" type="button" id="guide-start">Guida passo passo: crea il primo progetto</button>
         <button class="srow act" type="button" id="install-help">Come aggiungerla alla schermata Home</button>
         <button class="srow act" type="button" id="welcome-again">Presentazione di Plancia</button>
+        <button class="srow act" type="button" id="news-again">Novità di questa versione</button>
         <button class="srow act" type="button" id="tour-again">Rivedi le schede introduttive</button>
         <button class="srow act" type="button" id="install" hidden>Installa sul dispositivo</button>
       </div>
@@ -1916,6 +1968,8 @@ body{font-size:15px;letter-spacing:0}
 </div>
 
 <div class="gate" id="invgate" hidden role="dialog" aria-modal="true" aria-label="Accedi per vedere il progetto condiviso"><div class="gatecard" id="gate-card"></div></div>
+
+<div class="news" id="news" hidden role="dialog" aria-modal="true" aria-labelledby="news-t"><div class="newscard" id="news-card"></div></div>
 
 <div class="wel" id="welcome" hidden role="dialog" aria-modal="true" aria-label="Benvenuto in Plancia">
   <div class="welcard">
@@ -2060,7 +2114,7 @@ body{font-size:15px;letter-spacing:0}
   const collapsed=new Set(ui.collapsed), doneOpen=new Set(ui.doneOpen);
   const settings = Object.assign({lead:1, notif:false, name:'', theme:'auto', focusMin:25, sound:true, foldGroups:true}, store.get(SETKEY, {}));
   // conteggio leggero delle funzioni usate (inviato insieme alle statistiche d'uso, mai i contenuti)
-  const APPV='40';
+  const APPV='41';
   let usage={};
   const bump = k => { usage[k]=(usage[k]||0)+1; };
   const appTitle = () => (prefs.title||'').trim() || 'Plancia';
@@ -2924,10 +2978,21 @@ body{font-size:15px;letter-spacing:0}
   }
   // riga «chi ha fatto cosa»: autore della voce e ultima modifica, con un pallino colorato per persona
   const shareLogs={};
-  function personName(e, afterDa){
+  // profili: nome e foto scelti da ogni persona (Impostazioni → Account)
+  let profiles = store.get('plancia-profili', {}) || {};
+  const askedProf = new Set();
+  function needProfile(e){
+    e=String(e||'').toLowerCase(); if(!e || askedProf.has(e) || !window.PlanciaSync || !PlanciaSync.getProfile) return;
+    askedProf.add(e);
+    PlanciaSync.getProfile(e).then(pr=>{ const old=JSON.stringify(profiles[e]||null); profiles[e]=pr||{}; store.set('plancia-profili', profiles); if(old!==JSON.stringify(profiles[e])) render(true); }).catch(()=>{});
+  }
+  function personName(e, afterDa, short){
     e=String(e||'').toLowerCase(); const me = syncUser && syncUser.email && syncUser.email.toLowerCase()===e;
     if(me) return afterDa ? 'te' : 'tu';
-    return e.split('@')[0].replace(/[._-]+/g,' ').replace(/\d+/g,'').trim().replace(/\b\p{L}/gu, m=>m.toUpperCase()) || e;
+    needProfile(e);
+    let n = (profiles[e] && profiles[e].name) || e.split('@')[0].replace(/[._-]+/g,' ').replace(/\d+/g,'').trim().replace(/\b\p{L}/gu, m=>m.toUpperCase()) || e;
+    if(short){ const w=n.split(/\s+/).filter(Boolean); if(w.length>1) n=w[0]+' '+w[w.length-1][0]+'.'; }
+    return n;
   }
   const personTag = (e, afterDa) => `<b class="ppl" title="${esc(String(e||''))}">${esc(personName(e, afterDa))}</b>`;
   // «data cambiata», «titolo e nota cambiati»: l'accordo segue i campi cambiati
@@ -2946,12 +3011,15 @@ body{font-size:15px;letter-spacing:0}
   const whoOpen=new Set(), seenMa={};
   const meMail = () => (syncUser && syncUser.email ? String(syncUser.email).toLowerCase() : '');
   const AV_COL=['#5b8a72','#3f7f99','#7d5ba6','#b5577a','#c08a2e','#9a7b5f','#4f6bb0','#6b7f3a'];
-  function avInitials(e){ const n=personName(e,false); if(n==='tu'){ const x=String(syncUser&&syncUser.email||'?'); return x[0].toUpperCase(); } const w=n.split(/\s+/).filter(Boolean); return ((w[0]||'?')[0]+(w[1]?w[1][0]:'')).toUpperCase(); }
+  function avInitials(e){ const me=e===meMail(); const n = me ? ((profiles[e]&&profiles[e].name)||e) : personName(e,false); const w=String(n).replace(/@.*/,'').split(/[\s._-]+/).filter(Boolean); return ((w[0]||'?')[0]+(w[1]?w[1][0]:'')).toUpperCase(); }
   function avatar(e, cls){
     e=String(e||'').toLowerCase(); if(!e) return '';
+    needProfile(e);
+    const pr=profiles[e]||{}, who=e===meMail()?'Tu':personName(e,false);
+    if(pr.photo) return `<img class="pav ${cls||''}" src="${esc(pr.photo)}" alt="" title="${esc(who)}">`;
     let h=0; for(const ch of e) h=(h*31+ch.codePointAt(0))>>>0;
     const bg = e===meMail() ? 'var(--ink)' : AV_COL[h%AV_COL.length];
-    return `<span class="pav ${cls||''}" style="--av:${bg}" title="${esc(e===meMail()?'Tu':personName(e,false))}">${esc(avInitials(e))}</span>`;
+    return `<span class="pav ${cls||''}" style="--av:${bg}" title="${esc(who)}">${esc(avInitials(e))}</span>`;
   }
   const shortAgo = t => { if(!t) return ''; const m=Math.round((Date.now()-t)/60000); if(m<1) return 'ora'; if(m<60) return m+' min'; const h=Math.round(m/60); if(h<24) return h+' h'; const d=Math.round(h/24); if(d===1) return 'ieri'; if(d<7) return d+' g'; return new Date(t).toLocaleDateString('it-IT',{day:'numeric',month:'short'}); };
   function authorOf(x, opt){
@@ -2960,30 +3028,29 @@ body{font-size:15px;letter-spacing:0}
     return hit ? String(hit.who||'').toLowerCase() : String(opt.owner||'').toLowerCase();
   }
   const isNewByOther = x => !!(x.by && x.by!==meMail() && x.ba && Date.now()-x.ba < 24*3600e3);
-  // a destra di ogni voce: chi l'ha toccata per ultimo e quando; toccando si apre il dettaglio
+  // a destra di ogni voce: la foto di chi l'ha toccata per ultimo; toccandola si apre la storia
   function whoChip(x, opt){
     const who = x.mb || authorOf(x, opt); if(!who) return '';
     const open = whoOpen.has(x.id);
-    return `<button class="whoc ${open?'on':''}" type="button" data-act="who" aria-expanded="${open}" aria-label="Chi ha modificato: ${esc(personName(who,false))}">${avatar(who)}<span class="whot">${esc(shortAgo(x.ma))}</span></button>`;
+    return `<button class="whoc ${open?'on':''}" type="button" data-act="who" aria-expanded="${open}" aria-label="Storia della voce, ultima modifica di ${esc(personName(who,false))}">${avatar(who)}</button>`;
   }
   function authorBox(x, opt){
     const by=authorOf(x, opt), lines=[];
-    if(by) lines.push(`Aggiunta da ${personTag(by,true)}${x.ba?` il ${esc(new Date(x.ba).toLocaleDateString('it-IT',{day:'numeric',month:'short'}))}`:''}`);
-    const ct = x.mb && x.mf && x.mf!=='creata' ? changedText(x.mf) : '';
-    if(ct) lines.push(`${x.mb===meMail()?'Hai':personTag(x.mb,false)+' ha'} cambiato ${esc(withArticles(x.mf))}${x.ma?`, ${esc(agoText(x.ma))}`:''}`);
-    return lines.length ? `<div class="authbox">${lines.map(l=>`<span>${l}</span>`).join('')}</div>` : '';
+    if(x.mb && x.mf && x.mf!=='creata') lines.push([x.mb, `${x.mb===meMail()?'Hai cambiato':esc(personName(x.mb,false,true))+' ha cambiato'} ${esc(withArticles(x.mf))}`, x.ma]);
+    if(by) lines.push([by, `Aggiunta da ${by===meMail()?'te':esc(personName(by,true,true))}`, x.ba]);
+    return lines.length ? `<div class="whohist">${lines.map(([e,t,w])=>`<div class="wh">${avatar(e,'sm')}<span class="wht">${t}</span>${w?`<span class="whw">${esc(shortAgo(w))}</span>`:''}</div>`).join('')}</div>` : '';
   }
   function withArticles(mf){
     const ART={titolo:'il titolo',stato:'lo stato',data:'la data',urgenza:'l’urgenza',nota:'la nota',link:'il link',assegnazione:'l’assegnazione',ripetizione:'la ripetizione',immagini:'le immagini',posizione:'la posizione'};
     const f=String(mf||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>ART[x]||x);
     return f.length>1 ? f.slice(0,-1).join(', ')+' e '+f[f.length-1] : (f[0]||'');
   }
-  // la barra in cima alla cartella: chi c'è e l'ultima modifica
+  // in cima alla cartella: chi partecipa, per nome, e da quando è ferma
   function shareBar(label, people, scope, opt){
-    let last=null; walk(scope, n=>{ if(n.ma && (!last || n.ma>last.ma)) last=n; });
-    const ppl=[...new Set(people.filter(Boolean).map(e=>String(e).toLowerCase()))];
-    const sub = last && last.mb ? `Ultima modifica di ${last.mb===meMail()?'te':esc(personName(last.mb,false))}, ${esc(agoText(last.ma))}` : `${ppl.length} ${ppl.length===1?'persona':'persone'}`;
-    return `<div class="shbar"><span class="shbar-ic">${I.users}</span><div class="shbar-t"><b>${esc(label)}</b><span>${sub}</span></div><div class="avstack">${ppl.slice(0,4).map(e=>avatar(e)).join('')}${ppl.length>4?`<span class="pav more">+${ppl.length-4}</span>`:''}</div></div>`;
+    let last=0; walk(scope, n=>{ if(n.ma && n.ma>last) last=n.ma; });
+    const ppl=[...new Set(people.filter(Boolean).map(e=>String(e).toLowerCase()))].sort((a,b)=>(a===meMail()?-1:b===meMail()?1:0));
+    return `<div class="shbar"><div class="shbar-top"><span class="shbar-ic">${I.users}</span><b>${esc(label)}</b>${last?`<span class="shbar-when">modificata ${esc(agoText(last))}</span>`:''}</div>
+      <div class="shbar-ppl">${ppl.map(e=>`<span class="pchip">${avatar(e)}<span>${esc(e===meMail()?'Tu':personName(e,false,true))}</span></span>`).join('')}</div></div>`;
   }
   function nodeHTML(x, opt, depth, k){
     const c=x.children, leaf=!c.length, done=isDone(x), isCol=collapsed.has(x.id), ro=opt.ro, isRoot=opt.rootId===x.id;
@@ -4595,6 +4662,84 @@ body{font-size:15px;letter-spacing:0}
     t.addEventListener('pointerdown', e=>{ sx=e.clientX; });
     t.addEventListener('pointerup', e=>{ if(sx==null) return; const dx=e.clientX-sx; sx=null; if(Math.abs(dx)>50) welGo(welIdx+(dx<0?1:-1)); }); }
 
+
+  /* --- profilo: nome e foto visibili a chi condivide con te --- */
+  function profileSheet(){
+    const me=meMail(); if(!me || !window.PlanciaSync){ toast({head:'Serve un account', text:'Accedi per scegliere foto e nome.'}); return; }
+    let photo=(profiles[me]||{}).photo||'';
+    const draw=()=>`<div class="shead"><button class="navb" type="button" data-close>Annulla</button><h3>Profilo</h3><button class="navb strong" type="button" id="pf-save">Salva</button></div>
+      <div class="pf"><button class="pf-photo" type="button" id="pf-pick" aria-label="Scegli una foto">${photo?`<img src="${esc(photo)}" alt="">`:`<span>${esc(avInitials(me))}</span>`}<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></button>
+      <input type="file" id="pf-file" accept="image/*" hidden>
+      ${photo?'<button class="linkbtn" type="button" id="pf-del">Rimuovi la foto</button>':'<span class="hint">Tocca per scegliere una foto</span>'}
+      <input class="field" id="pf-name" maxlength="40" placeholder="Nome e cognome" value="${esc((profiles[me]||{}).name||'')}" aria-label="Nome e cognome">
+      <p class="hint" style="text-align:center;margin:0 6px">Foto e nome li vede solo chi condivide un progetto con te.</p><span class="stat" id="pf-stat"></span></div>`;
+    const redraw=()=>{ const v=($('#pf-name')||{}).value; sheetEl.innerHTML=`<div class="grabber" data-grab></div>`+draw(); if(v!==undefined) $('#pf-name').value=v; };
+    openSheet(draw(), {
+      async click(e){
+        if(e.target.closest('#pf-pick')){ $('#pf-file').click(); return; }
+        if(e.target.closest('#pf-del')){ photo=''; redraw(); return; }
+        if(e.target.closest('#pf-save')){
+          const name=$('#pf-name').value.trim().replace(/\s+/g,' '); $('#pf-stat').textContent='Salvataggio…';
+          try{ await PlanciaSync.saveProfile({name, photo}); profiles[me]={name, photo}; store.set('plancia-profili', profiles); Sound.play('done'); closeSheet(); render(true); renderChrome(); toast({head:'Profilo aggiornato', text:name||me}); }
+          catch(er){ $('#pf-stat').textContent = PlanciaSync.message ? PlanciaSync.message(er) : 'Non è stato possibile salvare.'; }
+        }
+      },
+      async change(e){
+        if(e.target.id!=='pf-file' || !e.target.files[0]) return;
+        try{ photo = await squarePhoto(e.target.files[0], 160); redraw(); }catch(er){ $('#pf-stat').textContent='Questa immagine non si può usare.'; }
+      }
+    });
+  }
+  // la foto viene ritagliata al centro, quadrata e leggera (circa 10 KB)
+  function squarePhoto(file, size){
+    return new Promise((res, rej)=>{
+      const url=URL.createObjectURL(file), im=new Image();
+      im.onload=()=>{ const m=Math.min(im.width, im.height), c=document.createElement('canvas'); c.width=c.height=size; const g=c.getContext('2d');
+        g.drawImage(im, (im.width-m)/2, (im.height-m)/2, m, m, 0, 0, size, size); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .82)); };
+      im.onerror=()=>{ URL.revokeObjectURL(url); rej(); }; im.src=url;
+    });
+  }
+  $('#profile-edit').addEventListener('click', ()=>profileSheet());
+
+  /* --- novità: alla prima apertura dopo un aggiornamento, cosa è cambiato --- */
+  const NOVITA = [
+    { v:'41', items:[
+      ['user','Foto e nome nel profilo','Da Impostazioni → Account scegli foto e nome: chi condivide con te li vede accanto alle voci che modifichi.'],
+      ['users','Cartelle condivise più chiare','In cima trovi chi partecipa, per nome. Tocca la foto accanto a una voce per vederne la storia.'],
+      ['star','Le novità, sempre qui','A ogni aggiornamento questa schermata ti dice cosa è cambiato. La ritrovi in Impostazioni.'] ] },
+    { v:'40', items:[
+      ['spark','Una nuova apertura','L’icona, il nome e le linee degli ambiti entrano con un’animazione all’avvio.'],
+      ['users','Chi ha fatto cosa','Nelle cartelle condivise vedi chi ha aggiunto e chi ha modificato ogni voce.'] ] }
+  ];
+  const NEWS_IC = {
+    user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+    users:I.users,
+    star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+    spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>'
+  };
+  const NEWSKEY='plancia-novita-vista';
+  function openNews(all){
+    const seen=+store.get(NEWSKEY, 0)||0;
+    const list = all ? NOVITA.slice(0,1) : NOVITA.filter(n=>+n.v>seen);
+    if(!list.length) return false;
+    const items=list.flatMap(n=>n.items).slice(0,4);
+    $('#news-card').innerHTML=`<span class="news-v">Versione ${esc(APPV)}</span><h2 id="news-t">Novità in Plancia</h2>
+      <div class="news-list">${items.map(([ic,t,d],i)=>`<div class="news-it" style="--i:${i}"><span class="news-ic">${NEWS_IC[ic]||''}</span><div><b>${esc(t)}</b><p>${esc(d)}</p></div></div>`).join('')}</div>
+      <button class="news-ok" type="button" id="news-ok">Continua</button>`;
+    $('#news').hidden=false; Sound.play('open'); return true;
+  }
+  function closeNews(){ store.set(NEWSKEY, +APPV); const el=$('#news'); el.classList.add('out'); setTimeout(()=>{ el.hidden=true; el.classList.remove('out'); }, 320); }
+  $('#news').addEventListener('click', e=>{ if(e.target.closest('#news-ok') || e.target===$('#news')) closeNews(); });
+  document.addEventListener('keydown', e=>{ if(!$('#news').hidden && (e.key==='Escape' || e.key==='Enter')) closeNews(); });
+  $('#news-again').addEventListener('click', ()=>openNews(true));
+  // si mostra dopo l'apertura, quando non c'è altro sullo schermo; chi usa Plancia per la prima volta non la vede
+  function maybeNews(){
+    if(firstRun || invPending){ store.set(NEWSKEY, +APPV); return; }
+    let tries=0; const go=()=>{ const busy = intro || !$('#welcome').hidden || !$('#invgate').hidden || $$('.tour').some(t=>!t.hidden) || !sheetEl.hidden;
+      if(busy && tries++<30){ setTimeout(go, 1200); return; } openNews(false); };
+    setTimeout(go, 600);
+  }
+
   /* ---------- easter egg ---------- */
   function egg(key, head, text, accent){
     const fresh=!eggs()[key]; if(fresh) bump('easter_egg');
@@ -4982,7 +5127,7 @@ body{font-size:15px;letter-spacing:0}
       $('#sync-off .lab').textContent = unreach ? (st.message||'Sincronizzazione non disponibile al momento: le modifiche restano su questo dispositivo.') : 'La sincronizzazione non è configurata (vedi LEGGIMI).';
       $('#sync-out').hidden = st.state!=='out';
       $('#sync-in').hidden = !['ok','wait','err'].includes(st.state) || !st.email;
-      if(st.email) $('#sync-who').textContent = st.guest ? `Collegato come ${st.email} (solo condivisioni).` : `Collegato come ${st.email}`;
+      if(st.email){ const pr=profiles[String(st.email).toLowerCase()]||{}; $('#sync-who').innerHTML = `<b>${esc(pr.name||st.email)}</b><small>${pr.name?esc(st.email):(st.guest?'solo condivisioni':'collegato')}</small>`; $('#profile-av').innerHTML=avatar(String(st.email).toLowerCase(),'lg'); needProfile(st.email); }
       $('#sync-status').textContent = unreach ? '' : (st.message||'');
       if(st.state==='ok' && st.email && !st.guest) setTimeout(imgFlush, 1500);
       $('#admin-group').hidden = !(window.PlanciaSync && window.PlanciaSync.isAdmin && window.PlanciaSync.isAdmin());
@@ -5253,7 +5398,7 @@ body{font-size:15px;letter-spacing:0}
   }
 
   if(firstRun){ save(true); saveUi(); }
-  render(true); notifStatus(); checkDeadlines(); if(ui.tab==='board') freshBoard(); updateGate();
+  render(true); notifStatus(); checkDeadlines(); if(ui.tab==='board') freshBoard(); updateGate(); maybeNews();
   document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ render(); checkDeadlines(); } });
   setInterval(()=>{ checkDeadlines(); renderChrome(); }, 60*1000);
   window.addEventListener('storage', e=>{ if(e.key===KEY){ projects=store.get(KEY,{}); Object.keys(projects).forEach(k=>projects[k]=M.normalize(projects[k])); render(); } });

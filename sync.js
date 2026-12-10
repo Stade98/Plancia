@@ -33,6 +33,7 @@ const MESSAGGI = {
   'auth/quota-exceeded': 'Per oggi è stato raggiunto il limite di inviti automatici di Firebase. Riprova domani oppure scrivi tu l’email.',
   'auth/invalid-action-code': 'Il link non è più valido: forse è già stato usato. Accedi con la tua email e la password.',
   'auth/expired-action-code': 'Il link è scaduto. Accedi con la tua email e la password, oppure chiedi un nuovo invito.',
+  'foto/grande': 'La foto è troppo grande: scegline un’altra.',
   'mailer/limite': 'Hai raggiunto il numero massimo di inviti per oggi. Riprova domani oppure scrivi tu l’email.',
   'mailer/accesso': 'Il servizio degli inviti non ha riconosciuto il tuo account. Esci e rientra, poi riprova.',
   'mailer/condivisione': 'Questa persona non risulta ancora nella condivisione: attendi qualche secondo e riprova.',
@@ -231,6 +232,17 @@ async function avvia() {
       return true;
     },
     message: msg,
+    // profilo: nome e foto (piccola, già ridotta) visibili a chi condivide con te
+    async getProfile(e) {
+      e = String(e || '').trim().toLowerCase(); if (!utente || !e) return null;
+      const sn = await F.getDoc(F.doc(db, 'profili', e));
+      return sn.exists() ? { name: String(sn.data().name || ''), photo: String(sn.data().photo || '') } : {};
+    },
+    async saveProfile(pr) {
+      if (!utente || !email) throw { code: 'not-signed-in' };
+      const photo = String(pr.photo || ''); if (photo.length > 60000) throw { code: 'foto/grande' };
+      await F.setDoc(F.doc(db, 'profili', email), { name: String(pr.name || '').slice(0, 40), photo, t: Date.now() });
+    },
     // accesso dalla schermata dell'invito
     async signUp(e, pw) { const cred = await A.createUserWithEmailAndPassword(auth, String(e).trim(), pw); try { await conRitorno(A.sendEmailVerification, cred.user); } catch (x) {} },
     async signIn(e, pw) { await A.signInWithEmailAndPassword(auth, String(e).trim(), pw); },
