@@ -2077,6 +2077,20 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
   100%{transform:none}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(4px)}}
 @media (prefers-reduced-motion:reduce){ .goal.gfresh *{animation:none!important} }
+
+/* v48: il traguardo è una bandierina, non più un rombo */
+.tm.goal,.tm.goal:hover,.tm.goal.on{width:16px!important;height:20px!important;min-width:0!important;padding:0!important;border:0!important;outline:0;border-radius:0;background:none!important;box-shadow:none!important;opacity:1;transform:translate(-2px,-18px);transform-origin:2px 18px;animation:none}
+.tm.goal:after{content:"";position:absolute;inset:0;background:var(--ac,var(--accent));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M2.2 1.6v17' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M3.4 2.2h10.2c.5 0 .8.6.5 1l-2 2.9 2 2.9c.3.4 0 1-.5 1H3.4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M2.2 1.6v17' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M3.4 2.2h10.2c.5 0 .8.6.5 1l-2 2.9 2 2.9c.3.4 0 1-.5 1H3.4z'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .35s var(--bounce);transform-origin:2px 18px}
+.tm.goal:hover:after,.tm.goal.on:after{transform:scale(1.3)}
+.tm.goal.late:after{background:var(--red)}
+.tm.st.goal,.tleg .tm.st.goal{width:12px!important;height:15px!important;min-width:0!important;padding:0!important;border:0!important;transform:none;vertical-align:-3px}
+.tleg .tm.st.goal:after{background:var(--sec)}
+.tpi .tm.st.goal{margin:2px 5px 0}
+.gl-end{right:auto;left:calc(100% - 2px);top:auto;bottom:50%;width:16px;height:20px;margin:0 0 -2px;border-radius:0;background:var(--ink);transform:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M2.2 1.6v17' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M3.4 2.2h10.2c.5 0 .8.6.5 1l-2 2.9 2 2.9c.3.4 0 1-.5 1H3.4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M2.2 1.6v17' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M3.4 2.2h10.2c.5 0 .8.6.5 1l-2 2.9 2 2.9c.3.4 0 1-.5 1H3.4z'/%3E%3C/svg%3E") center/contain no-repeat;transform-origin:2px 18px}
+.goal.near .gl-end{background:#d08a20}
+@keyframes glEnd{0%{transform:scaleY(0)}60%{transform:scaleY(1.15) rotate(-6deg)}100%{transform:none}}
+.ticks .tk.now{color:var(--accent);font-weight:600}
+.ticks .tk.now small{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -2475,7 +2489,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
   const collapsed=new Set(ui.collapsed), doneOpen=new Set(ui.doneOpen);
   const settings = Object.assign({lead:1, notif:false, name:'', theme:'auto', focusMin:25, sound:true, foldGroups:true, haptics:true, night:true, season:true}, store.get(SETKEY, {}));
   // conteggio leggero delle funzioni usate (inviato insieme alle statistiche d'uso, mai i contenuti)
-  const APPV='48';
+  const APPV='49';
   let usage={};
   const bump = k => { usage[k]=(usage[k]||0)+1; };
   const appTitle = () => (prefs.title||'').trim() || 'Plancia';
@@ -3211,7 +3225,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
         if(!n.deadline || isDone(n)) return;
         const late=lateOf(n.deadline, n.allDay?'':(n.endTime||n.time));
         const imp=(n.priority||late)?3:(n.children.length||!path.length)?2:1;
-        out.push({pid,p,c,n,title:n.title,path:path.map(x=>x.title).join(' › '),end:n.deadline,start:n.start&&n.start<n.deadline?n.start:'',imp,late,wait:n.status==='wait',doing:n.status==='doing'});
+        out.push({pid,p,c,n,title:n.title,path:path.map(x=>x.title).join(' › '),end:n.deadline,start:n.start&&n.start<n.deadline?n.start:'',imp,late,goal:!!n.goal,wait:n.status==='wait',doing:n.status==='doing'});
       });
     });
     return out;
@@ -3232,7 +3246,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
       ${list.slice(0,8).map(x=>{ const n=x.n, ref=esc(x.pid+'|'+(n?n.id:'')), leaf=n && !n.children.length;
         const when = x.start ? rangeTxt(x.start,x.end) : (k==='<'||k==='>'||k==='~') ? dayTxt(x.end) : '';
         const hrs = n && !n.allDay && n.time ? n.time+(n.endTime?'–'+n.endTime:'') : (n && n.allDay ? 'tutto il giorno' : '');
-        const tag = x.goal ? 'Traguardo del progetto' : x.late ? 'In ritardo' : x.imp>=3 ? 'Urgente' : x.doing ? 'In corso' : x.wait ? 'In attesa' : '';
+        const tag = x.goal ? (x.n?'Traguardo':'Traguardo del progetto') : x.late ? 'In ritardo' : x.imp>=3 ? 'Urgente' : x.doing ? 'In corso' : x.wait ? 'In attesa' : '';
         return `<div class="tpi i${x.imp} ${x.goal?'goal':''} ${x.late?'late':''}">${leaf?`<button type="button" class="tchk" data-tlc="${ref}" aria-label="Completa ${esc(x.title)}">${I.check}</button>`:`<i class="tm i${x.imp} st ${x.goal?'goal':''}"></i>`}
           <button type="button" class="tpt" data-tlo="${ref}"><b>${esc(x.title)}</b><small>${esc([x.p.title+(x.path?' › '+x.path:''), when, hrs].filter(Boolean).join(' · '))}</small>${tag?`<span class="cap ${x.imp>=3?'red':'acc'}">${esc(tag)}</span>`:''}</button></div>`; }).join('')}
       ${list.length>8?`<div class="tpmore">e altri ${list.length-8}</div>`:''}`;
@@ -3305,7 +3319,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
         <div class="subs"><div>${subs}</div></div></div></div>`;
     }).join('') : `<div class="tlempty">Nessun impegno importante in questo periodo.</div>`;
     el.innerHTML=`<section class="tline glass" style="--nx:${nowX}%">${head}
-      <div class="tlbody"><div class="tlaxis"><span class="tlab"></span><div class="ticks">${ticks}<span class="tnowlab" style="left:${nowX}%">Oggi</span></div></div>
+      <div class="tlbody"><div class="tlaxis"><span class="tlab"></span><div class="ticks">${ticks}${R===14?'':`<span class="tnowlab" style="left:${nowX}%">Oggi</span>`}</div></div>
         <div class="tlgrid"><div class="bands">${bands}</div></div>
         ${body}</div>
       <div class="tleg"><span><i class="tm i3 st"></i>Alta</span><span><i class="tm i2 st goal"></i>Traguardo</span><span><i class="tm i2 st"></i>Fase</span><span><i class="tm i1 st"></i>Voce</span><span><i class="tr st"></i>Più giorni</span><span class="tlhint">${desk()?'Passa sopra un ambito per vederne i progetti':'Tocca un ambito per vederne i progetti'}</span></div>
@@ -5178,6 +5192,8 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
 
   /* --- novità: alla prima apertura dopo un aggiornamento, cosa è cambiato --- */
   const NOVITA = [
+    { v:'49', items:[
+      ['star','Traguardi a bandierina','Nella Linea del tempo i traguardi sono una bandierina nel colore dell’ambito al posto del rombo; anche le voci segnate come traguardo compaiono così. In «2 sett.» oggi è il giorno colorato.'] ] },
     { v:'48', items:[
       ['user','Assegna a…','Nel menu di una voce condivisa c’è «Assegna a…»: si apre un foglio con le persone della cartella, una spunta per ciascuna. Le foto sovrapposte non coprono più le iniziali.'],
       ['star','Traguardo sulla linea del tempo','Il conto alla rovescia ora è una linea: l’orologio la percorre da sinistra a destra, poi l’indicatore di oggi cade e rimbalza al punto in cui sei.'],
