@@ -50,14 +50,21 @@ service cloud.firestore {
         || (ammesso(sid) && (request.auth.token.email in get(/databases/$(database)/documents/condivisi/$(sid)).data.editors
             || request.auth.token.email in get(/databases/$(database)/documents/condivisi/$(sid)).data.readers));
     }
-    // Commenti e risposte rapide sulle voci: li vedono i membri, ognuno scrive e cancella solo i propri.
-    match /condivisi/{sid}/attivita/{id} {
-      allow read: if membro(sid);
-      allow create, update: if membro(sid) && request.resource.data.e == request.auth.token.email
+    function attivitaValida() {
+      return request.resource.data.e == request.auth.token.email
         && request.resource.data.keys().hasOnly(['n', 'k', 'x', 'r', 'e', 't'])
+        && request.resource.data.k in ['c', 'r']
+        && request.resource.data.t is number
         && request.resource.data.n is string && request.resource.data.n.size() <= 80
         && (!('x' in request.resource.data) || (request.resource.data.x is string && request.resource.data.x.size() <= 600))
         && (!('r' in request.resource.data) || (request.resource.data.r is string && request.resource.data.r.size() <= 30));
+    }
+    // Commenti e risposte rapide sulle voci: li vedono i membri, ognuno scrive e cancella solo i propri.
+    match /condivisi/{sid}/attivita/{id} {
+      allow read: if membro(sid);
+      allow create: if membro(sid) && attivitaValida();
+      // si modifica solo ciò che si è scritto
+      allow update: if membro(sid) && resource.data.e == request.auth.token.email && attivitaValida();
       allow delete: if membro(sid) && resource.data.e == request.auth.token.email;
     }
     // Chi è dentro adesso: ognuno segna solo la propria presenza.
@@ -89,11 +96,34 @@ service cloud.firestore {
 
     // Gli inviti: ognuno legge solo il proprio elenco (contiene solo identificativi);
     // per aprire ogni singola condivisione servono comunque l'email confermata o il link dell'invito.
+    // Chi condivide può solo aggiungere un proprio ramo (in coda all'elenco) o toglierne uno:
+    // non può svuotare o riscrivere l'elenco di un'altra persona.
+    function invitoValido(email) {
+      return request.resource.data.keys().hasOnly(['shares', 'da'])
+        && request.resource.data.shares is list
+        && request.resource.data.shares.size() <= 300
+        && (!('da' in request.resource.data) || request.resource.data.da is string);
+    }
+    function aggiuntaPropria(prima, dopo) {
+      return dopo.size() == prima.size() + 1 && dopo.hasAll(prima)
+        && dopo[dopo.size() - 1] is string && dopo[dopo.size() - 1].matches(request.auth.uid + '_.*');
+    }
     match /inviti/{email} {
       allow read: if collegato() && request.auth.token.email == email;
-      allow create, update: if collegato()
-        && request.resource.data.keys().hasOnly(['shares', 'da'])
-        && request.resource.data.shares is list;
+      allow create: if collegato() && invitoValido(email)
+        && (request.auth.token.email == email
+            || request.resource.data.shares.size() == 0
+            || (request.resource.data.shares.size() == 1
+                && request.resource.data.shares[0] is string
+                && request.resource.data.shares[0].matches(request.auth.uid + '_.*')));
+      allow update: if collegato() && invitoValido(email)
+        && (request.auth.token.email == email
+            || request.resource.data.shares == resource.data.shares
+            || aggiuntaPropria(resource.data.shares, request.resource.data.shares)
+            || (request.resource.data.shares.size() == resource.data.shares.size() - 1
+                && resource.data.shares.hasAll(request.resource.data.shares)
+                && resource.data.shares.removeAll(request.resource.data.shares).size() == 1
+                && resource.data.shares.removeAll(request.resource.data.shares)[0].matches(request.auth.uid + '_.*')));
     }
 
     // Il profilo (nome e foto piccola): lo legge chi ha un account, lo scrive solo il titolare dell'indirizzo.
@@ -102,7 +132,9 @@ service cloud.firestore {
       allow write: if collegato() && request.auth.token.email == email
         && request.resource.data.keys().hasOnly(['name', 'photo', 't'])
         && request.resource.data.name is string && request.resource.data.name.size() <= 40
-        && request.resource.data.photo is string && request.resource.data.photo.size() <= 60000;
+        && request.resource.data.photo is string && request.resource.data.photo.size() <= 60000
+        // solo una foto vera, incorporata: niente indirizzi esterni che rivelerebbero chi la guarda
+        && (request.resource.data.photo == '' || request.resource.data.photo.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$'));
     }
 
     // Il codice personale di un invito: lo scrive solo chi ha creato la condivisione, nessuno lo legge.

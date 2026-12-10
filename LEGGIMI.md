@@ -263,6 +263,26 @@ Le cartelle condivise hanno un bordo colorato attorno a tutte le fasi, con la sc
 
 Disegno preparato in Subframe (pagina «Cartella condivisa» del progetto Plancia) e riportato nell'app. La cartella o la fase condivisa ha una sola linea di colore sottile, senza alone e senza sfondo. Sopra compare una scritta semplice con i nomi: «Condivisa con Tiziana Lala» per chi condivide, «Condivisa da …» per chi riceve. Sotto ogni voce: «Aggiunta da Tiziana Lala · data cambiata da te · 1 h fa». I nomi si ricavano dalla parte dell'indirizzo email prima della chiocciola. Anche il riquadro «Condivisi con me» sul Tabellone è più sobrio.
 
+## Sicurezza, leggibilità e pillole (versione 46)
+
+Contiene anche le correzioni della versione 45, mai pubblicata (sezione successiva). Vanno caricati `index.html`, `sw.js`, `modello.js`, `pillole.js` e `LEGGIMI.md`, e vanno pubblicate le regole di `regole-firestore.txt`.
+
+**Regole Firebase.** Gli inviti (`inviti/{email}`): chi condivide può solo aggiungere un proprio ramo in fondo all'elenco o toglierne uno, non può più svuotare o riscrivere l'elenco di un'altra persona; il titolare dell'indirizzo resta libero. I commenti e le risposte (`attivita`): si modificano solo i propri. La foto del profilo (`profili`): accettata solo come immagine incorporata (JPEG, PNG o WebP), non come indirizzo esterno, che rivelerebbe a terzi chi la guarda.
+
+**Controlli nell'app.** Le foto si mostrano solo se sono immagini incorporate; i link delle pillole scritte dall'amministratore solo se iniziano con https; le immagini delle pillole solo se incorporate.
+
+**Leggibilità.** Testi secondari e terziari più contrastati (almeno 4,5:1 sul fondo chiaro), contorno blu visibile su pulsanti e collegamenti quando si naviga con la tastiera, selezione del testo e cursore nel colore dell'app. La pillola non ha più la barra colorata sul lato: il colore resta sull'icona. Nel riepilogo del giorno la data è sotto il saluto.
+
+**Pillole.** 20 pillole nuove (52 in tutto), ognuna controllata sulla fonte primaria: studi su organici, turni e cure mancate (Aiken 2002, Needleman 2011, Ball 2014, Dall'Ora 2015), sicurezza (Pronovost 2006, Haynes 2009), economia e programmazione (Wennberg 1973, legge di Roemer, Quadruple Aim), L. 24/2017 artt. 13 e 16, Codice deontologico art. 35, D.Lgs. 19/2014, DM 70/2015, D.Lgs. 66/2003 artt. 13-14, L. 43/2006 art. 6, frasi di Tudor Hart, Peabody e Virchow. Cinque nuove infografiche.
+
+## Correzioni (versione 45)
+
+**Pillola del giorno.** Esce sempre una pillola della raccolta verificata (`pillole.js` più quelle scritte nella pagina Amministrazione). La voce di Wikipedia scelta dai titoli dei progetti finiva spesso fuori tema (per esempio «Tutor» portava a un anime) e resta solo come riserva se la raccolta fosse vuota.
+
+**Assegnazione a più persone.** Nella Discussione di una voce condivisa, ogni foto sotto «Assegnata a» si accende o si spegne: la voce può essere assegnata a più persone insieme. Accanto alla voce compaiono le foto sovrapposte e i nomi («Tiziana L. e Flavio G.», «A te e Tiziana L.»). «Nessuno» toglie tutte le assegnazioni.
+
+**Etichetta «Condivisa con».** Non elenca più te stesso tra le persone della cartella.
+
 ## Cartelle condivise vive, pillole e dettagli (versione 44)
 
 Contiene anche le versioni 42 e 43 (sezioni successive). File nuovi da caricare: `pillole.js` e `qr.js`.
