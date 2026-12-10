@@ -250,3 +250,21 @@ Le regole di sicurezza di Firestore sono cambiate (nuove raccolte «codici» e �
 ## Collegamenti nelle note (versione 37)
 
 Gli indirizzi web scritti nelle note dei progetti e delle fasi diventano collegamenti: toccandoli si aprono in una nuova scheda, senza entrare in modifica. Valgono sia gli indirizzi che iniziano con http:// o https:// sia quelli che iniziano con www. La punteggiatura finale (punto, virgola, parentesi) resta fuori dal collegamento. Per modificare la nota si tocca il testo fuori dal collegamento; il testo salvato resta esattamente quello scritto.
+
+## Chi ha fatto cosa nelle cartelle condivise (versione 38)
+
+Nei progetti e nelle fasi condivisi (e solo lì) ogni voce mostra sotto il titolo chi l'ha aggiunta e, se qualcuno l'ha cambiata dopo, chi l'ha cambiata e che cosa: il titolo, lo stato, la data, l'urgenza, la nota, il link, l'assegnazione, la ripetizione, le immagini o la posizione. Accanto compare da quanto tempo. Ogni persona ha un pallino colorato con l'iniziale; «tu» indica le tue modifiche. Lo stato di una fase che cambia da solo, perché sono state completate le sue sottofasi, non viene attribuito a nessuno.
+
+Per le voci create prima di questa versione l'autore si ricava dal registro della condivisione (le ultime 20 operazioni). Se lì non compare, viene indicato chi ha creato la cartella, perché quelle voci c'erano già quando è stata condivisa. Le modifiche vengono registrate da questa versione in poi.
+
+Le cartelle condivise hanno un bordo colorato attorno a tutte le fasi, con la scritta «Cartella condivisa con N persone» (o «da» chi l'ha condivisa, per chi la riceve). Una singola fase condivisa ha il bordo attorno a sé e a tutte le sue sottofasi. I progetti non condivisi non cambiano.
+
+## Condivise più sobrie (versione 39)
+
+Disegno preparato in Subframe (pagina «Cartella condivisa» del progetto Plancia) e riportato nell'app. La cartella o la fase condivisa ha una sola linea di colore sottile, senza alone e senza sfondo. Sopra compare una scritta semplice con i nomi: «Condivisa con Tiziana Lala» per chi condivide, «Condivisa da …» per chi riceve. Sotto ogni voce: «Aggiunta da Tiziana Lala · data cambiata da te · 1 h fa». I nomi si ricavano dalla parte dell'indirizzo email prima della chiocciola. Anche il riquadro «Condivisi con me» sul Tabellone è più sobrio.
+
+## Collaborazione e apertura (versione 40)
+
+**Cartelle condivise.** Disegno in Subframe («Cartella condivisa · proposta B»). In cima alla cartella o alla fase condivisa c'è una barra con «Cartella condivisa», l'ultima modifica («Ultima modifica di Tiziana Lala, 1 h fa») e i cerchi con le iniziali di chi partecipa. A destra di ogni voce compaiono l'iniziale di chi l'ha toccata per ultimo e da quanto tempo; toccandola si apre il dettaglio: chi l'ha aggiunta e quando, chi ha cambiato cosa. Le voci aggiunte da altri nelle ultime 24 ore hanno l'etichetta «Nuova». Quando un'altra persona modifica una voce mentre la stai guardando, la riga si illumina un istante. Tutto questo compare solo nelle condivise.
+
+**Apertura dell'app.** L'icona entra ruotando e si assesta con un rimbalzo, mentre un anello blu le gira attorno e un riflesso la attraversa; le lettere del nome salgono una dopo l'altra; tre linee nei colori degli ambiti si allungano come nella linea del tempo; alla fine tutto si ingrandisce e si dissolve, e il Tabellone entra con le sue animazioni. Con «Riduci movimento» attivo resta un'apertura ferma.

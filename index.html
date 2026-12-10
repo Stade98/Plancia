@@ -1578,18 +1578,123 @@ body{font-size:15px;letter-spacing:0}
 .nt a.nlink{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere;word-break:break-word}
 .nt a.nlink:hover{text-decoration-thickness:2px}
 .nt.editing a.nlink{color:inherit;text-decoration:none;pointer-events:none}
+
+/* chi ha fatto cosa, nelle cartelle condivise */
+.auth{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:4px;font-size:12px;line-height:1.4;color:var(--ter)}
+.auth .ppl{display:inline-flex;align-items:center;gap:4px;color:var(--sec);font-weight:500}
+.auth .ppl i{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;color:#fff;font-style:normal;font-size:9px;font-weight:600}
+.auth .sep{color:var(--ter);opacity:.7}
+.auth .when{font-family:var(--mono);font-size:11px}
+.row.done .auth{opacity:.7}
+
+/* bordo colorato attorno a tutta la cartella o fase condivisa */
+.shframe-h{display:flex;align-items:center;gap:8px;margin:0 0 8px 4px;font-size:13px;font-weight:500;color:var(--accent)}
+.shframe-h .shic{width:22px;height:22px;border-radius:7px}
+.shframe-h .shic svg{width:13px;height:13px}
+.shframe-h .ppl{display:inline-flex;align-items:center;gap:4px;color:var(--accent)}
+.shframe-h .ppl i{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;color:#fff;font-style:normal;font-size:9px;font-weight:600}
+.items.shframe{border:1.5px solid color-mix(in srgb,var(--accent) 45%,transparent)!important;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 8%,transparent)!important;background:color-mix(in srgb,var(--accent) 3%,var(--card))!important}
+.node.shnode{border:1.5px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:16px;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 7%,transparent);background:color-mix(in srgb,var(--accent) 4%,transparent);margin:6px 4px;padding-top:10px}
+.node.shnode>.shframe-h.in{margin:0 0 4px 14px}
+
+/* ===== versione 39: condivisi più sobri ===== */
+/* riquadro dei condivisi sul Tabellone: bordo sottile, niente alone, niente tinta */
+.sharedbox{background:var(--card);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line2));box-shadow:none}
+.shh .shic{display:none}
+.shh h2{font-size:15px}
+.shh .cnt{color:var(--ter)}
+.shh small{padding-left:0;margin-top:0;color:var(--ter)}
+.shcard{border-color:var(--line2);background:var(--card)}
+/* cartella e fase condivise: una linea di colore, senza alone e senza sfondo */
+.items.shframe{border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line2))!important;box-shadow:none!important;background:var(--card)!important}
+.node.shnode{border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line2));box-shadow:none;background:none;border-radius:12px}
+.shframe-h{font-size:12.5px;font-weight:400;color:var(--sec);gap:6px}
+.shframe-h .shic{display:none}
+.shframe-h .ppl{color:var(--ink);font-weight:500}
+.shframe-h .ppl i{display:none}
+/* chi ha fatto cosa: solo testo, nomi in evidenza, ora in cifre */
+.auth{gap:2px 6px;font-size:12px;color:var(--ter)}
+.auth .ppl{gap:0;color:var(--sec);font-weight:500}
+.auth .ppl i{display:none}
+.auth .sep{opacity:.5}
+
+.auth b.ppl{font-weight:500;color:var(--sec)}
+.shframe-h b.ppl{font-weight:500;color:var(--ink)}
+.shframe-h{margin:0 0 8px 6px}
+.items.shframe{border-color:color-mix(in srgb,var(--accent) 40%,var(--card))!important}
+.node.shnode{border-color:color-mix(in srgb,var(--accent) 40%,var(--card))}
+
+/* ===== versione 40: cartelle condivise in stile collaborazione ===== */
+.items.shframe{padding-top:0!important;overflow:hidden}
+.shbar{display:flex;align-items:center;gap:12px;margin:0 -16px 4px;padding:12px 16px;background:color-mix(in srgb,var(--accent) 5%,var(--card));border-bottom:1px solid color-mix(in srgb,var(--accent) 16%,var(--line2))}
+.node.shnode>.shbar{margin:-10px 0 4px;border-radius:12px 12px 0 0}
+.shbar-ic{display:grid;place-items:center;color:var(--accent)} .shbar-ic svg{width:18px;height:18px}
+.shbar-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.shbar-t b{font-size:13.5px;font-weight:600;color:var(--ink)}
+.shbar-t span{font-size:12.5px;color:var(--sec);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avstack{display:flex;align-items:center}
+.avstack .pav{width:28px;height:28px;font-size:11px;border:2px solid var(--card);animation:avIn .6s var(--bounce) backwards}
+.avstack .pav+.pav{margin-left:-8px}
+.avstack .pav:nth-child(2){animation-delay:.08s} .avstack .pav:nth-child(3){animation-delay:.16s} .avstack .pav:nth-child(4){animation-delay:.24s}
+.pav{display:inline-grid;place-items:center;flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--av,var(--ter));color:#fff;font-size:9px;font-weight:600;letter-spacing:.02em;font-style:normal}
+.pav.more{background:var(--raise);color:var(--sec)}
+@keyframes avIn{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:none}}
+.whoc{display:inline-flex;align-items:center;gap:6px;padding:3px 6px 3px 3px;border-radius:999px;align-self:flex-start;margin-top:-1px;transition:background .2s,transform .4s var(--bounce)}
+.whoc:hover{background:var(--raise)} .whoc:active{transform:scale(.92)}
+.whoc.on{background:var(--raise)}
+.whoc.on .pav{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--av)}
+.whot{min-width:30px;text-align:left;font-family:var(--mono);font-size:10.5px;color:var(--ter)}
+.authbox{display:flex;flex-direction:column;gap:3px;margin:8px 0 2px;padding:8px 12px;border-radius:10px;background:var(--raise);font-size:12.5px;line-height:1.45;color:var(--sec);transform-origin:top left;animation:boxPop .45s var(--springy)}
+.authbox b.ppl{font-weight:600;color:var(--ink)}
+@keyframes boxPop{0%{opacity:0;transform:translateY(-6px) scale(.96)}100%{opacity:1;transform:none}}
+.cap.nuova{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.node.flash>.sw>.row{animation:flashRow 1.6s var(--ease)}
+.node.flash .whoc .pav{animation:avIn .7s var(--bounce)}
+@keyframes flashRow{0%{background:color-mix(in srgb,var(--accent) 14%,transparent)}100%{background:transparent}}
+.auth{display:none}
+@media (prefers-reduced-motion:reduce){ .avstack .pav,.authbox,.node.flash>.sw>.row,.node.flash .whoc .pav{animation:none} }
+
+/* ===== versione 40: apertura dell'app ===== */
+.splash{overflow:hidden;transition:opacity .55s var(--ease),visibility .55s}
+.splash.gone{opacity:0;filter:none;visibility:hidden}
+.splash.gone .splash-in{transform:scale(1.18);filter:blur(10px);opacity:0;transition:transform .55s cubic-bezier(.5,0,.75,0),filter .55s,opacity .45s}
+.sp-glow{position:absolute;left:50%;top:46%;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 16%,transparent),transparent);transform:scale(.2);opacity:0;animation:spGlow 2.4s var(--ease) .1s forwards;pointer-events:none}
+@keyframes spGlow{0%{transform:scale(.2);opacity:0}40%{opacity:1}100%{transform:scale(1.35);opacity:.55}}
+.splash-in{gap:20px}
+.sp-icon{position:relative;width:132px;height:132px;display:grid;place-items:center}
+.sp-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.sp-ring circle{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:390;stroke-dashoffset:390;animation:spRing 1.15s cubic-bezier(.65,0,.35,1) .35s forwards,spRingOut .5s var(--ease) 1.7s forwards}
+@keyframes spRing{to{stroke-dashoffset:0}}
+@keyframes spRingOut{to{opacity:0;transform:scale(1.12);transform-origin:center}}
+.splash .sp-icon .badge{position:relative;width:100px;height:100px;border-radius:24px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.18);animation:spIcon 1s var(--springy) both}
+.splash .sp-icon .badge:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:spShine .9s var(--ease) 1.05s forwards}
+@keyframes spIcon{0%{opacity:0;transform:scale(.2) rotate(-20deg);filter:blur(12px)}55%{opacity:1;filter:none;transform:scale(1.08) rotate(3deg)}78%{transform:scale(.97) rotate(-1deg)}100%{transform:none}}
+@keyframes spShine{to{transform:translateX(120%)}}
+.splash .word{font-size:34px;font-weight:600;letter-spacing:-.025em}
+.splash .word span{opacity:0;filter:blur(8px);transform:translateY(22px) scale(.7);animation:spLetter .75s var(--springy) forwards;animation-delay:calc(.6s + var(--d)*45ms)}
+@keyframes spLetter{0%{opacity:0;filter:blur(8px);transform:translateY(22px) scale(.7)}60%{opacity:1;filter:none;transform:translateY(-3px) scale(1.04)}100%{opacity:1;filter:none;transform:none}}
+.sp-lanes{display:flex;flex-direction:column;gap:7px;width:170px;margin-top:4px}
+.sp-lanes i{position:relative;display:block;height:3px;border-radius:2px;background:var(--line2);overflow:visible}
+.sp-lanes i:before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:var(--c);animation:spLane .9s var(--springy) forwards;animation-delay:calc(1.05s + var(--k)*.12s)}
+.sp-lanes i:after{content:"";position:absolute;top:50%;left:var(--w);width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--c);transform:scale(0);animation:dotIn .6s var(--bounce) forwards;animation-delay:calc(1.45s + var(--k)*.12s)}
+@keyframes spLane{to{width:var(--w)}}
+.splash-credit{opacity:0;animation:spCredit .8s var(--ease) 1.3s forwards}
+@keyframes spCredit{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){ .splash *{animation:none!important;opacity:1!important;filter:none!important;transform:none!important} .sp-ring circle{stroke-dashoffset:0} .sp-lanes i:before{width:var(--w)} }
 </style>
 </head>
 <body>
 <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <div class="splash" id="splash" aria-hidden="true">
+  <div class="sp-glow"></div>
   <div class="splash-in">
-    <div class="badge glass" id="splash-badge"></div>
+    <div class="sp-icon"><svg class="sp-ring" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="62"/></svg><div class="badge" id="splash-badge"></div></div>
     <div class="word" id="splash-word"></div>
-    <div class="bar"><i></i></div>
+    <div class="sp-lanes" aria-hidden="true"><i style="--c:#5b8a72;--w:64%;--k:0"></i><i style="--c:#c08a2e;--w:40%;--k:1"></i><i style="--c:#7d5ba6;--w:82%;--k:2"></i></div>
   </div>
   <div class="splash-credit">made by GS</div>
+</div>
 </div>
 
 <aside class="side glass" id="side" aria-label="Navigazione">
@@ -1955,7 +2060,7 @@ body{font-size:15px;letter-spacing:0}
   const collapsed=new Set(ui.collapsed), doneOpen=new Set(ui.doneOpen);
   const settings = Object.assign({lead:1, notif:false, name:'', theme:'auto', focusMin:25, sound:true, foldGroups:true}, store.get(SETKEY, {}));
   // conteggio leggero delle funzioni usate (inviato insieme alle statistiche d'uso, mai i contenuti)
-  const APPV='37';
+  const APPV='40';
   let usage={};
   const bump = k => { usage[k]=(usage[k]||0)+1; };
   const appTitle = () => (prefs.title||'').trim() || 'Plancia';
@@ -2084,6 +2189,24 @@ body{font-size:15px;letter-spacing:0}
   }
 
   /* ---------- modifiche (con registrazione di cosa è cambiato) ---------- */
+  // chi ha fatto cosa: nelle voci si annotano autore e ultima modifica, con l'elenco di ciò che è cambiato
+  const CAMPI=['titolo','stato','data','data','data','data','data','urgenza','nota','link','assegnazione','ripetizione',null,'immagini','posizione',null];
+  const FEMM=new Set(['data','urgenza','nota','assegnazione','ripetizione','immagini','posizione']);
+  function markAuthors(p, before, after, now){
+    const me = syncUser && syncUser.email ? String(syncUser.email).toLowerCase() : ''; if(!me) return;
+    walk(p.items,n=>{
+      const a=after[n.id], b=before[n.id];
+      if(b===undefined){ if(!n.by){ n.by=me; n.ba=now; } n.mb=me; n.mf='creata'; n.ma=now; return; }
+      if(a===b) return;
+      const A=JSON.parse(a), B=JSON.parse(b), ch=[];
+      for(let i=0;i<A.length;i++){ if(JSON.stringify(A[i])!==JSON.stringify(B[i]) && CAMPI[i]) ch.push(i); }
+      // lo stato di una fase con sottofasi si aggiorna da solo: non è una modifica di chi scrive
+      const real=ch.filter(i=>!(i===1 && n.children.length));
+      if(!real.length) return;
+      const lab=[...new Set(real.map(i=>CAMPI[i]))];
+      n.mb=me; n.mf = lab.slice(0,3).join(','); n.ma=now;
+    });
+  }
   function sigs(p){
     const m={};
     walk(p.items,(n,path,d,i)=>{ m[n.id]=JSON.stringify([n.title,n.status,n.deadline,n.time,n.start,n.endTime,n.allDay,n.priority,n.note,n.link,n.assignee,n.repeat,n.share||null,(n.imgs||[]).map(x=>x.id).join(','),path.length?path[path.length-1].id:'r',i]); });
@@ -2102,6 +2225,7 @@ body{font-size:15px;letter-spacing:0}
     syncTree(p.items);
     const after=sigs(p);
     walk(p.items,n=>{ if(before[n.id]!==after[n.id]) n.u=now; });
+    markAuthors(p, before, after, now);
     Object.keys(before).forEach(id=>{ if(!(id in after)) p.deletedNodes[id]=now; });
     if(bm!==metaSig(p)) p.mu=now;
     p.updatedAt=now;
@@ -2758,7 +2882,8 @@ body{font-size:15px;letter-spacing:0}
     box.dataset.key=cur;
     const whole = isG && gWhole(cur.slice(2));
     const nodes = isG && !whole ? (p.items[0] ? [p.items[0]] : []) : p.items;
-    const opt={ro, guest:isG, rootId:isG && !whole && p.items[0] ? p.items[0].id : null, key:cur};
+    const opt={ro, guest:isG, rootId:isG && !whole && p.items[0] ? p.items[0].id : null, key:cur, shared: isG || !!p.share,
+      log: isG ? (g.meta.log||[]) : (p.share ? (shareLogs[p.share.sid]||[]) : []), owner: isG ? (g.meta.ownerEmail||'') : (syncUser&&syncUser.email||'')};
     const last = isG ? (g.meta.log||[]).slice(-1)[0] : null;
     box.innerHTML = `
       <div class="pnav">
@@ -2788,13 +2913,77 @@ body{font-size:15px;letter-spacing:0}
         ${last ? `<div class="lastlog">Ultima modifica: ${esc(String(last.who||'').replace(/@.*/,''))} ${esc(last.what||'')} · ${esc(agoText(last.t))}</div>` : ''}
       </div>
       ${!isG && st==='done' && !p.archived && lc.t ? `<button class="bigbtn ghost" type="button" data-pact="archive">${'Sposta in archivio'}</button>` : ''}
-      <div class="items glass ${rmode?'reorder':''}" data-box="root">
+      <div class="items glass ${rmode?'reorder':''} ${opt.shared && (!isG || whole) ? 'shframe' : ''}" data-box="root">
+        ${opt.shared && (!isG || whole) ? shareBar('Cartella condivisa', isG ? [g.meta.ownerEmail, syncUser&&syncUser.email] : [syncUser&&syncUser.email, ...Object.keys(p.share.members)], p.items, opt) : ''}
         ${nodes.map((x,j)=>nodeHTML(x,opt,0,j)).join('')}
         ${(!isG || (whole && !ro)) && !rmode ? `<div class="addline"><span class="plusc">${I.plusb}</span><input type="text" id="na-${esc(cur)}" data-add="root" placeholder="${p.items.length?'Aggiungi una fase':'Aggiungi la prima fase'}" aria-label="Nuova fase" enterkeyhint="done" autocomplete="off"></div>` : ''}
       </div>
       ${!isG && !rmode ? `<div class="ro-note">Scrivi «domani», «venerdì», «12/11» o «14:30» per la scadenza e «!» per l'urgenza. Tieni premuta una voce per le altre azioni.</div>` : ''}
       ${ro ? `<div class="ro-note">Puoi vedere questo ramo ma non modificarlo.</div>` : ''}`;
     $('#proj').classList.toggle('scrolled', $('#proj').scrollTop>60);
+  }
+  // riga «chi ha fatto cosa»: autore della voce e ultima modifica, con un pallino colorato per persona
+  const shareLogs={};
+  function personName(e, afterDa){
+    e=String(e||'').toLowerCase(); const me = syncUser && syncUser.email && syncUser.email.toLowerCase()===e;
+    if(me) return afterDa ? 'te' : 'tu';
+    return e.split('@')[0].replace(/[._-]+/g,' ').replace(/\d+/g,'').trim().replace(/\b\p{L}/gu, m=>m.toUpperCase()) || e;
+  }
+  const personTag = (e, afterDa) => `<b class="ppl" title="${esc(String(e||''))}">${esc(personName(e, afterDa))}</b>`;
+  // «data cambiata», «titolo e nota cambiati»: l'accordo segue i campi cambiati
+  const namesList = es => { const n=es.map(e=>personTag(e,true)); return n.length<=2 ? n.join(' e ') : n.slice(0,2).join(', ')+` e altre ${n.length-2} persone`; };
+  function changedText(mf){
+    const old={'il titolo':'titolo','lo stato':'stato','la data':'data','l’urgenza':'urgenza','la nota':'nota','il link':'link','l’assegnazione':'assegnazione','la ripetizione':'ripetizione','le immagini':'immagini','la posizione':'posizione'};
+    let f=String(mf||'').split(/,| e /).map(x=>x.trim()).map(x=>old[x]||x).filter(x=>x && x!=='altro');
+    if(!f.length) return '';
+    const pl = f.length>1 || f[0]==='immagini', fem = f.every(x=>FEMM.has(x));
+    const part = 'cambiat' + (pl ? (fem?'e':'i') : (fem?'a':'o'));
+    const lab = f.length>1 ? f.slice(0,-1).join(', ')+' e '+f[f.length-1] : f[0];
+    return lab.charAt(0).toUpperCase()+lab.slice(1)+' '+part;
+  }
+  // per le voci nate prima della versione 38: l'autore si ricava dal registro della condivisione,
+  // altrimenti è chi ha creato la cartella (le voci c'erano già quando l'ha condivisa)
+  const whoOpen=new Set(), seenMa={};
+  const meMail = () => (syncUser && syncUser.email ? String(syncUser.email).toLowerCase() : '');
+  const AV_COL=['#5b8a72','#3f7f99','#7d5ba6','#b5577a','#c08a2e','#9a7b5f','#4f6bb0','#6b7f3a'];
+  function avInitials(e){ const n=personName(e,false); if(n==='tu'){ const x=String(syncUser&&syncUser.email||'?'); return x[0].toUpperCase(); } const w=n.split(/\s+/).filter(Boolean); return ((w[0]||'?')[0]+(w[1]?w[1][0]:'')).toUpperCase(); }
+  function avatar(e, cls){
+    e=String(e||'').toLowerCase(); if(!e) return '';
+    let h=0; for(const ch of e) h=(h*31+ch.codePointAt(0))>>>0;
+    const bg = e===meMail() ? 'var(--ink)' : AV_COL[h%AV_COL.length];
+    return `<span class="pav ${cls||''}" style="--av:${bg}" title="${esc(e===meMail()?'Tu':personName(e,false))}">${esc(avInitials(e))}</span>`;
+  }
+  const shortAgo = t => { if(!t) return ''; const m=Math.round((Date.now()-t)/60000); if(m<1) return 'ora'; if(m<60) return m+' min'; const h=Math.round(m/60); if(h<24) return h+' h'; const d=Math.round(h/24); if(d===1) return 'ieri'; if(d<7) return d+' g'; return new Date(t).toLocaleDateString('it-IT',{day:'numeric',month:'short'}); };
+  function authorOf(x, opt){
+    if(x.by) return x.by;
+    const hit=[...(opt.log||[])].reverse().find(l=>l && l.what==='ha aggiunto «'+x.title+'»');
+    return hit ? String(hit.who||'').toLowerCase() : String(opt.owner||'').toLowerCase();
+  }
+  const isNewByOther = x => !!(x.by && x.by!==meMail() && x.ba && Date.now()-x.ba < 24*3600e3);
+  // a destra di ogni voce: chi l'ha toccata per ultimo e quando; toccando si apre il dettaglio
+  function whoChip(x, opt){
+    const who = x.mb || authorOf(x, opt); if(!who) return '';
+    const open = whoOpen.has(x.id);
+    return `<button class="whoc ${open?'on':''}" type="button" data-act="who" aria-expanded="${open}" aria-label="Chi ha modificato: ${esc(personName(who,false))}">${avatar(who)}<span class="whot">${esc(shortAgo(x.ma))}</span></button>`;
+  }
+  function authorBox(x, opt){
+    const by=authorOf(x, opt), lines=[];
+    if(by) lines.push(`Aggiunta da ${personTag(by,true)}${x.ba?` il ${esc(new Date(x.ba).toLocaleDateString('it-IT',{day:'numeric',month:'short'}))}`:''}`);
+    const ct = x.mb && x.mf && x.mf!=='creata' ? changedText(x.mf) : '';
+    if(ct) lines.push(`${x.mb===meMail()?'Hai':personTag(x.mb,false)+' ha'} cambiato ${esc(withArticles(x.mf))}${x.ma?`, ${esc(agoText(x.ma))}`:''}`);
+    return lines.length ? `<div class="authbox">${lines.map(l=>`<span>${l}</span>`).join('')}</div>` : '';
+  }
+  function withArticles(mf){
+    const ART={titolo:'il titolo',stato:'lo stato',data:'la data',urgenza:'l’urgenza',nota:'la nota',link:'il link',assegnazione:'l’assegnazione',ripetizione:'la ripetizione',immagini:'le immagini',posizione:'la posizione'};
+    const f=String(mf||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>ART[x]||x);
+    return f.length>1 ? f.slice(0,-1).join(', ')+' e '+f[f.length-1] : (f[0]||'');
+  }
+  // la barra in cima alla cartella: chi c'è e l'ultima modifica
+  function shareBar(label, people, scope, opt){
+    let last=null; walk(scope, n=>{ if(n.ma && (!last || n.ma>last.ma)) last=n; });
+    const ppl=[...new Set(people.filter(Boolean).map(e=>String(e).toLowerCase()))];
+    const sub = last && last.mb ? `Ultima modifica di ${last.mb===meMail()?'te':esc(personName(last.mb,false))}, ${esc(agoText(last.ma))}` : `${ppl.length} ${ppl.length===1?'persona':'persone'}`;
+    return `<div class="shbar"><span class="shbar-ic">${I.users}</span><div class="shbar-t"><b>${esc(label)}</b><span>${sub}</span></div><div class="avstack">${ppl.slice(0,4).map(e=>avatar(e)).join('')}${ppl.length>4?`<span class="pav more">+${ppl.length-4}</span>`:''}</div></div>`;
   }
   function nodeHTML(x, opt, depth, k){
     const c=x.children, leaf=!c.length, done=isDone(x), isCol=collapsed.has(x.id), ro=opt.ro, isRoot=opt.rootId===x.id;
@@ -2808,25 +2997,30 @@ body{font-size:15px;letter-spacing:0}
       x.priority && !done ? `<span class="cap red">${I.flag}Urgente</span>` : '',
       dateCap(x.deadline, done, x.time, x.start, x.endTime, x.allDay),
       x.repeat ? `<span class="cap" title="${esc(RIPETI[x.repeat])}">${I.repeat}${esc(RIPETI[x.repeat].toLowerCase())}</span>` : '',
+      isNewByOther(x) ? '<span class="cap nuova">Nuova</span>' : '',
       whoTag(x.assignee), linkCap(x.link),
       shareN ? `<span class="cap acc" title="Condiviso con ${shareN} ${shareN===1?'persona':'persone'}">${I.users}${shareN}</span>` : '',
       hiddenNotes ? `<span class="cap">${I.note}${hiddenNotes} ${hiddenNotes===1?'nota':'note'}</span>` : ''
     ].join('');
     const ind = depth<=5 ? depth*22 : 110+(depth-5)*10;
     const showKids = (c.length && !isCol) || adding.has(x.id);
-    return `<div class="node ${fx.added.has(x.id)?'enter':''}" data-nid="${x.id}" style="--k:${k||0};--ind:${ind}px">
+    const frame = (x.share && !opt.shared) || (opt.guest && opt.rootId===x.id);
+    // modifica arrivata da un'altra persona mentre guardi: la voce si illumina un istante
+    let flash=false; if((opt.shared||x.share) && x.ma){ if(seenMa[x.id] && x.ma>seenMa[x.id] && x.mb && x.mb!==meMail()) flash=true; seenMa[x.id]=x.ma; }
+    return `<div class="node ${fx.added.has(x.id)?'enter':''} ${frame?'shnode':''} ${flash?'flash':''}" data-nid="${x.id}" style="--k:${k||0};--ind:${ind}px">${frame?shareBar('Fase condivisa', opt.guest ? [opt.owner, syncUser&&syncUser.email] : [syncUser&&syncUser.email, ...Object.keys(x.share.members)], [x], opt):''}
       <div class="sw">${ro?'':`<div class="swa l"><button type="button" class="b-done" data-sw="done" tabindex="-1">${done?I.uncheck:I.checki}<span>${done?'Riapri':'Fatto'}</span></button></div>
         <div class="swa r">${leaf?`<button type="button" class="b-doing" data-sw="doing" tabindex="-1">${x.status==='doing'?I.pause:I.play}<span>${x.status==='doing'?'Ferma':'In corso'}</span></button>`:''}<button type="button" class="b-more" data-sw="more" tabindex="-1">${I.more}<span>Altro</span></button></div>`}
         <div class="row ${done?'done':''}">
           ${ro||isRoot?'':`<span class="grip" data-drag="node" aria-label="Trascina per riordinare">${I.grip}</span><span class="nest"><button type="button" data-act="outdent" ${depth>(opt.rootId?1:0)?'':'disabled'} aria-label="Sposta fuori dalla fase superiore" title="Sposta fuori">${I.out}</button><button type="button" data-act="indent" ${k>0?'':'disabled'} aria-label="Metti dentro la fase sopra" title="Metti dentro la fase sopra">${I.into}</button></span>`}
           <button class="chk ${done?'done':''} ${fx.pop.has(x.id)?'pop':''}" type="button" data-act="check" ${ro?'disabled':''} aria-pressed="${done}" aria-label="${done?'Completata':'Da completare'}${ro?'':'. Tocca per cambiare'}">${I.check}</button>
-          <div class="rb"><div class="ttl" ${ro?'':'data-edit="n-title"'} data-ph="Titolo">${esc(x.title)}</div><div class="caps">${caps}</div>${imgStrip(x)}${x.note || noteEdit.has(x.id) ? `<div class="nt" ${ro?'':'data-edit="n-note"'} data-ph="Scrivi una nota">${linkify(x.note)}</div>` : ''}</div>
+          <div class="rb"><div class="ttl" ${ro?'':'data-edit="n-title"'} data-ph="Titolo">${esc(x.title)}</div><div class="caps">${caps}</div>${(opt.shared || x.share) && whoOpen.has(x.id) ? authorBox(x, x.share && !opt.shared ? Object.assign({},opt,{log:shareLogs[x.share.sid]||[], owner:(syncUser&&syncUser.email)||''}) : opt) : ''}${imgStrip(x)}${x.note || noteEdit.has(x.id) ? `<div class="nt" ${ro?'':'data-edit="n-note"'} data-ph="Scrivi una nota">${linkify(x.note)}</div>` : ''}</div>
           ${c.length ? `<button class="disc cnt" type="button" data-act="toggle" aria-expanded="${!isCol}" aria-label="${isCol?'Mostra':'Nascondi'} le sottofasi"><span>${lc.d}/${lc.t}</span>${I.chev}</button>` : ''}
+          ${opt.shared || x.share ? whoChip(x, x.share && !opt.shared ? Object.assign({},opt,{log:shareLogs[x.share.sid]||[], owner:(syncUser&&syncUser.email)||''}) : opt) : ''}
           ${ro?'':`<button class="dots-btn" type="button" data-act="menu" aria-label="Azioni">${I.more}</button>`}
         </div>
       </div>
       ${showKids ? `<div class="kids ${fx.opened.has(x.id)?'opening':''}" data-box="${x.id}">
-        ${!isCol ? c.map((y,j)=>nodeHTML(y,opt,depth+1,j)).join('') : ''}
+        ${!isCol ? c.map((y,j)=>nodeHTML(y, x.share && !opt.shared ? Object.assign({},opt,{shared:true, log:shareLogs[x.share.sid]||[], owner:(syncUser&&syncUser.email)||''}) : opt, depth+1, j)).join('') : ''}
         ${adding.has(x.id)?`<div class="addline" style="--ind:${depth<5?(depth+1)*22:ind+10}px"><span class="plusc">${I.plusb}</span><input type="text" id="nc-${x.id}" data-add="child" placeholder="Nuova sottofase" aria-label="Nuova sottofase" enterkeyhint="done" autocomplete="off"></div>`:''}
       </div>` : ''}
     </div>`;
@@ -3120,6 +3314,7 @@ body{font-size:15px;letter-spacing:0}
       if(a==='check' || a==='done'){ doCheck(c); return; }
       if(a==='doing'){ doFlag(c,'doing'); return; }
       if(a==='more' || a==='menu'){ nodeMenu(c, b.closest('.node')||b); return; }
+      if(a==='who'){ const id=c.node.id; if(whoOpen.has(id)) whoOpen.delete(id); else { whoOpen.add(id); fx.opened.add('w:'+id); } Sound.play('tap'); render(true); return; }
       if(a==='toggle'){ const id=c.node.id; if(collapsed.has(id)){ collapsed.delete(id); fx.opened.add(id); Sound.play('open'); } else { collapsed.add(id); Sound.play('close'); } saveUi(); render(true); return; }
       if(a==='goto'){ openProj(c.key, c.node && c.node.id); return; }
       if(a==='indent' || a==='outdent'){ nestNode(c, a==='indent'); return; }
@@ -4717,6 +4912,7 @@ body{font-size:15px;letter-spacing:0}
       return {nodes:stripShare(M.flatten([f.n])), deletedNodes:Object.assign({}, p.deletedNodes), projTitle:p.title}; },
     applyShareOwner(sid, remote){
       const info=this.ownedShares().find(s=>s.sid===sid); if(!info) return false;
+      if(remote && remote.log){ const had=JSON.stringify(shareLogs[sid]||[]); shareLogs[sid]=remote.log; if(had!==JSON.stringify(remote.log) && cur===info.pid) requestAnimationFrame(()=>render(true)); }
       if(info.nodeId==='__all'){
         // cartella intera: si uniscono tutte le fasi del progetto
         const p=projects[info.pid]; if(!p) return false;

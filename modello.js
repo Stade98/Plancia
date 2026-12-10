@@ -31,6 +31,9 @@
       children: kids.map(k => normalizeNode(k, n.u || fallbackU))
     };
     if (n.share && n.share.sid) out.share = { sid: String(n.share.sid), members: Object.assign({}, n.share.members || {}) };
+    // chi ha aggiunto la voce e chi l'ha modificata per ultimo (utile nelle cartelle condivise)
+    if (n.by) { out.by = String(n.by).slice(0, 120); if (n.ba) out.ba = +n.ba || 0; }
+    if (n.mb) { out.mb = String(n.mb).slice(0, 120); out.mf = String(n.mf || '').slice(0, 80); out.ma = +n.ma || 0; }
     return out;
   }
 
