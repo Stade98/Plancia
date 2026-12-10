@@ -1778,7 +1778,8 @@ body{font-size:15px;letter-spacing:0}
 .br-sh .br-more{padding-left:30px}
 .br-pill{padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--ac,var(--accent)) 6%,var(--raise));border:1px solid color-mix(in srgb,var(--ac,var(--accent)) 22%,transparent);animation:rowPop .6s var(--springy) backwards;animation-delay:calc(.12s + var(--i)*.06s)}
 .br-pill h3{margin-bottom:4px} .br-pill b{font-size:15px;font-weight:600}
-.br-pill p{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:var(--sec);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.br-pill p{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--sec)}
+.br-pill .br-fig{margin:10px 0 2px}
 .toast.k-isl{pointer-events:auto;cursor:pointer;text-align:left;font:inherit;color:#fff;max-width:min(94vw,440px);padding:8px 18px 8px 8px}
 .toast.k-isl .ico{background:none;width:34px;height:34px}
 .toast.k-isl .pav{width:34px;height:34px;font-size:12px;border:0}
@@ -2397,7 +2398,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
   const collapsed=new Set(ui.collapsed), doneOpen=new Set(ui.doneOpen);
   const settings = Object.assign({lead:1, notif:false, name:'', theme:'auto', focusMin:25, sound:true, foldGroups:true, haptics:true, night:true, season:true}, store.get(SETKEY, {}));
   // conteggio leggero delle funzioni usate (inviato insieme alle statistiche d'uso, mai i contenuti)
-  const APPV='46';
+  const APPV='47';
   let usage={};
   const bump = k => { usage[k]=(usage[k]||0)+1; };
   const appTitle = () => (prefs.title||'').trim() || 'Plancia';
@@ -5097,6 +5098,8 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
 
   /* --- novità: alla prima apertura dopo un aggiornamento, cosa è cambiato --- */
   const NOVITA = [
+    { v:'47', items:[
+      ['star','La pillola intera nel riepilogo','Nel riepilogo del giorno la pillola si legge per intero, con la sua infografica quando c’è.'] ] },
     { v:'46', items:[
       ['star','Pillole più ricche','La raccolta passa a 52 pillole verificate su studi, leggi e frasi d’autore, con nuove infografiche. Niente più voci di Wikipedia fuori tema.'],
       ['user','Più persone per una voce','Nelle cartelle condivise una voce si può assegnare a più persone insieme: tocca le foto nella Discussione per aggiungerle o toglierle.'],
@@ -5343,7 +5346,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
     const ev=sharedEvents(seen); ev.forEach(e=>notified.add(e.k));
     const items=agenda(), late=items.filter(x=>!x.doneToday && x.n.deadline && lateOf(x.n.deadline,x.n.time)),
       todayI=items.filter(x=>!x.doneToday && x.n.deadline && x.d===0 && !lateOf(x.n.deadline,x.n.allDay?'':(x.n.endTime||x.n.time)));
-    const pill=(()=>{ const sl=pillSlot(); if(sl.kind==='cur') return {title:sl.p.titolo, text:sl.p.testo, c:'', tipo:sl.p.tipo, fonte:sl.p.fonte}; const st=store.get(PILLKEY,{})||{}; return st.day===day && st.pill ? st.pill : null; })();
+    const pill=(()=>{ const sl=pillSlot(); if(sl.kind==='cur') return {title:sl.p.titolo, text:sl.p.testo, c:'', tipo:sl.p.tipo, fonte:sl.p.fonte, grafico:sl.p.grafico}; const st=store.get(PILLKEY,{})||{}; return st.day===day && st.pill ? st.pill : null; })();
     if(!daily && !ev.length) return false;
     const h=new Date().getHours(), hello=(h<5?'Buonanotte':h<13?'Buongiorno':h<18?'Buon pomeriggio':'Buonasera')+(settings.name?', '+settings.name:'');
     const row=(x,i)=>{ const p=getP(x.key)||{}; return `<button class="br-row" type="button" data-bkey="${esc(x.key)}" data-bnid="${x.n.id}" style="--i:${i}"><i class="adot" style="--ac:${areaColor(p.category)}"></i><span class="br-t">${esc(x.n.title)}<small>${esc(x.path)}</small></span><span class="br-m ${lateOf(x.n.deadline,x.n.time)?'red':''}">${lateOf(x.n.deadline,x.n.time)?(x.d<0?esc(fmtShort(x.n.deadline)):'in ritardo'):(x.n.allDay||!x.n.time?'oggi':esc(x.n.time))}</span></button>`; };
@@ -5357,7 +5360,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
       if(dueL.length) html+=`<div class="br-sec"><h3>Da fare oggi</h3>${dueL.map(x=>row(x,i++)).join('')}${dueMore>0?`<span class="br-more">e altre ${dueMore}</span>`:''}</div>`;
     }
     if(evL.length) html+=`<div class="br-sec br-sh"><h3>${I.users}Nelle cartelle condivise</h3>${evL.map(e=>`<button class="br-row" type="button" data-bkey="${esc(e.key)}" data-bnid="${e.n.id}" style="--i:${i++}">${avatar(e.who,'sm')}<span class="br-t">${evText(e)}<small>${esc(e.folder)}</small></span><span class="br-m">${esc(shortAgo(e.t))}</span></button>`).join('')}${ev.length>evL.length?`<span class="br-more">e altre ${ev.length-evL.length}</span>`:''}</div>`;
-    if(daily && pill) html+=`<div class="br-sec br-pill" style="--i:${i++};--ac:${areaColor(pill.c)}"><h3>${esc(pill.tipo?TIPI[pill.tipo]:'Pillola del giorno')}</h3><b>${esc(pill.title)}</b><p>${esc(pill.text)}</p>${pill.fonte?`<small class="br-src">${esc(pill.fonte)}</small>`:''}</div>`;
+    if(daily && pill) html+=`<div class="br-sec br-pill" style="--i:${i++};--ac:${areaColor(pill.c)}"><h3>${esc(pill.tipo?TIPI[pill.tipo]:'Pillola del giorno')}</h3><b>${esc(pill.title)}</b>${pill.grafico && INFO[pill.grafico] ? `<figure class="pfig br-fig" aria-hidden="true">${INFO[pill.grafico]()}</figure>` : ''}<p>${esc(pill.text)}</p>${pill.fonte?`<small class="br-src">${esc(pill.fonte)}</small>`:''}</div>`;
     { const d=new Date(); if(daily && ((d.getMonth()===11 && d.getDate()>=20) || d.getMonth()===0) && store.get('plancia-anno-visto',0)!==yearOf()) html+=`<button type="button" class="br-year" id="brief-year" style="--i:${i++}"><span>Il tuo ${yearOf()} è pronto</span><small>Un anno di ${esc(appTitle())}, in poche schede</small>${I.chev}</button>`; }
     html+=`<button class="news-ok" type="button" id="brief-ok">${daily?'Inizia la giornata':'Ho visto'}</button>`;
     $('#brief-card').innerHTML=html; $('#brief').hidden=false; briefOpen=true; Sound.play('open');

@@ -263,6 +263,10 @@ Le cartelle condivise hanno un bordo colorato attorno a tutte le fasi, con la sc
 
 Disegno preparato in Subframe (pagina «Cartella condivisa» del progetto Plancia) e riportato nell'app. La cartella o la fase condivisa ha una sola linea di colore sottile, senza alone e senza sfondo. Sopra compare una scritta semplice con i nomi: «Condivisa con Tiziana Lala» per chi condivide, «Condivisa da …» per chi riceve. Sotto ogni voce: «Aggiunta da Tiziana Lala · data cambiata da te · 1 h fa». I nomi si ricavano dalla parte dell'indirizzo email prima della chiocciola. Anche il riquadro «Condivisi con me» sul Tabellone è più sobrio.
 
+## Pillola intera nel riepilogo (versione 47)
+
+Nel riepilogo del giorno la pillola non è più tagliata dopo tre righe: si legge tutta, con l'infografica quando c'è. Il riquadro scorre se il testo è lungo. Vanno caricati `index.html`, `sw.js` e `LEGGIMI.md`.
+
 ## Sicurezza, leggibilità e pillole (versione 46)
 
 Contiene anche le correzioni della versione 45, mai pubblicata (sezione successiva). Vanno caricati `index.html`, `sw.js`, `modello.js`, `pillole.js` e `LEGGIMI.md`, e vanno pubblicate le regole di `regole-firestore.txt`.
