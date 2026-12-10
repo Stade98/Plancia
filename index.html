@@ -27,7 +27,7 @@
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,sans-serif;
   --bg:#f2f2f7; --blob1:#b9c9e6; --blob2:#d9d2ea; --blob3:#cfe3dc;
   --glass:rgba(255,255,255,.58); --glass-strong:rgba(255,255,255,.78); --solid:#fbfbfd; --stroke:rgba(255,255,255,.75); --hair:rgba(60,60,67,.13);
-  --ink:#1c1c1e; --sec:#6e6e73; --ter:#a1a1a6; --accent:#3a6fd8; --accent-soft:rgba(58,111,216,.12); --red:#e5483d; --red-soft:rgba(229,72,61,.12);
+  --ink:#1c1c1e; --sec:#56565b; --ter:#6c6c71; --accent:#3a6fd8; --accent-soft:rgba(58,111,216,.12); --red:#e5483d; --red-soft:rgba(229,72,61,.12);
   --green:#2fa865; --grey-btn:#8e8e93; --wait:#8e8e93; --wait-soft:rgba(142,142,147,.16);
   --shadow:0 10px 30px -12px rgba(40,50,80,.25), 0 1px 0 rgba(255,255,255,.6) inset;
   --shadow-lg:0 24px 60px -18px rgba(30,40,70,.35), 0 1px 0 rgba(255,255,255,.6) inset;
@@ -42,7 +42,7 @@
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#0b0b0f; --blob1:#1f3466; --blob2:#3a2a5a; --blob3:#173b33;
   --glass:rgba(40,40,48,.52); --glass-strong:rgba(52,52,62,.78); --solid:#1f1f25; --stroke:rgba(255,255,255,.12); --hair:rgba(235,235,245,.12);
-  --ink:#f5f5f7; --sec:#a1a1a6; --ter:#6e6e73; --accent:#6a9bff; --accent-soft:rgba(106,155,255,.16); --red:#ff6b61; --red-soft:rgba(255,107,97,.16);
+  --ink:#f5f5f7; --sec:#aeaeb2; --ter:#8d8d93; --accent:#6a9bff; --accent-soft:rgba(106,155,255,.16); --red:#ff6b61; --red-soft:rgba(255,107,97,.16);
   --green:#3ccf7d; --wait-soft:rgba(142,142,147,.2);
   --shadow:0 14px 34px -14px rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.07) inset;
   --shadow-lg:0 30px 70px -20px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.07) inset;
@@ -51,7 +51,7 @@
 :root[data-theme="dark"]{
   --bg:#0b0b0f; --blob1:#1f3466; --blob2:#3a2a5a; --blob3:#173b33;
   --glass:rgba(40,40,48,.52); --glass-strong:rgba(52,52,62,.78); --solid:#1f1f25; --stroke:rgba(255,255,255,.12); --hair:rgba(235,235,245,.12);
-  --ink:#f5f5f7; --sec:#a1a1a6; --ter:#6e6e73; --accent:#6a9bff; --accent-soft:rgba(106,155,255,.16); --red:#ff6b61; --red-soft:rgba(255,107,97,.16);
+  --ink:#f5f5f7; --sec:#aeaeb2; --ter:#8d8d93; --accent:#6a9bff; --accent-soft:rgba(106,155,255,.16); --red:#ff6b61; --red-soft:rgba(255,107,97,.16);
   --green:#3ccf7d; --wait-soft:rgba(142,142,147,.2);
   --shadow:0 14px 34px -14px rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.07) inset;
   --shadow-lg:0 30px 70px -20px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.07) inset;
@@ -1381,7 +1381,8 @@ body{font-size:15px;letter-spacing:0}
 
 /* pillola del giorno */
 #v-board .pill{position:relative;padding:18px 22px 16px;overflow:hidden}
-.pill:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:var(--ac,var(--accent))}
+.pill:before{content:none}
+.pill .pibook{color:var(--ac,var(--accent))}
 .pih{display:flex;align-items:center;gap:10px;min-width:0}
 .pibook{display:grid;place-items:center;width:18px;height:18px;color:var(--ac,var(--accent))}
 .pibook svg{width:18px;height:18px}
@@ -1419,7 +1420,7 @@ body{font-size:15px;letter-spacing:0}
 @keyframes boxFlip{0%{opacity:0;transform:perspective(900px) rotateX(-70deg) translateY(-20px) scale(.92)}55%{opacity:1;transform:perspective(900px) rotateX(10deg) scale(1.02)}80%{transform:perspective(900px) rotateX(-3deg)}100%{transform:none}}
 #v-board.fresh .pill .pibook{animation:wig 1s var(--bounce) backwards;animation-delay:calc(var(--d0) + 900ms)}
 @keyframes wig{0%{transform:scale(0) rotate(-40deg)}50%{transform:scale(1.5) rotate(12deg)}75%{transform:scale(.9) rotate(-6deg)}100%{transform:none}}
-#v-board.fresh .pill:before{animation:barUp .8s var(--bounce) backwards;transform-origin:top;animation-delay:calc(var(--d0) + 700ms)}
+
 /* cifre: partono enormi e rimbalzano */
 @keyframes numIn{0%{opacity:0;transform:scale(2.6)}45%{opacity:1;transform:scale(.8)}70%{transform:scale(1.12)}85%{transform:scale(.97)}100%{transform:none}}
 /* ambiti: più distanza, una leggera rotazione e un rimbalzo più ampio */
@@ -1775,7 +1776,7 @@ body{font-size:15px;letter-spacing:0}
 .br-m{flex:0 0 auto;font-family:var(--mono);font-size:11px;color:var(--ter)} .br-m.red{color:var(--red)}
 .br-more{font-size:12.5px;color:var(--ter);padding:4px 0 0 18px}
 .br-sh .br-more{padding-left:30px}
-.br-pill{padding:14px 16px;border-radius:16px;background:var(--raise);border-left:3px solid var(--ac);animation:rowPop .6s var(--springy) backwards;animation-delay:calc(.12s + var(--i)*.06s)}
+.br-pill{padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--ac,var(--accent)) 6%,var(--raise));border:1px solid color-mix(in srgb,var(--ac,var(--accent)) 22%,transparent);animation:rowPop .6s var(--springy) backwards;animation-delay:calc(.12s + var(--i)*.06s)}
 .br-pill h3{margin-bottom:4px} .br-pill b{font-size:15px;font-weight:600}
 .br-pill p{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:var(--sec);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .toast.k-isl{pointer-events:auto;cursor:pointer;text-align:left;font:inherit;color:#fff;max-width:min(94vw,440px);padding:8px 18px 8px 8px}
@@ -1974,7 +1975,7 @@ html.night body{filter:none}
 .ig-ring{fill:none;stroke:var(--line2);stroke-width:5}
 .ig-arc{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round}
 .ig-box{fill:var(--card);stroke:var(--line2)}
-.ig-bar.r{fill:#d4693a} .ig-bar.g{fill:#2f9e4f}
+.ig-bar{fill:color-mix(in srgb,var(--sec) 40%,transparent)} .ig-bar.r{fill:#d4693a} .ig-bar.g{fill:#2f9e4f}
 
 .apills .pillbtn svg{width:15px;height:15px;margin-right:4px;vertical-align:-2px}
 .aplist{display:flex;flex-direction:column}
@@ -1988,6 +1989,16 @@ html.night body{filter:none}
 .apimg{display:flex;align-items:center;gap:12px}
 .apprev .pill{margin:0}
 .linkbtn.red{color:var(--red);align-self:flex-start}
+
+.aestack{display:inline-flex} .aestack .pav{margin-left:-5px;box-shadow:0 0 0 1.5px var(--card)} .aestack .pav:first-child{margin-left:0}
+
+/* v46: rifinitura (contrasto, fuoco da tastiera, superfici del browser) */
+button:focus-visible,a:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.field:focus-visible,.cmnew:focus-within{box-shadow:0 0 0 2px var(--accent) inset}
+::selection{background:color-mix(in srgb,var(--accent) 24%,transparent)}
+input,textarea,[contenteditable]{caret-color:var(--accent)}
+.br-day{display:block;font-size:13px;color:var(--ter);margin-bottom:4px}
+.br-day:first-letter{text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -2051,7 +2062,7 @@ html.night body{filter:none}
   </section>
 
   <section class="view" id="v-admin" aria-label="Amministrazione" hidden>
-    <div class="large"><div><small style="text-transform:none">Solo per te</small><h1>Amministrazione</h1></div><button type="button" class="pillbtn" id="adm-refresh">Aggiorna</button></div>
+    <div class="large"><div><h1>Amministrazione</h1></div><button type="button" class="pillbtn" id="adm-refresh">Aggiorna</button></div>
     <div id="adm-pills"></div>
     <div id="adm-body" class="view"></div>
   </section>
@@ -2386,7 +2397,7 @@ html.night body{filter:none}
   const collapsed=new Set(ui.collapsed), doneOpen=new Set(ui.doneOpen);
   const settings = Object.assign({lead:1, notif:false, name:'', theme:'auto', focusMin:25, sound:true, foldGroups:true, haptics:true, night:true, season:true}, store.get(SETKEY, {}));
   // conteggio leggero delle funzioni usate (inviato insieme alle statistiche d'uso, mai i contenuti)
-  const APPV='44';
+  const APPV='46';
   let usage={};
   const bump = k => { usage[k]=(usage[k]||0)+1; };
   const appTitle = () => (prefs.title||'').trim() || 'Plancia';
@@ -2868,6 +2879,11 @@ html.night body{filter:none}
     storia:()=>{ const pts=[[1974,'Mansionario'],[1994,'Profilo'],[1999,'L. 42'],[2000,'L. 251'],[2006,'L. 43'],[2018,'Ordini']]; const x=i=>22+i*(276/5); return `<svg viewBox="0 0 320 80"><line x1="22" y1="38" x2="298" y2="38" class="ig-l"/>${pts.map(([y,l],i)=>`<circle cx="${x(i)}" cy="38" r="4.5" class="${y===1999?'ig-a':'ig-d'}"/><text x="${x(i)}" y="22" text-anchor="middle" class="ig-t ig-y">${y}</text><text x="${x(i)}" y="60" text-anchor="middle" class="ig-t2">${l}</text>`).join('')}</svg>`; },
     dm77:()=>{ const it=[['1','IFeC','ogni 3.000'],['1','CdC hub','ogni 40-50.000'],['20','letti OdC','ogni 100.000'],['1','COT','ogni 100.000']]; return `<svg viewBox="0 0 320 70">${it.map(([n,a,b],i)=>`<g transform="translate(${i*80} 0)"><text x="4" y="30" class="ig-big l">${n}</text><text x="4" y="48" class="ig-t">${a}</text><text x="4" y="62" class="ig-t2">${b}</text></g>`).join('')}</svg>`; },
     gelli:()=>`<svg viewBox="0 0 320 84"><rect x="10" y="10" width="140" height="64" rx="12" class="ig-box"/><rect x="170" y="10" width="140" height="64" rx="12" class="ig-box"/><text x="80" y="34" text-anchor="middle" class="ig-t b">Struttura</text><text x="80" y="54" text-anchor="middle" class="ig-t2">artt. 1218 e 1228 c.c.</text><text x="80" y="66" text-anchor="middle" class="ig-t2">responsabilità contrattuale</text><text x="240" y="34" text-anchor="middle" class="ig-t b">Professionista</text><text x="240" y="54" text-anchor="middle" class="ig-t2">art. 2043 c.c.</text><text x="240" y="66" text-anchor="middle" class="ig-t2">extracontrattuale</text></svg>`,
+    aiken02:()=>{ const it=[['Mortalità a 30 giorni',7,'r'],['Burnout',23,'r'],['Insoddisfazione',15,'r']]; return `<svg viewBox="0 0 320 84"><text x="10" y="14" class="ig-t2">per ogni paziente in più assegnato a un infermiere</text>${it.map(([l,v],i)=>`<text x="10" y="${36+i*18}" class="ig-t">${l}</text><rect x="150" y="${27+i*18}" width="${v*5}" height="10" rx="5" class="ig-bar r"/><text x="${156+v*5}" y="${36+i*18}" class="ig-t b">+${v}%</text>`).join('')}</svg>`; },
+    keystone:()=>`<svg viewBox="0 0 320 84"><text x="10" y="14" class="ig-t2">infezioni da catetere per 1.000 giorni-catetere</text><text x="10" y="38" class="ig-t">Prima</text><rect x="90" y="29" width="${7.7*20}" height="10" rx="5" class="ig-bar r"/><text x="${96+7.7*20}" y="38" class="ig-t b">7,7</text><text x="10" y="58" class="ig-t">Dopo</text><rect x="90" y="49" width="${1.4*20}" height="10" rx="5" class="ig-bar g"/><text x="${96+1.4*20}" y="58" class="ig-t b">1,4</text><text x="10" y="78" class="ig-t2">a 16-18 mesi: riduzione fino al 66%</text></svg>`,
+    checklist:()=>{ const row=(y,l,a,b,mx)=>`<text x="10" y="${y}" class="ig-t">${l}</text><rect x="110" y="${y-9}" width="${a/mx*150}" height="9" rx="4.5" class="ig-bar r"/><text x="${116+a/mx*150}" y="${y}" class="ig-t2">${String(a).replace('.',',')}% prima</text><rect x="110" y="${y+3}" width="${b/mx*150}" height="9" rx="4.5" class="ig-bar g"/><text x="${116+b/mx*150}" y="${y+12}" class="ig-t2">${String(b).replace('.',',')}% dopo</text>`; return `<svg viewBox="0 0 320 84">${row(26,'Mortalità',1.5,0.8,1.5)}${row(62,'Complicanze',11,7,11)}</svg>`; },
+    undone:()=>{ const it=[['Confortare, parlare',66],['Educare',52],['Piano assistenziale',47]]; return `<svg viewBox="0 0 320 84"><text x="10" y="14" class="ig-t2">attività lasciate indietro per mancanza di tempo (% infermieri)</text>${it.map(([l,v],i)=>`<text x="10" y="${38+i*18}" class="ig-t">${l}</text><rect x="140" y="${29+i*18}" width="${v*2.2}" height="10" rx="5" class="ig-bar ${i?'':'r'}"/><text x="${146+v*2.2}" y="${38+i*18}" class="ig-t b">${v}%</text>`).join('')}</svg>`; },
+    letti37:()=>{ const w=280; return `<svg viewBox="0 0 320 70"><text x="20" y="18" class="ig-t2">posti letto per 1.000 abitanti</text><rect x="20" y="28" width="${w*3/3.7}" height="16" rx="8" class="ig-bar"/><rect x="${20+w*3/3.7+3}" y="28" width="${w*0.7/3.7-3}" height="16" rx="8" class="ig-bar g"/><text x="20" y="62" class="ig-t">3,0 acuti</text><text x="300" y="62" text-anchor="end" class="ig-t">0,7 riabilitazione e lungodegenza</text></svg>`; },
     rn4cast:()=>`<svg viewBox="0 0 320 76"><text x="10" y="22" class="ig-t">+1 paziente per infermiere</text><rect x="10" y="30" width="${7*14}" height="10" rx="5" class="ig-bar r"/><text x="${16+7*14}" y="39" class="ig-t b">+7%</text><text x="170" y="22" class="ig-t">+10% infermieri laureati</text><rect x="170" y="30" width="${7*14}" height="10" rx="5" class="ig-bar g"/><text x="${176+7*14}" y="39" class="ig-t b">−7%</text><text x="10" y="64" class="ig-t2">probabilità di morte entro 30 giorni dopo un intervento chirurgico</text></svg>`
   };
 
@@ -2881,19 +2897,20 @@ html.night body{filter:none}
     const cs=store.get(CURKEY,{})||{};
     if(dated && !(cs.day===day && cs.k)) return {kind:'cur', p:Object.assign({id:'a_'+dated.id}, dated)};
     const pool=curPool(), n=dayNum();
-    if(!pool.length || (n%3===0 && pillTopics().length && !(cs.day===day && cs.k))) return {kind:'wiki'};
+    // la voce di Wikipedia scelta dai titoli dei progetti finiva spesso fuori tema: resta solo se la raccolta è vuota
+    if(!pool.length) return {kind:'wiki'};
     const k = cs.day===day ? (cs.k||0) : 0;
     return {kind:'cur', p:pool[(n*7 + k) % pool.length]};
   }
   const TIPI={normativa:'Normativa', diritto:'Diritto sanitario', management:'Management sanitario', frase:'Frase del giorno'};
   function curCard(x, fresh){
-    const g = x.img ? `<figure class="pfig"><img src="${esc(x.img)}" alt=""></figure>` : (x.grafico && INFO[x.grafico] ? `<figure class="pfig" aria-hidden="true">${INFO[x.grafico]()}</figure>` : '');
+    const g = x.img && /^data:image\//.test(x.img) ? `<figure class="pfig"><img src="${esc(x.img)}" alt=""></figure>` : (x.grafico && INFO[x.grafico] ? `<figure class="pfig" aria-hidden="true">${INFO[x.grafico]()}</figure>` : '');
     return `<section class="pill cur t-${esc(x.tipo||'normativa')} ${fresh?'swap':''}" aria-label="Pillola del giorno">
       <div class="pih"><span class="pibook" aria-hidden="true">${x.tipo==='frase'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></svg>'}</span><span class="pik">${esc(TIPI[x.tipo]||'Pillola del giorno')}</span><button class="xbtn" type="button" id="pill-close" aria-label="Nascondi fino a domani">${I.x}</button></div>
       <h3>${esc(x.titolo)}</h3>
       ${g}
       <p>${esc(x.testo)}</p>
-      <div class="pif"><span class="pfonte">${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.fonte||'Fonte')}</a>`:esc(x.fonte||'')}</span><button type="button" id="pill-next-cur" class="pinext">Un’altra</button></div>
+      <div class="pif"><span class="pfonte">${x.link && /^https:\/\//i.test(x.link)?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.fonte||'Fonte')}</a>`:esc(x.fonte||'')}</span><button type="button" id="pill-next-cur" class="pinext">Un’altra</button></div>
     </section>`;
   }
   function renderPill(fresh){
@@ -3076,7 +3093,7 @@ html.night body{filter:none}
     </div>`;
   }
   // etichetta sopra ciò che è condiviso: icona e foto di chi partecipa
-  function shTag(people, sid){ const ppl=people.slice(0,4); return `<div class="shtag">${I.users}<span>Condivisa con ${esc(ppl.map(e=>personName(e,false,true)).join(', '))}${people.length>4?' e altri':''}</span><span class="shtag-av">${ppl.map(e=>`<span class="shav ${isHere(sid,e)?'here':''}">${avatar(e,'sm')}</span>`).join('')}</span></div>`; }
+  function shTag(people, sid){ people=people.filter(e=>lc(e)!==meMail()); const ppl=people.slice(0,4); return `<div class="shtag">${I.users}<span>Condivisa con ${esc(ppl.map(e=>personName(e,false,true)).join(', '))}${people.length>4?' e altri':''}</span><span class="shtag-av">${ppl.map(e=>`<span class="shav ${isHere(sid,e)?'here':''}">${avatar(e,'sm')}</span>`).join('')}</span></div>`; }
   // vista estesa: tutte le fasi del progetto dentro la bolla, con spunta e date
   function miniTree(id,p,label){
     const rows=[], nodes = label && p.items[0] && !(id.startsWith('g:') && gWhole(id.slice(2))) ? [p.items[0]] : p.items;
@@ -3339,7 +3356,7 @@ html.night body{filter:none}
     e=String(e||'').toLowerCase(); if(!e) return '';
     needProfile(e);
     const pr=profiles[e]||{}, who=e===meMail()?'Tu':personName(e,false);
-    if(pr.photo) return `<img class="pav ${cls||''}" src="${esc(pr.photo)}" alt="" title="${esc(who)}">`;
+    if(pr.photo && /^data:image\/(jpeg|png|webp);base64,/.test(pr.photo)) return `<img class="pav ${cls||''}" src="${esc(pr.photo)}" alt="" title="${esc(who)}">`;
     let h=0; for(const ch of e) h=(h*31+ch.codePointAt(0))>>>0;
     const bg = e===meMail() ? 'var(--ink)' : AV_COL[h%AV_COL.length];
     return `<span class="pav ${cls||''}" style="--av:${bg}" title="${esc(who)}">${esc(avInitials(e))}</span>`;
@@ -3390,7 +3407,7 @@ html.night body{filter:none}
       dateCap(x.deadline, done, x.time, x.start, x.endTime, x.allDay),
       x.repeat ? `<span class="cap" title="${esc(RIPETI[x.repeat])}">${I.repeat}${esc(RIPETI[x.repeat].toLowerCase())}</span>` : '',
       isNewByOther(x) ? '<span class="cap nuova">Nuova</span>' : '',
-      whoTag(x.assignee), x.ae ? aeCap(x.ae) : '', linkCap(x.link),
+      whoTag(x.assignee), aeList(x).length ? aeCap(aeList(x)) : '', linkCap(x.link),
       shareN ? `<span class="cap acc" title="Condiviso con ${shareN} ${shareN===1?'persona':'persone'}">${I.users}${shareN}</span>` : '',
       hiddenNotes ? `<span class="cap">${I.note}${hiddenNotes} ${hiddenNotes===1?'nota':'note'}</span>` : ''
     ].join('');
@@ -5080,6 +5097,11 @@ html.night body{filter:none}
 
   /* --- novità: alla prima apertura dopo un aggiornamento, cosa è cambiato --- */
   const NOVITA = [
+    { v:'46', items:[
+      ['star','Pillole più ricche','La raccolta passa a 52 pillole verificate su studi, leggi e frasi d’autore, con nuove infografiche. Niente più voci di Wikipedia fuori tema.'],
+      ['user','Più persone per una voce','Nelle cartelle condivise una voce si può assegnare a più persone insieme: tocca le foto nella Discussione per aggiungerle o toglierle.'],
+      ['users','Etichetta delle condivise corretta','Nel Tabellone, «Condivisa con» elenca solo le altre persone, senza di te.'],
+      ['check','Più sicura e più leggibile','Regole di Firebase più strette su inviti, commenti e foto del profilo. Testi secondari più contrastati e contorno visibile quando si usa la tastiera.'] ] },
     { v:'44', items:[
       ['users','Cartelle condivise, vive','Contorno anche nel Tabellone, commenti, risposte rapide, voci assegnate con la foto, chi è dentro adesso, cronologia e inviti con un QR.'],
       ['sun','Il riepilogo del giorno','Ogni mattina scadenze, novità delle condivise e la pillola. Se qualcuno cambia una cartella mentre l’app è aperta, scende una capsula dall’alto.'],
@@ -5116,7 +5138,7 @@ html.night body{filter:none}
     const list = all ? NOVITA.slice(0,1) : NOVITA.filter(n=>+n.v>seen);
     if(!list.length) return false;
     const items=list.flatMap(n=>n.items).slice(0,4);
-    $('#news-card').innerHTML=`<span class="news-v">Versione ${esc(APPV)}</span><h2 id="news-t">Novità in Plancia</h2>
+    $('#news-card').innerHTML=`<h2 id="news-t">Novità della versione ${esc(APPV)}</h2>
       <div class="news-list">${items.map(([ic,t,d],i)=>`<div class="news-it" style="--i:${i}"><span class="news-ic">${NEWS_IC[ic]||''}</span><div><b>${esc(t)}</b><p>${esc(d)}</p></div></div>`).join('')}</div>
       <button class="news-ok" type="button" id="news-ok">Continua</button>`;
     $('#news').hidden=false; Sound.play('open'); return true;
@@ -5169,7 +5191,10 @@ html.night body{filter:none}
     return sid;
   }
   const nodeAct=(sid,nid)=>(act[sid]||[]).filter(a=>a.n===nid);
-  const aeCap = e => `<span class="cap aecap" title="Assegnata a ${esc(personName(e,false))}">${avatar(e,'xs')}${esc(lc(e)===meMail()?'A te':personName(e,false,true))}</span>`;
+  // una voce può essere assegnata a più persone della cartella
+  const aeList = n => String(n && n.ae || '').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
+  const aeCap = l => { const me=meMail(), names=l.map(e=>e===me?'te':personName(e,false,true)), txt = l.length===1 ? (l[0]===me?'A te':names[0]) : (l.includes(me)?'A te e '+(l.length-1===1?names.find((x,i)=>l[i]!==me):(l.length-1)+' persone'):names.length===2?names.join(' e '):names[0]+' e altri '+(names.length-1));
+    return `<span class="cap aecap" title="Assegnata a ${esc(names.join(', '))}"><span class="aestack">${l.slice(0,3).map(e=>avatar(e,'xs')).join('')}</span>${esc(txt)}</span>`; };
   function rxLine(sid, nid){
     if(!sid) return ''; const r=nodeAct(sid,nid).filter(a=>a.k==='r' && RISPL[a.r]).sort((a,b)=>b.t-a.t); if(!r.length) return '';
     return `<div class="rxl">${r.slice(0,3).map(a=>`<span class="rx rx-${esc(a.r)}">${avatar(a.e,'xs')}<b>${esc(lc(a.e)===meMail()?'Tu':personName(a.e,false,true))}</b>${esc(RISPL[a.r])}</span>`).join('')}${r.length>3?`<span class="rx more">+${r.length-3}</span>`:''}</div>`;
@@ -5192,7 +5217,7 @@ html.night body{filter:none}
         <div class="dsc-t">${esc(n.title)}<small>${esc(fold?fold.title:'')}</small></div>
         <section class="dsc-sec"><h4>La tua risposta</h4><div class="rxpick">${RISP.map(([k2,l2])=>`<button type="button" class="rx rx-${k2} ${mine&&mine.r===k2?'on':''}" data-rx="${k2}" aria-pressed="${!!(mine&&mine.r===k2)}">${esc(l2)}</button>`).join('')}</div>
           ${others.length?`<div class="whohist dsc-h">${others.map(a=>`<div class="wh">${avatar(a.e,'sm')}<span class="wht"><b class="ppl">${esc(personName(a.e,false,true))}</b> · ${esc(RISPL[a.r])}</span><span class="whw">${esc(shortAgo(a.t))}</span></div>`).join('')}</div>`:''}</section>
-        <section class="dsc-sec"><h4>Assegnata a</h4><div class="aepick">${people.map(e=>`<button type="button" class="aep ${n.ae===e?'on':''}" data-ae="${esc(e)}" ${canEdit?'':'disabled'}>${avatar(e)}<span>${esc(e===me?'Tu':personName(e,false,true))}</span></button>`).join('')}${n.ae&&canEdit?'<button type="button" class="aep none" data-ae="">Nessuno</button>':''}</div></section>
+        <section class="dsc-sec"><h4>Assegnata a</h4><div class="aepick">${people.map(e=>`<button type="button" class="aep ${aeList(n).includes(e)?'on':''}" data-ae="${esc(e)}" aria-pressed="${aeList(n).includes(e)}" ${canEdit?'':'disabled'}>${avatar(e)}<span>${esc(e===me?'Tu':personName(e,false,true))}</span></button>`).join('')}${aeList(n).length&&canEdit?'<button type="button" class="aep none" data-ae="">Nessuno</button>':''}</div></section>
         <section class="dsc-sec"><h4>Commenti${cm.length?` <span>${cm.length}</span>`:''}</h4>
           ${cm.length?`<div class="cmlist">${cm.map(a=>{ const m=lc(a.e)===me; return `<div class="cm ${m?'me':''}">${avatar(a.e,'sm')}<div class="cmb"><div class="cmh"><b>${esc(m?'Tu':personName(a.e,false,true))}</b><span>${esc(shortAgo(a.t))}</span>${m?`<button type="button" class="cmdel" data-cmdel="${esc(a.id)}">Elimina</button>`:''}</div><p>${linkify(a.x)}</p></div></div>`; }).join('')}</div>`:'<p class="hint">Nessun commento: scrivi il primo.</p>'}
           <div class="cmnew"><textarea id="cm-x" rows="1" maxlength="600" placeholder="Scrivi un commento" aria-label="Nuovo commento"></textarea><button type="button" class="cmsend" id="cm-send" aria-label="Invia">${I.send}</button></div>
@@ -5213,7 +5238,8 @@ html.night body{filter:none}
         const ab=e.target.closest('[data-ae]');
         if(ab && !ab.disabled){ const v=ab.dataset.ae, p=getP(key), f=p&&findNode(p,nid); if(!f) return;
           const c={guest:isG, sid:isG?sid:null, pid:isG?null:key};
-          doMutate(c, ()=>{ if(v) f.n.ae=v; else delete f.n.ae; }, v?'ha assegnato «'+f.n.title+'» a '+personName(v,false,true):'ha tolto l’assegnazione di «'+f.n.title+'»');
+          const cur=aeList(f.n), on=v && !cur.includes(v), next = !v ? [] : on ? [...cur, v] : cur.filter(x=>x!==v);
+          doMutate(c, ()=>{ if(next.length) f.n.ae=next.join(','); else delete f.n.ae; }, on?'ha assegnato «'+f.n.title+'» a '+personName(v,false,true):'ha cambiato l’assegnazione di «'+f.n.title+'»');
           Sound.play('pick'); setTimeout(redraw, 30); return; }
         const del=e.target.closest('[data-cmdel]'); if(del){ if(need()) try{ await PS().removeActivity(sid, del.dataset.cmdel); }catch(er){} return; }
         if(e.target.closest('#cm-send')) send();
@@ -5241,7 +5267,7 @@ html.night body{filter:none}
   const loadQR = () => qrLib || (qrLib = new Promise((res, rej)=>{ if(window.qrcode) return res(window.qrcode); const sc=document.createElement('script'); sc.src='qr.js'; sc.onload=()=>res(window.qrcode); sc.onerror=()=>{ qrLib=null; rej(); }; document.head.appendChild(sc); }));
   async function showQR(pid, nid, mail, title){
     const ov=$('#qrbox'), card=$('#qr-card');
-    card.innerHTML=`<span class="news-v">Invito</span><h2 id="qr-t">Inquadra il codice</h2><div class="qrimg"><span class="qr-wait">Preparo il codice…</span></div><p class="qr-p">Il link è personale per <b>${esc(mail)}</b>: chi lo apre entra in «${esc(title)}» dopo aver creato l’account con questo indirizzo.</p><button class="news-ok" type="button" id="qr-ok">Fatto</button>`;
+    card.innerHTML=`<h2 id="qr-t">Inquadra il codice</h2><div class="qrimg"><span class="qr-wait">Preparo il codice…</span></div><p class="qr-p">Il link è personale per <b>${esc(mail)}</b>: chi lo apre entra in «${esc(title)}» dopo aver creato l’account con questo indirizzo.</p><button class="news-ok" type="button" id="qr-ok">Fatto</button>`;
     ov.hidden=false; Sound.play('open');
     try{
       if(!PS() || !PS().inviteLink) throw 0;
@@ -5274,7 +5300,7 @@ html.night body{filter:none}
         const by=String(n.by||'').toLowerCase(), mb=String(n.mb||'').toLowerCase();
         if(by && (withMe || by!==me) && n.ba>since) out.push({k:n.id+':a'+n.ba, who:by, t:n.ba, add:true, n, key:f.key, folder:f.title, sid:f.sid});
         if(mb && (withMe || mb!==me) && n.ma>since && n.mf && n.mf!=='creata' && !(mb===by && Math.abs(n.ma-(n.ba||0))<3000))
-          out.push({k:n.id+':m'+n.ma, who:mb, t:n.ma, n, key:f.key, folder:f.title, sid:f.sid, assign: n.ae===me && mb!==me && /assegnazione/.test(n.mf)});
+          out.push({k:n.id+':m'+n.ma, who:mb, t:n.ma, n, key:f.key, folder:f.title, sid:f.sid, assign: aeList(n).includes(me) && mb!==me && /assegnazione/.test(n.mf)});
       });
       (act[f.sid]||[]).forEach(a=>{ const e=String(a.e||'').toLowerCase(), n=byId[a.n]; if(!n || !(a.t>since) || (!withMe && e===me)) return;
         out.push({k:'x:'+a.id+':'+a.t, who:e, t:a.t, n, key:f.key, folder:f.title, sid:f.sid, c:a.k==='c'?String(a.x||''):null, r:a.k==='r'?a.r:null}); });
@@ -5322,10 +5348,11 @@ html.night body{filter:none}
     const row=(x,i)=>{ const p=getP(x.key)||{}; return `<button class="br-row" type="button" data-bkey="${esc(x.key)}" data-bnid="${x.n.id}" style="--i:${i}"><i class="adot" style="--ac:${areaColor(p.category)}"></i><span class="br-t">${esc(x.n.title)}<small>${esc(x.path)}</small></span><span class="br-m ${lateOf(x.n.deadline,x.n.time)?'red':''}">${lateOf(x.n.deadline,x.n.time)?(x.d<0?esc(fmtShort(x.n.deadline)):'in ritardo'):(x.n.allDay||!x.n.time?'oggi':esc(x.n.time))}</span></button>`; };
     const dueL=[...late.slice(0,2), ...todayI].slice(0,4), dueMore=late.length+todayI.length-dueL.length;
     const evL=ev.slice(0,5);
-    let i=0, html=`<span class="news-v">${esc(new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}</span><h2 id="news-t">${daily?esc(hello):'Mentre eri via'}</h2>`;
+    const dLong=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+    let i=0, html=`<h2 id="news-t">${daily?esc(hello):'Mentre eri via'}</h2>`;
     if(daily){
       const parts=[todayI.length?`<b>${todayI.length}</b> ${todayI.length===1?'scadenza':'scadenze'} oggi`:'', late.length?`<b class="red">${late.length}</b> in ritardo`:'', ev.length?`<b>${ev.length}</b> ${ev.length===1?'novità':'novità'} nelle condivise`:''].filter(Boolean);
-      html+=`<p class="br-sum">${parts.length?parts.join(' · '):'Niente in scadenza oggi.'}</p>`;
+      html+=`<p class="br-sum"><span class="br-day">${esc(dLong)}</span>${parts.length?parts.join(' · '):'Niente in scadenza oggi.'}</p>`;
       if(dueL.length) html+=`<div class="br-sec"><h3>Da fare oggi</h3>${dueL.map(x=>row(x,i++)).join('')}${dueMore>0?`<span class="br-more">e altre ${dueMore}</span>`:''}</div>`;
     }
     if(evL.length) html+=`<div class="br-sec br-sh"><h3>${I.users}Nelle cartelle condivise</h3>${evL.map(e=>`<button class="br-row" type="button" data-bkey="${esc(e.key)}" data-bnid="${e.n.id}" style="--i:${i++}">${avatar(e.who,'sm')}<span class="br-t">${evText(e)}<small>${esc(e.folder)}</small></span><span class="br-m">${esc(shortAgo(e.t))}</span></button>`).join('')}${ev.length>evL.length?`<span class="br-more">e altre ${ev.length-evL.length}</span>`:''}</div>`;
