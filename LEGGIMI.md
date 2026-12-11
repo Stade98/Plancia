@@ -263,6 +263,14 @@ Le cartelle condivise hanno un bordo colorato attorno a tutte le fasi, con la sc
 
 Disegno preparato in Subframe (pagina «Cartella condivisa» del progetto Plancia) e riportato nell'app. La cartella o la fase condivisa ha una sola linea di colore sottile, senza alone e senza sfondo. Sopra compare una scritta semplice con i nomi: «Condivisa con Tiziana Lala» per chi condivide, «Condivisa da …» per chi riceve. Sotto ogni voce: «Aggiunta da Tiziana Lala · data cambiata da te · 1 h fa». I nomi si ricavano dalla parte dell'indirizzo email prima della chiocciola. Anche il riquadro «Condivisi con me» sul Tabellone è più sobrio.
 
+## Apertura con il tocco (versione 50)
+
+**Apertura.** Al primo avvio di ogni sessione compare uno schermo bianco (nero in tema scuro) con un puntino e la scritta «Toccami per aprire». Il tocco serve anche a sbloccare il suono, che i browser permettono solo dopo un gesto. Dopo il tocco: il puntino si allarga e schiarisce lo schermo, diventa un orologio che corre da sinistra a destra disegnando la linea del tempo (una nota per ogni tacca), a destra si alza la bandierina, la linea si apre in tre corsie nei colori dei tuoi primi tre ambiti, i progetti cadono sulle corsie, l'indicatore di oggi rimbalza, poi compare il Tabellone con l'accordo finale. Circa tre secondi. Un secondo tocco salta l'animazione; Esc la salta al computer. Con «Riduci movimento» attivo sul dispositivo l'animazione è sostituita da una dissolvenza con l'accordo. Senza suoni attivi resta solo l'animazione. Si spegne in Impostazioni, «Apertura con il tocco»: in quel caso l'app si apre direttamente sul Tabellone.
+
+**Pillole.** Dieci nuove (62 in tutto): Pittet 2000 (igiene delle mani a Ginevra, con infografica), Sax 2007 (i cinque momenti), Rogers 2004 (turni oltre le dodici ore), Leonard 2004 (comunicazione presa dall'aviazione), L. 219/2017 art. 1 c. 5, L. 3/2018, Cass. SU 30328/2002 (Franzese), due frasi da Notes on Nursing di Nightingale (1859), Benner 1984 (con infografica). Ogni voce è controllata sulla fonte primaria o, per gli studi, su PubMed.
+
+Vanno caricati `index.html`, `sw.js`, `pillole.js` e `LEGGIMI.md`.
+
 ## Traguardi a bandierina (versione 49)
 
 Vedi l'ultimo paragrafo del traguardo nella sezione della versione 48: bandierine al posto dei rombi nella Linea del tempo, voci segnate come traguardo incluse, e il giorno di oggi colorato in «2 sett.». Vanno caricati `index.html`, `sw.js` e `LEGGIMI.md`.
