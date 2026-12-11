@@ -2112,9 +2112,10 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
 @media (min-width:900px){ .g-line{left:30%;right:30%} .gate{--ly:7vh} }
 .g-base{position:absolute;left:0;right:0;top:-2px;height:4px;border-radius:2px;background:var(--ink2);transform-origin:left;transform:scaleX(0)}
 .g-tk{position:absolute;top:-10px;width:2px;height:20px;margin-left:-1px;border-radius:1px;background:var(--ink2);opacity:0}
-.g-lane{position:absolute;left:0;right:0;top:-3px;height:6px;border-radius:3px;background:var(--c);opacity:0}
+.g-lane{position:absolute;left:0;right:0;top:-3px;height:6px;border-radius:3px;background:var(--c);opacity:0;transform-origin:left}
+.g-today{position:absolute;left:44%;top:calc(-1 * var(--lyp) - 16px);height:calc(2 * var(--lyp) + 32px);width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink2);transform:scaleY(0);transform-origin:top}
 .g-pd{position:absolute;top:0;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--paper);border:4px solid var(--c);opacity:0}
-.g-now{position:absolute;left:44%;top:0;width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--paper);border:5px solid var(--accent);box-shadow:0 3px 8px rgba(0,0,0,.18);opacity:0}
+.g-now{position:absolute;left:44%;top:0;width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--paper);border:5px solid var(--accent);z-index:2;box-shadow:0 3px 8px rgba(0,0,0,.18);opacity:0}
 .g-flag{position:absolute;left:calc(100% - 2px);bottom:-1px;width:22px;height:28px;transform-origin:2px 26px;transform:scaleY(0)}
 .g-flag .fp{stroke:var(--ink2);stroke-width:2;stroke-linecap:round;fill:none}.g-flag .ff{fill:#d64541}
 .g-clock{position:absolute;left:50%;top:0;width:40px;height:40px;margin:-20px;fill:var(--paper);stroke:var(--ink2);stroke-width:1.6;stroke-linecap:round;opacity:0}
@@ -2468,22 +2469,20 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
   // icona personale: una delle scene (anche per la schermata Home) oppure un simbolo
   const SCENE = [['classica','Classica'],['notte','Notte'],['alba','Alba'],['bosco','Bosco'],['chiara','Chiara'],['oro','Oro']];
   // le scene sono disegnate qui, così si vedono anche se la cartella icons non è aggiornata
+  // il logo «Corsie e oggi»: tre corsie degli ambiti attraversate dalla riga di oggi; le «scene» sono le sue varianti di colore
   const SCPAL = {
-    classica:['#3a4150','#323846','#262b35','#93a9cf','#93a9cf','#fffdf9','#fffdf9','#e2e8f2','#b4342b',.55],
-    notte:['#141a3a','#0f1430','#090c1e','#f2c14e','#6a7bd8','#eef0ff','#eef0ff','#c9cff5','#e5483d',.95],
-    alba:['#f2a982','#5b4660','#3a2c40','#ffe2a0','#ffd3a6','#fff8f0','#fff8f0','#ffe9d6','#c8384f',1],
-    bosco:['#3f7a5c','#2a5640','#1b3a2b','#d6f0b4','#a8dba5','#f6fff5','#f6fff5','#dff2dc','#e5483d',.8],
-    chiara:['#e8edf6','#c4cde0','#3a4150','#ffffff','#93a9cf','#3a4150','#ffffff','#e2e8f2','#d64541',1],
-    oro:['#17140f','#221c12','#0d0b07','#e6b84a','#e6b84a','#f3e3b5','#f3e3b5','#e6b84a','#e6b84a',.9]
+    classica:['#15171c','#5b8a72','#c08a2e','#8a6bc0','#ffffff'],
+    notte:['#141a3a','#7d8be0','#f2c14e','#c9cff5','#eef0ff'],
+    alba:['#f6b08c','#5b4660','#c8384f','#fff3e6','#3a2c40'],
+    bosco:['#2a5640','#a8dba5','#f2c86a','#d6f0b4','#f6fff5'],
+    chiara:['#ffffff','#5b8a72','#c08a2e','#8a6bc0','#15171c'],
+    oro:['#17140f','#e6b84a','#a8873a','#f3e3b5','#f3e3b5']
   };
-  function sceneSvg(k){
-    const [sky,ground,road,sun,hor,bld,edge,mid,flag,op]=SCPAL[k]||SCPAL.classica;
-    return `<svg class="appic" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="${sky}"/><g transform="translate(60 64) scale(1.35) translate(-60 -60)">
-      <circle cx="60" cy="50" r="17" fill="${sun}" opacity="${op}"/><rect x="-100" y="60" width="320" height="200" fill="${ground}"/><path d="M-40 60H160" stroke="${hor}" stroke-width="1.2"/>
-      <path d="M14 150L56.5 60h7L106 150z" fill="${road}"/><path d="M14 150L56.5 60M106 150L63.5 60" stroke="${edge}" stroke-width="2.2" stroke-linecap="round"/><path d="M60 140V62" stroke="${mid}" stroke-width="2.4" stroke-dasharray="6 7"/>
-      <rect x="44" y="56" width="32" height="4" rx=".6" fill="${bld}"/><rect x="47" y="43" width="3.6" height="13" fill="${bld}"/><rect x="53.4" y="43" width="3.6" height="13" fill="${bld}"/><rect x="63" y="43" width="3.6" height="13" fill="${bld}"/><rect x="69.4" y="43" width="3.6" height="13" fill="${bld}"/>
-      <path d="M43 43L60 33l17 10z" fill="${bld}"/><path d="M60 33V22" stroke="${bld}" stroke-width="1.4" stroke-linecap="round"/><path d="M60 22.5c3-1.4 5 1.2 8 0v5c-3 1.2-5-1.4-8 0z" fill="${flag}"/></g></svg>`;
+  function logoSvg(pal, cls){
+    const [bg,a,b,c,fg]=pal;
+    return `<svg class="${cls||'appic'}" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${bg}"/><rect x="16" y="30" width="62" height="8" rx="4" fill="${a}"/><rect x="16" y="46" width="42" height="8" rx="4" fill="${b}"/><rect x="16" y="62" width="68" height="8" rx="4" fill="${c}"/><path d="M47 24V76" stroke="${fg}" stroke-width="3" stroke-linecap="round"/><circle cx="47" cy="34" r="6.5" fill="${fg}" stroke="${bg}" stroke-width="3"/></svg>`;
   }
+  function sceneSvg(k){ return logoSvg(SCPAL[k]||SCPAL.classica); }
   function appIcon(){
     const v=String(prefs.icon||'sc:classica');
     if(v.startsWith('sym:') && IC.byKey[v.slice(4)]) return `<span class="appic sym">${sv(IC.byKey[v.slice(4)].d)}</span>`;
@@ -2518,7 +2517,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
   const collapsed=new Set(ui.collapsed), doneOpen=new Set(ui.doneOpen);
   const settings = Object.assign({lead:1, notif:false, name:'', theme:'auto', focusMin:25, sound:true, foldGroups:true, haptics:true, night:true, season:true, gate:true}, store.get(SETKEY, {}));
   // conteggio leggero delle funzioni usate (inviato insieme alle statistiche d'uso, mai i contenuti)
-  const APPV='51';
+  const APPV='52';
   let usage={};
   const bump = k => { usage[k]=(usage[k]||0)+1; };
   const appTitle = () => (prefs.title||'').trim() || 'Plancia';
@@ -5223,6 +5222,8 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
 
   /* --- novità: alla prima apertura dopo un aggiornamento, cosa è cambiato --- */
   const NOVITA = [
+    { v:'52', items:[
+      ['star','Il nuovo logo','Plancia ha un segno nuovo: le tre corsie degli ambiti attraversate dalla riga di oggi. L’apertura ora si chiude sul logo. Le sei varianti di colore restano in Impostazioni, alla voce dell’icona; per vederlo sulla schermata Home rimuovi l’app e aggiungila di nuovo.'] ] },
     { v:'51', items:[
       ['spark','Una nuova apertura','All’avvio un puntino ti chiede di toccarlo: diventa un orologio che corre sulla linea del tempo, la linea si apre nelle corsie dei tuoi ambiti e il Tabellone arriva con il suo accordo. Si può spegnere in Impostazioni, «Apertura con il tocco».'],
       ['star','Altre sedici pillole','Igiene delle mani a Ginevra, turni oltre le dodici ore, le cure mancate negli ospedali italiani, la sentenza Franzese, la nutrizione artificiale nella legge 219, la legge Lorenzin, Benner e Nightingale. Due nuove infografiche.'] ] },
@@ -6422,7 +6423,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
         ${cs.map((c,i)=>`<i class="g-lane" style="--c:${c};--y:${(i-1)}"></i>`).join('')}
         ${marks.map(([r,x])=>`<i class="g-pd" style="--c:${cs[r]};left:${x*100}%;--y:${r-1}"></i>`).join('')}
         <svg class="g-flag" viewBox="0 0 16 20"><path d="M2.2 1.6v17" class="fp"/><path d="M3.4 2.2h10.2c.5 0 .8.6.5 1l-2 2.9 2 2.9c.3.4 0 1-.5 1H3.4z" class="ff"/></svg>
-        <i class="g-now"></i>
+        <i class="g-now"></i><i class="g-today"></i>
         <svg class="g-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path class="hm" d="M12 12V6.5"/><path class="hh" d="M12 12h3.5"/></svg>
       </div></div>`;
     document.body.appendChild(g);
@@ -6437,7 +6438,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
     const air=(t0,dur,vol)=>{ const a=AC(); if(!a) return; const t=a.currentTime+t0,n=Math.floor(a.sampleRate*dur),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=Math.random()*2-1; const s=a.createBufferSource(); s.buffer=b; const f=a.createBiquadFilter(); f.type='bandpass'; f.Q.value=1.2; f.frequency.setValueAtTime(300,t); f.frequency.exponentialRampToValueAtTime(2600,t+dur); const gg=a.createGain(); gg.gain.setValueAtTime(.0001,t); gg.gain.exponentialRampToValueAtTime(vol,t+dur*.5); gg.gain.exponentialRampToValueAtTime(.0001,t+dur); s.connect(f).connect(gg).connect(a.destination); s.start(t); };
     const boing=(t0,vol)=>{ const a=AC(); if(!a) return; const t=a.currentTime+t0,o=a.createOscillator(),gg=a.createGain(); o.frequency.setValueAtTime(880,t); o.frequency.exponentialRampToValueAtTime(587.3,t+.12); gg.gain.setValueAtTime(.0001,t); gg.gain.exponentialRampToValueAtTime(vol,t+.005); gg.gain.exponentialRampToValueAtTime(.0001,t+.18); o.connect(gg).connect(a.destination); o.start(t); o.stop(t+.2); };
     const N=[587.3,659.3,740,880,987.8,1174.7,1318.5,1480,1760];
-    const E='cubic-bezier(.16,1,.3,1)', ly=Math.round(innerHeight*(innerWidth>=900?.07:.09));
+    const E='cubic-bezier(.16,1,.3,1)', ly=Math.round(innerHeight*(innerWidth>=900?.07:.09)); g.style.setProperty('--lyp', ly+'px');
     const an=(el,k,o)=>{ if(!el||!el.animate) return; const x=el.animate(k,Object.assign({fill:'both',easing:E},o)); anims.push(x); return x; };
     const finish=()=>{ if(finished) return; finished=true; timers.forEach(clearTimeout); g.classList.add('out'); intro=false; freshBoard(); setTimeout(()=>{ g.remove(); anims.forEach(a=>{ try{ a.cancel(); }catch(e){} }); }, 600); setTimeout(()=>{ done&&done(); }, 450); };
     const start=()=>{
@@ -6462,8 +6463,13 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
       N.forEach((f,i)=>pluck(f,.56+i*.1,.013)); bell(1174.7,1.45,.4,.018);
       [293.7,370,440].forEach((f,i)=>pluck(f,1.55+i*.06,.022)); [880,987.8,1174.7,1318.5,1480].forEach((f,i)=>pluck(f,1.95+i*.07,.014));
       boing(2.42,.025); boing(2.62,.014); boing(2.75,.008);
-      [587.3,740,880,1174.7].forEach((f,i)=>bell(f,3.05+i*.06,1.1,.022)); bell(1760,3.3,1.2,.01);
-      timers.push(setTimeout(finish,3050));
+      [587.3,740,880,1174.7].forEach((f,i)=>bell(f,3.2+i*.06,1.1,.022)); bell(1760,3.45,1.2,.01);
+      // chiusura sul logo: le corsie prendono le lunghezze dell'icona e la riga di oggi le attraversa
+      g.querySelectorAll('.g-lane').forEach((l,i)=>an(l,[{transform:`translateY(${(i-1)*ly}px) scaleX(1)`},{transform:`translateY(${(i-1)*ly}px) scaleX(${[.91,.62,1][i]}) scaleY(1.9)`}],{duration:560,delay:3000,fill:'forwards'}));
+      [...g.querySelectorAll('.g-pd'), q('.g-flag')].forEach(e=>an(e,[{opacity:1},{opacity:0}],{duration:280,delay:2950,fill:'forwards'}));
+      an(q('.g-today'),[{transform:'scaleY(0)'},{transform:'none'}],{duration:480,delay:3080});
+      bell(1174.7,3.1,.5,.016);
+      timers.push(setTimeout(finish,3750));
     };
     dot.addEventListener('click', start);
     g.addEventListener('click', e=>{ if(started && e.target!==dot) finish(); });
