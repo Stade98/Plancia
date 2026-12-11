@@ -263,6 +263,10 @@ Le cartelle condivise hanno un bordo colorato attorno a tutte le fasi, con la sc
 
 Disegno preparato in Subframe (pagina «Cartella condivisa» del progetto Plancia) e riportato nell'app. La cartella o la fase condivisa ha una sola linea di colore sottile, senza alone e senza sfondo. Sopra compare una scritta semplice con i nomi: «Condivisa con Tiziana Lala» per chi condivide, «Condivisa da …» per chi riceve. Sotto ogni voce: «Aggiunta da Tiziana Lala · data cambiata da te · 1 h fa». I nomi si ricavano dalla parte dell'indirizzo email prima della chiocciola. Anche il riquadro «Condivisi con me» sul Tabellone è più sobrio.
 
+## Tocchi più facili (versione 57)
+
+- La spunta e la freccia delle fasi rispondono in un'area di 44 punti, anche se il disegno resta piccolo.
+
 ## Suoni e animazioni (versione 56)
 
 - Spunta: si schiaccia al tocco e si riempie con un rimbalzo; suono di due note di feltro, basse e brevi.

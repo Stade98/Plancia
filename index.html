@@ -259,6 +259,10 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .nt{display:block;font-size:13.5px;color:var(--sec);margin-top:4px;white-space:pre-wrap;word-wrap:break-word;outline:none;border-radius:6px}
 .disc{width:28px;height:26px;display:grid;place-items:center;color:var(--ter);border-radius:8px;font-size:12px;gap:2px}
 .disc .i{width:14px;height:14px;transition:transform .3s var(--spring)}
+/* v57: area di tocco più grande (44 px) per la spunta e per la freccia delle fasi, senza cambiare l'aspetto */
+.chk:before{content:"";position:absolute;inset:-10px;border-radius:50%}
+.disc{position:relative}
+.disc:before{content:"";position:absolute;inset:-9px -8px}
 .disc[aria-expanded="true"] .i{transform:rotate(90deg)}
 .disc.cnt{grid-auto-flow:column;width:auto;padding:0 4px;font-variant-numeric:tabular-nums}
 .dots-btn{width:28px;height:26px;display:grid;place-items:center;color:var(--ter);border-radius:8px;opacity:0;transition:opacity .15s}
@@ -2583,7 +2587,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
   const collapsed=new Set(ui.collapsed), doneOpen=new Set(ui.doneOpen);
   const settings = Object.assign({lead:1, notif:false, name:'', theme:'auto', focusMin:25, sound:true, foldGroups:true, haptics:true, night:true, season:true, gate:true}, store.get(SETKEY, {}));
   // conteggio leggero delle funzioni usate (inviato insieme alle statistiche d'uso, mai i contenuti)
-  const APPV='56';
+  const APPV='57';
   let usage={};
   const bump = k => { usage[k]=(usage[k]||0)+1; };
   const appTitle = () => (prefs.title||'').trim() || 'Plancia';
@@ -5348,6 +5352,8 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
 
   /* --- novità: alla prima apertura dopo un aggiornamento, cosa è cambiato --- */
   const NOVITA = [
+    { v:'57', items:[
+      ['star','Fasi più facili da toccare','La spunta e la freccia che apre e chiude le fasi hanno un’area di tocco più ampia: basta avvicinarsi, senza centrarle.'] ] },
     { v:'56', items:[
       ['spark','Suoni e gesti nuovi','La spunta si schiaccia e poi si riempie con due note di feltro. Quando chiudi l’ultima sottofase, la spunta risale e chiude la fase madre. Sui traguardi raggiunti cade un timbro con un breve accordo. I documenti collegati si posano sotto la voce, e i commenti in arrivo si annunciano con una nota discreta.'] ] },
     { v:'55', items:[
