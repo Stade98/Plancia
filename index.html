@@ -2518,7 +2518,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
   const collapsed=new Set(ui.collapsed), doneOpen=new Set(ui.doneOpen);
   const settings = Object.assign({lead:1, notif:false, name:'', theme:'auto', focusMin:25, sound:true, foldGroups:true, haptics:true, night:true, season:true, gate:true}, store.get(SETKEY, {}));
   // conteggio leggero delle funzioni usate (inviato insieme alle statistiche d'uso, mai i contenuti)
-  const APPV='50';
+  const APPV='51';
   let usage={};
   const bump = k => { usage[k]=(usage[k]||0)+1; };
   const appTitle = () => (prefs.title||'').trim() || 'Plancia';
@@ -5223,9 +5223,9 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
 
   /* --- novità: alla prima apertura dopo un aggiornamento, cosa è cambiato --- */
   const NOVITA = [
-    { v:'50', items:[
+    { v:'51', items:[
       ['spark','Una nuova apertura','All’avvio un puntino ti chiede di toccarlo: diventa un orologio che corre sulla linea del tempo, la linea si apre nelle corsie dei tuoi ambiti e il Tabellone arriva con il suo accordo. Si può spegnere in Impostazioni, «Apertura con il tocco».'],
-      ['star','Altre dieci pillole','Igiene delle mani a Ginevra, turni oltre le dodici ore, la sentenza Franzese, la nutrizione artificiale nella legge 219, la legge Lorenzin, Benner e Nightingale. Due nuove infografiche.'] ] },
+      ['star','Altre sedici pillole','Igiene delle mani a Ginevra, turni oltre le dodici ore, le cure mancate negli ospedali italiani, la sentenza Franzese, la nutrizione artificiale nella legge 219, la legge Lorenzin, Benner e Nightingale. Due nuove infografiche.'] ] },
     { v:'49', items:[
       ['star','Traguardi a bandierina','Nella Linea del tempo i traguardi sono una bandierina nel colore dell’ambito al posto del rombo; anche le voci segnate come traguardo compaiono così. In «2 sett.» oggi è il giorno colorato.'] ] },
     { v:'48', items:[
