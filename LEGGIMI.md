@@ -263,6 +263,16 @@ Le cartelle condivise hanno un bordo colorato attorno a tutte le fasi, con la sc
 
 Disegno preparato in Subframe (pagina «Cartella condivisa» del progetto Plancia) e riportato nell'app. La cartella o la fase condivisa ha una sola linea di colore sottile, senza alone e senza sfondo. Sopra compare una scritta semplice con i nomi: «Condivisa con Tiziana Lala» per chi condivide, «Condivisa da …» per chi riceve. Sotto ogni voce: «Aggiunta da Tiziana Lala · data cambiata da te · 1 h fa». I nomi si ricavano dalla parte dell'indirizzo email prima della chiocciola. Anche il riquadro «Condivisi con me» sul Tabellone è più sobrio.
 
+## Suoni e animazioni (versione 56)
+
+- Spunta: si schiaccia al tocco e si riempie con un rimbalzo; suono di due note di feltro, basse e brevi.
+- Fase chiusa: quando si spunta l'ultima sottofase, un punto risale fino alla fase madre, che si chiude con un colpo sordo.
+- Traguardo raggiunto: un timbro «FATTO» cade sulla voce e suona un accordo corto; un progetto completato ha l'accordo lungo.
+- Documento collegato: il tasto si posa sotto la voce con un fruscio di carta e una nota.
+- Commento in arrivo da un'altra persona: il fumetto dei commenti salta e suona una nota discreta.
+- Eliminazione: un tonfo ovattato che scende.
+- Con «Riduci movimento» attivo nel sistema restano solo i suoni e i cambi di stato, senza movimento.
+
 ## Niente percentuali (versione 55)
 
 - Tolte percentuali e barre di completamento dal Tabellone (ambiti e progetti) e dalla pagina del progetto, insieme a «N di M voci». Restano scadenze, traguardi e conto alla rovescia.
