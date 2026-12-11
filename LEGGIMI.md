@@ -263,6 +263,11 @@ Le cartelle condivise hanno un bordo colorato attorno a tutte le fasi, con la sc
 
 Disegno preparato in Subframe (pagina «Cartella condivisa» del progetto Plancia) e riportato nell'app. La cartella o la fase condivisa ha una sola linea di colore sottile, senza alone e senza sfondo. Sopra compare una scritta semplice con i nomi: «Condivisa con Tiziana Lala» per chi condivide, «Condivisa da …» per chi riceve. Sotto ogni voce: «Aggiunta da Tiziana Lala · data cambiata da te · 1 h fa». I nomi si ricavano dalla parte dell'indirizzo email prima della chiocciola. Anche il riquadro «Condivisi con me» sul Tabellone è più sobrio.
 
+## Link nei titoli e fasi senza conteggio (versione 54)
+
+- Un indirizzo web scritto nel titolo di una fase diventa un collegamento: toccandolo si apre in un'altra scheda; toccando il resto del titolo lo si modifica.
+- Tolto il conteggio «completate/totali» accanto alle fasi con sottofasi; resta la freccia per aprirle e chiuderle.
+
 ## Documenti condivisi e nuovo suono (versione 53)
 
 - **Documenti condivisi.** Nel menu di ogni voce c'è «Documenti condivisi». Si incolla il link di un file modificabile in più persone (Google Documenti, Fogli, Presentazioni, Moduli, Drive; Word, Excel e PowerPoint online; Notion, Overleaf, Canva, Figma, Miro, Padlet, Trello, Airtable, iCloud) e il file compare sotto la voce come un tasto con l'icona del servizio (quella che il sito stesso dichiara, ottenuta dal servizio di icone di Google a cui viene passato solo il nome del sito, non l'indirizzo del documento; senza rete resta un'icona generica del tipo di file). Toccandolo si apre in un'altra scheda. Il tasto «Incolla» legge il link dagli appunti.
