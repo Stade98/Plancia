@@ -263,6 +263,10 @@ Le cartelle condivise hanno un bordo colorato attorno a tutte le fasi, con la sc
 
 Disegno preparato in Subframe (pagina «Cartella condivisa» del progetto Plancia) e riportato nell'app. La cartella o la fase condivisa ha una sola linea di colore sottile, senza alone e senza sfondo. Sopra compare una scritta semplice con i nomi: «Condivisa con Tiziana Lala» per chi condivide, «Condivisa da …» per chi riceve. Sotto ogni voce: «Aggiunta da Tiziana Lala · data cambiata da te · 1 h fa». I nomi si ricavano dalla parte dell'indirizzo email prima della chiocciola. Anche il riquadro «Condivisi con me» sul Tabellone è più sobrio.
 
+## Niente percentuali (versione 55)
+
+- Tolte percentuali e barre di completamento dal Tabellone (ambiti e progetti) e dalla pagina del progetto, insieme a «N di M voci». Restano scadenze, traguardi e conto alla rovescia.
+
 ## Link nei titoli e fasi senza conteggio (versione 54)
 
 - Un indirizzo web scritto nel titolo di una fase diventa un collegamento: toccandolo si apre in un'altra scheda; toccando il resto del titolo lo si modifica.

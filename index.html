@@ -2568,7 +2568,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
   const collapsed=new Set(ui.collapsed), doneOpen=new Set(ui.doneOpen);
   const settings = Object.assign({lead:1, notif:false, name:'', theme:'auto', focusMin:25, sound:true, foldGroups:true, haptics:true, night:true, season:true, gate:true}, store.get(SETKEY, {}));
   // conteggio leggero delle funzioni usate (inviato insieme alle statistiche d'uso, mai i contenuti)
-  const APPV='54';
+  const APPV='55';
   let usage={};
   const bump = k => { usage[k]=(usage[k]||0)+1; };
   const appTitle = () => (prefs.title||'').trim() || 'Plancia';
@@ -3281,7 +3281,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
     let al=0, due=''; live.forEach(([,p])=>{ al+=alerts(p); const d=nextDue(p); if(d && (!due || d<due)) due=d; });
     const doing=live.some(([,p])=>anyDoing(p.items));
     const dd=due?due.slice(0,10):'', dn=dd?daysTo(dd):null;
-    return `<div class="gsum"><div class="gsl"><span class="line"><i style="--from:${pct}%"></i></span><span class="pc">${pct}%</span></div>
+    return `<div class="gsum">
       <div class="gst">${live.length} ${live.length===1?'progetto':'progetti'}${doing?' · <span class="cap doing">In corso</span>':''}${al?` · <span class="alert">${al}</span>`:''}${dd?` · <span class="${dn<0?'r':''}">${dn===0?'oggi':dn===1?'domani':dn<0?'in ritardo':fmtShort(dd)}</span>`:''}</div></div>`;
   }
   function boardRow(id,p,i,label){
@@ -3290,8 +3290,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
     const whole = !label && p.share && Object.keys(p.share.members||{}).length;
     return `<div class="prow ${st==='done'?'done':''} ${whole?'shrow':''} ${fx.celebrate===id?'celebrate':''}" role="button" tabindex="0" data-goto="${esc(id)}" style="--i:${i}">
       ${whole?shTag(Object.keys(p.share.members), p.share.sid):''}
-      <div class="pt">${label?'':`<span class="grip" data-drag="board" aria-label="Trascina per riordinare">${I.grip}</span>`}${ico?`<span class="pico">${ico}</span>`:''}<b>${p.pinned?'':''}${esc(label||p.title)}</b>${goalChip(p)}${!label && p.share && !whole?`<span class="pshare" title="Condiviso come cartella">${I.users}</span>`:''}${st!=='done' && anyDoing(p.items)?'<span class="cap doing">In corso</span>':''}${a?`<span class="alert">${a}</span>`:''}<span class="pc" data-count="b${esc(id)}" data-to="${pct}">${pct}%</span></div>
-      <div class="line"><i data-bar="b${esc(id)}" data-to="${pct}"></i></div>
+      <div class="pt">${label?'':`<span class="grip" data-drag="board" aria-label="Trascina per riordinare">${I.grip}</span>`}${ico?`<span class="pico">${ico}</span>`:''}<b>${p.pinned?'':''}${esc(label||p.title)}</b>${goalChip(p)}${!label && p.share && !whole?`<span class="pshare" title="Condiviso come cartella">${I.users}</span>`:''}${st!=='done' && anyDoing(p.items)?'<span class="cap doing">In corso</span>':''}${a?`<span class="alert">${a}</span>`:''}</div>
       ${st==='done'?'':(ui.detail!=='compact' && reorder!=='board' && p.items.length ? miniTree(id,p,label) : headline(p))}
     </div>`;
   }
@@ -3502,9 +3501,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
           ${!isG && p.pinned ? `<span class="cap">${I.pin}Fissato</span>` : ''}
           ${!isG && p.archived ? `<span class="cap">${I.box}Archiviato</span>` : ''}
           ${!isG && p.example ? '<span class="cap">Esempio</span>' : ''}
-          ${lc.t ? `<span>${lc.d} di ${lc.t} ${lc.t===1?'voce':'voci'}</span>` : ''}
         </div>
-        <div class="bigline"><span class="bar"><i data-bar="p${esc(cur)}" data-to="${pct}"></i></span><span class="pc" data-count="p${esc(cur)}" data-to="${pct}">${pct}%</span></div>
         ${goalBanner(p)}
         ${!isG && (p.note || noteEdit.has('p:'+cur)) ? `<div class="nt" data-edit="p-note" data-ph="Scrivi una nota">${linkify(p.note)}</div>` : ''}
         ${last ? `<div class="lastlog">Ultima modifica: ${esc(String(last.who||'').replace(/@.*/,''))} ${esc(last.what||'')} · ${esc(agoText(last.t))}</div>` : ''}
@@ -5302,6 +5299,8 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
 
   /* --- novità: alla prima apertura dopo un aggiornamento, cosa è cambiato --- */
   const NOVITA = [
+    { v:'55', items:[
+      ['star','Niente più percentuali','Tolte le percentuali e le barre di completamento da ambiti, progetti e pagina del progetto. Restano le indicazioni sulle scadenze e sui traguardi.'] ] },
     { v:'54', items:[
       ['doc','Link cliccabili nei titoli','Se il titolo di una fase contiene un indirizzo web, diventa un collegamento che si apre in un’altra scheda. Toccando il resto del titolo lo modifichi come prima.'],
       ['star','Fasi più pulite','Accanto alle fasi con sottofasi non compare più il conteggio delle voci completate: resta solo la freccia per aprirle e chiuderle.'] ] },
