@@ -24,6 +24,8 @@
       allDay: !!n.allDay && okDate(n.deadline),
       priority: toPrio(n.priority), note: String(n.note || ''), link: String(n.link || ''),
       imgs: Array.isArray(n.imgs) ? n.imgs.filter(x => x && typeof x.id === 'string').slice(0, 12).map(x => ({ id: String(x.id), w: +x.w || 0, h: +x.h || 0, t: +x.t || 0 })) : [],
+      // documenti esterni modificabili in più persone (Google, Microsoft 365, Notion…): solo indirizzi https
+      docs: Array.isArray(n.docs) ? n.docs.filter(x => x && /^https:\/\/[^\s<>"']+$/i.test(String(x.u || ''))).slice(0, 12).map(x => ({ id: String(x.id || uid()).slice(0, 40), u: String(x.u).slice(0, 800), t: String(x.t || '').slice(0, 80), by: String(x.by || '').slice(0, 120) })) : [],
       assignee: String(n.assignee || ''), repeat: RIPETI.includes(n.repeat) ? n.repeat : '',
       completedAt: status === 'done' ? (n.completedAt || Date.now()) : 0,
       lastDone: n.lastDone || 0,
