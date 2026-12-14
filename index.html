@@ -2063,14 +2063,14 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
 @keyframes bootDot{from{transform:scale(.7);opacity:.25}to{transform:scale(1.25);opacity:.6}}
 /* v59: link di Drive nelle note come tasto */
 .pdrv{margin:14px 0 6px}
-.drvbig{display:flex;align-items:center;gap:14px;width:100%;max-width:460px;padding:12px 16px 12px 12px;border-radius:18px;background:var(--solid);box-shadow:0 0 0 1px var(--hair) inset,0 6px 18px -12px rgba(0,0,0,.25);color:var(--ink);text-decoration:none;min-height:68px;transition:transform .25s var(--spring),box-shadow .2s}
+.drvbig{display:flex;align-items:center;gap:16px;width:100%;max-width:640px;padding:14px 18px 14px 14px;border-radius:22px;background:var(--solid);box-shadow:0 0 0 1px var(--hair) inset,0 6px 18px -12px rgba(0,0,0,.25);color:var(--ink);text-decoration:none;min-height:84px;transition:transform .25s var(--spring),box-shadow .2s}
 .drvbig:hover{box-shadow:0 0 0 1px var(--hair) inset,0 10px 24px -12px rgba(0,0,0,.3)}
 .drvbig:active{transform:scale(.97)}
 .drvbig:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.drvbig .dci{width:44px;height:44px;border-radius:12px}
-.drvbig .dci svg{width:24px;height:24px}
+.drvbig .dci{width:56px;height:56px;border-radius:15px}
+.drvbig .dci svg{width:30px;height:30px}
 .drvbig .dfav{inset:6px;width:calc(100% - 12px);height:calc(100% - 12px)}
-.drvbig .dtx b{font-size:16.5px;font-weight:600;max-width:none}
+.drvbig .dtx b{font-size:18px;font-weight:600;max-width:none}
 .drvbig .dtx small{font-size:13px;color:var(--ter)}
 .drvbig .dgo{margin-left:auto;color:var(--ter);display:grid}
 .drvbig .dgo svg{width:16px;height:16px}
@@ -2616,7 +2616,7 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
   const collapsed=new Set(ui.collapsed), doneOpen=new Set(ui.doneOpen);
   const settings = Object.assign({lead:1, notif:false, name:'', theme:'auto', focusMin:25, sound:true, foldGroups:true, haptics:true, night:true, season:true, gate:true}, store.get(SETKEY, {}));
   // conteggio leggero delle funzioni usate (inviato insieme alle statistiche d'uso, mai i contenuti)
-  const APPV='61';
+  const APPV='62';
   let usage={};
   const bump = k => { usage[k]=(usage[k]||0)+1; };
   const appTitle = () => (prefs.title||'').trim() || 'Plancia';
@@ -3596,7 +3596,7 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
           ${!isG && p.example ? '<span class="cap">Esempio</span>' : ''}
         </div>
         ${goalBanner(p)}
-        ${!isG && /^https:\/\/drive\.google\.com\//i.test(p.drive||'') ? `<div class="pdrv"><a class="drvbig" href="${esc(p.drive)}" target="_blank" rel="noopener noreferrer">${docIco('drive',p.drive)}<span class="dtx"><b>Apri su Google Drive</b><small>Cartella del progetto</small></span><span class="dgo" aria-hidden="true">${I.chev||'›'}</span></a></div>` : ''}
+        ${(()=>{ const u=isG ? ((guest[cur.slice(2)]||{}).meta||{}).drive||'' : p.drive||''; return /^https:\/\/drive\.google\.com\//i.test(u) ? `<div class="pdrv"><a class="drvbig" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${docIco('drive',u)}<span class="dtx"><b>Apri su Google Drive</b><small>Cartella del progetto${isG?'':(p.share?' · la vede chi condivide':'')}</small></span><span class="dgo" aria-hidden="true">${I.chev||'›'}</span></a></div>` : ''; })()}
         ${!isG && (p.note || noteEdit.has('p:'+cur)) ? `<div class="nt" data-edit="p-note" data-ph="Scrivi una nota">${linkify(p.note)}</div>` : ''}
         ${last ? `<div class="lastlog">Ultima modifica: ${esc(String(last.who||'').replace(/@.*/,''))} ${esc(last.what||'')} · ${esc(agoText(last.t))}</div>` : ''}
       </div>
@@ -5397,6 +5397,8 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
 
   /* --- novità: alla prima apertura dopo un aggiornamento, cosa è cambiato --- */
   const NOVITA = [
+    { v:'62', items:[
+      ['doc','Cartella Drive per tutti','Il tasto grande «Apri su Google Drive» del progetto ora lo vedono anche le persone con cui condividi la cartella, sul telefono e sul computer.'] ] },
     { v:'61', items:[
       ['spark','Apertura morbida','Quando riapri Plancia, il Tabellone aspetta un istante che i dati siano arrivati e poi compare una volta sola, con una dissolvenza morbida.'],
       ['spark','Tutti i suoni caldi','Anche tocchi, menu, apertura e chiusura dei pannelli, invio e aggiunta di una voce ora usano i suoni caldi dell’apertura.'] ] },
@@ -6310,9 +6312,9 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
     onLocalChange(fn){ pushHook=fn; },
     ownedShares(){ const out=[]; Object.entries(projects).forEach(([pid,p])=>{ if(p.share && p.share.sid) out.push({sid:p.share.sid, pid, nodeId:'__all', members:p.share.members}); walk(p.items,n=>{ if(n.share && n.share.sid) out.push({sid:n.share.sid, pid, nodeId:n.id, members:n.share.members}); }); }); return out; },
     subtree(pid,nodeId){ const p=projects[pid]; if(!p) return null;
-      if(nodeId==='__all') return {nodes:stripShare(M.flatten(p.items)), deletedNodes:Object.assign({}, p.deletedNodes), projTitle:p.title};
+      if(nodeId==='__all') return {nodes:stripShare(M.flatten(p.items)), deletedNodes:Object.assign({}, p.deletedNodes), projTitle:p.title, projDrive:p.drive||''};
       const f=findNode(p,nodeId); if(!f) return null;
-      return {nodes:stripShare(M.flatten([f.n])), deletedNodes:Object.assign({}, p.deletedNodes), projTitle:p.title}; },
+      return {nodes:stripShare(M.flatten([f.n])), deletedNodes:Object.assign({}, p.deletedNodes), projTitle:p.title, projDrive:p.drive||''}; },
     applyShareOwner(sid, remote){
       const info=this.ownedShares().find(s=>s.sid===sid); if(!info) return false;
       if(remote && remote.log){ const had=JSON.stringify(shareLogs[sid]||[]); shareLogs[sid]=remote.log; if(had!==JSON.stringify(remote.log) && cur===info.pid) requestAnimationFrame(()=>render(true)); }
@@ -6355,7 +6357,7 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
       const local = cg ? M.flatten(cg.p.items) : [];
       const m = M.mergeFlat(local, d.nodes||[], cg?cg.p.deletedNodes:{}, d.deletedNodes||{});
       const items = M.unflatten(m.list, M.ROOT).map(n=>M.normalizeNode(n));
-      const meta = {projTitle:d.projTitle||'', ownerEmail:d.ownerEmail||'', perm:d.perm, log:d.log||[], rootId:d.rootId, people:[...(d.editors||[]), ...(d.readers||[])].map(x=>String(x).toLowerCase())};
+      const meta = {projTitle:d.projTitle||'', drive:/^https:\/\/drive\.google\.com\/[^\s<>"']*$/i.test(String(d.projDrive||''))?String(d.projDrive).slice(0,600):'', ownerEmail:d.ownerEmail||'', perm:d.perm, log:d.log||[], rootId:d.rootId, people:[...(d.editors||[]), ...(d.readers||[])].map(x=>String(x).toLowerCase())};
       const pendingLocal = cg && JSON.stringify(M.mergeFlat(d.nodes||[],[],{},{}).list.map(x=>[x.id,x.u]).sort()) !== JSON.stringify(m.list.map(x=>[x.id,x.u]).sort());
       guest[sid]={meta, p:{items, deletedNodes:m.del}, lastAction:cg?cg.lastAction:''};
       saveGuest(); render();

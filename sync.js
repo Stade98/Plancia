@@ -141,7 +141,7 @@ async function avvia() {
       const ids = new Set(rNodes.map(n => n.id).concat(Object.keys(rDel)));
       const locDel = {}; Object.entries(loc.deletedNodes).forEach(([k, t]) => { if (ids.has(k)) locDel[k] = t; });
       const m = M.mergeFlat(loc.nodes, rNodes, locDel, rDel);
-      tx.set(rref, M.clean({ owner: utente.uid, ownerEmail: email, projTitle: loc.projTitle, rootId: info.nodeId,
+      tx.set(rref, M.clean({ owner: utente.uid, ownerEmail: email, projTitle: loc.projTitle, projDrive: loc.projDrive || '', rootId: info.nodeId,
         editors, readers, nodes: m.list, deletedNodes: m.del, updatedAt: Date.now(), log: r ? (r.log || []) : [] }));
       return m;
     });

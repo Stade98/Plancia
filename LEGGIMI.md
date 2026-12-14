@@ -263,6 +263,11 @@ Le cartelle condivise hanno un bordo colorato attorno a tutte le fasi, con la sc
 
 Disegno preparato in Subframe (pagina «Cartella condivisa» del progetto Plancia) e riportato nell'app. La cartella o la fase condivisa ha una sola linea di colore sottile, senza alone e senza sfondo. Sopra compare una scritta semplice con i nomi: «Condivisa con Tiziana Lala» per chi condivide, «Condivisa da …» per chi riceve. Sotto ogni voce: «Aggiunta da Tiziana Lala · data cambiata da te · 1 h fa». I nomi si ricavano dalla parte dell'indirizzo email prima della chiocciola. Anche il riquadro «Condivisi con me» sul Tabellone è più sobrio.
 
+## Cartella Drive visibile a tutti (versione 62)
+
+- Il link della cartella Drive del progetto viaggia con la condivisione (campo projDrive del documento condiviso, scritto solo dal proprietario): chi riceve la cartella vede lo stesso tasto grande sotto il titolo. Le regole Firestore non cambiano: gli invitati non possono modificare questo campo.
+- Tasto più grande: 84 punti di altezza, icona di 56.
+
 ## Apertura morbida e suoni caldi ovunque (versione 61)
 
 - Riaprendo l'app senza schermata iniziale, Tabellone, barra laterale e progetto restano nascosti (con un puntino che respira al centro) finché i disegni causati dalla sincronizzazione non si fermano per 300 ms, al massimo 1,6 s; poi compaiono una volta sola con dissolvenza e sfocatura che si scioglie.
@@ -276,7 +281,7 @@ Disegno preparato in Subframe (pagina «Cartella condivisa» del progetto Planci
 ## Link di Drive come tasti (versione 59)
 
 - Nelle note (del progetto e delle voci) e nei titoli, un indirizzo https://drive.google.com/ compare come tasto «Apri la cartella Drive» o «Apri in Google Drive» con l'icona di Drive. In modifica il tasto torna al link scritto, quindi il testo salvato non cambia.
-- Nel menu del progetto, «Cartella Google Drive» mette un tasto sotto il titolo. È un dato del progetto: le persone che condividono la cartella vedono i tasti messi sulle fasi, non questo.
+- Nel menu del progetto, «Cartella Google Drive» mette un tasto sotto il titolo. Dalla versione 62 lo vedono anche le persone che condividono la cartella.
 
 ## Cartella Google Drive (versione 58)
 
