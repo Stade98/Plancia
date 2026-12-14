@@ -263,6 +263,11 @@ Le cartelle condivise hanno un bordo colorato attorno a tutte le fasi, con la sc
 
 Disegno preparato in Subframe (pagina «Cartella condivisa» del progetto Plancia) e riportato nell'app. La cartella o la fase condivisa ha una sola linea di colore sottile, senza alone e senza sfondo. Sopra compare una scritta semplice con i nomi: «Condivisa con Tiziana Lala» per chi condivide, «Condivisa da …» per chi riceve. Sotto ogni voce: «Aggiunta da Tiziana Lala · data cambiata da te · 1 h fa». I nomi si ricavano dalla parte dell'indirizzo email prima della chiocciola. Anche il riquadro «Condivisi con me» sul Tabellone è più sobrio.
 
+## La figurina del giorno (versione 63)
+
+- Nuovo file figurina.js: un omino disegnato in SVG, 24 attività per 16 tavolozze, più un dettaglio di stagione. Ogni giorno dell'anno ha la sua combinazione, sempre la stessa per quella data. Compare in cima al Tabellone; toccandola fa un saltello con tre note calde e mostra la frase del giorno.
+- Corretto un errore: dalla versione 55 sw.js era vuoto (lo script di aggiornamento della versione lo sovrascriveva prima di leggerlo), quindi l'app non si conservava più per l'uso senza rete. Ripristinato e aggiunto figurina.js all'elenco dei file.
+
 ## Cartella Drive visibile a tutti (versione 62)
 
 - Il link della cartella Drive del progetto viaggia con la condivisione (campo projDrive del documento condiviso, scritto solo dal proprietario): chi riceve la cartella vede lo stesso tasto grande sotto il titolo. Le regole Firestore non cambiano: gli invitati non possono modificare questo campo.

@@ -86,6 +86,20 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .large{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:6px 4px 0}
 .large small{display:block;font-size:13px;color:var(--sec);font-weight:600;margin-bottom:2px;text-transform:capitalize;letter-spacing:.01em}
 .large h1{margin:0;font-size:34px;font-weight:700;letter-spacing:-.025em;line-height:1.08}
+/* v63: la figurina del giorno */
+.dayfig{position:relative;flex:none;width:64px;height:64px;margin:0 0 -6px auto;border-radius:50%;padding:0;-webkit-tap-highlight-color:transparent}
+.dayfig svg{width:100%;height:100%;display:block;transform-origin:50% 90%}
+.dayfig:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (min-width:900px){.dayfig{width:92px;height:92px;margin-bottom:-10px}}
+.dayfig.hop svg{animation:figHop .7s cubic-bezier(.3,1.3,.5,1)}
+@keyframes figHop{0%{transform:none}25%{transform:scale(1.06,.9)}55%{transform:translateY(-10px) scale(.96,1.06)}80%{transform:translateY(0) scale(1.04,.96)}100%{transform:none}}
+.figcap{position:absolute;right:0;top:calc(100% + 8px);z-index:5;white-space:nowrap;padding:7px 12px;border-radius:12px;background:var(--solid);box-shadow:0 0 0 1px var(--hair) inset,0 8px 22px -10px rgba(0,0,0,.3);font-size:13.5px;font-weight:500;color:var(--ink);pointer-events:none;animation:capIn .4s cubic-bezier(.16,1,.3,1) both}
+.figcap.out{animation:capOut .3s ease both}
+@keyframes capIn{from{opacity:0;transform:translateY(-6px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes capOut{to{opacity:0;transform:translateY(-4px)}}
+#v-board.fresh .dayfig{animation:figIn .8s cubic-bezier(.3,1.3,.5,1) backwards;animation-delay:calc(var(--d0) + 200ms)}
+@keyframes figIn{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dayfig.hop svg,#v-board.fresh .dayfig,.figcap{animation:none}}
 .sub{font-size:14px;color:var(--sec);padding:0 4px;margin-top:-6px}
 .sub b{color:var(--ink);font-weight:600}
 .sub b.r{color:var(--red)}
@@ -2247,7 +2261,7 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
 
 <main id="app">
   <section class="view" id="v-board" aria-label="Tabellone">
-    <div class="large"><div><small class="today-date"></small><h1>Tabellone</h1></div><div class="large-r"><button class="avatar glass srch" type="button" data-tab="cerca" aria-label="Cerca" id="board-search"></button><button class="avatar glass" type="button" data-goset aria-label="Account e impostazioni"><span class="av"></span><i class="dot"></i></button></div></div>
+    <div class="large"><div><small class="today-date"></small><h1>Tabellone</h1></div><button class="dayfig" id="dayfig" type="button" hidden></button><div class="large-r"><button class="avatar glass srch" type="button" data-tab="cerca" aria-label="Cerca" id="board-search"></button><button class="avatar glass" type="button" data-goset aria-label="Account e impostazioni"><span class="av"></span><i class="dot"></i></button></div></div>
     <div class="sub" id="hello"></div>
     <div class="notice glass" id="notice" hidden></div>
     <div id="gauge"></div>
@@ -2474,6 +2488,7 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
 <script src="modello.js"></script>
 <script src="icone.js"></script>
 <script src="pillole.js"></script>
+<script src="figurina.js"></script>
 <script>
 (function(){
   'use strict';
@@ -2616,7 +2631,7 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
   const collapsed=new Set(ui.collapsed), doneOpen=new Set(ui.doneOpen);
   const settings = Object.assign({lead:1, notif:false, name:'', theme:'auto', focusMin:25, sound:true, foldGroups:true, haptics:true, night:true, season:true, gate:true}, store.get(SETKEY, {}));
   // conteggio leggero delle funzioni usate (inviato insieme alle statistiche d'uso, mai i contenuti)
-  const APPV='62';
+  const APPV='63';
   let usage={};
   const bump = k => { usage[k]=(usage[k]||0)+1; };
   const appTitle = () => (prefs.title||'').trim() || 'Plancia';
@@ -2888,6 +2903,7 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
     const editingProj = ae && ae!==document.body && $('#proj').contains(ae) && ae.matches('[contenteditable="true"],[contenteditable="plaintext-only"],input,select,textarea');
     const drafts={}; $$('[data-add]').forEach(i=>{ if(i.value) drafts[i.id]=i.value; });
     bootTick();
+    dayFig();
     renderChrome(); renderBoard(); renderOggi(); renderCal(); if(ui.tab==='cerca' || query) renderSearch(); renderSettingsLists(); renderSide();
     if(editingProj && !force){ deferred=true; }
     else { deferred=false; renderProj(); }
@@ -3285,6 +3301,19 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
   const AREA_FIX={'università':0,'congressi':1,'politica sanitaria':2,'lavoro':3,'tutor università':4};
   function areaColor(c){ const k=String(c||'').trim().toLowerCase(); if(!k || k==='senza ambito') return 'var(--ter)'; if(k in AREA_FIX) return AREA_PAL[AREA_FIX[k]]; let h=0; for(const ch of k) h=(h*31+ch.codePointAt(0))>>>0; return AREA_PAL[h%AREA_PAL.length]; }
   // all'apertura del Tabellone gli elementi entrano con un rimbalzo, poi restano fermi durante le modifiche
+  // v63: la figurina del giorno in cima al Tabellone; cambia a mezzanotte, si ridisegna solo quando cambia il giorno
+  function dayFig(){
+    const b=$('#dayfig'); if(!b || !window.Figurina) return;
+    const d=new Date(), key=d.toDateString(); if(b.dataset.day===key) return;
+    const f=window.Figurina.today(d); b.dataset.day=key; b.innerHTML=f.svg; b.hidden=false;
+    b.setAttribute('aria-label','Figurina del giorno: '+f.cap); b.title=f.cap; b.dataset.cap=f.cap;
+  }
+  document.addEventListener('click', e=>{ const b=e.target.closest('#dayfig'); if(!b) return;
+    b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop'); Sound.play('fig');
+    const old=b.querySelector('.figcap'); if(old) old.remove();
+    const c=document.createElement('span'); c.className='figcap'; c.textContent=b.dataset.cap||''; b.appendChild(c);
+    clearTimeout(dayFig.t); dayFig.t=setTimeout(()=>{ c.classList.add('out'); setTimeout(()=>c.remove(),320); }, 2600);
+  });
   // v61: all'apertura senza schermata iniziale, il Tabellone aspetta che i dati smettano di arrivare (300 ms di quiete, al massimo 1,6 s)
   // e poi entra una volta sola, con una dissolvenza morbida, invece di ridisegnarsi davanti agli occhi
   var booting=false, bootQuiet=null, bootMax=null;
@@ -5397,6 +5426,9 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
 
   /* --- novità: alla prima apertura dopo un aggiornamento, cosa è cambiato --- */
   const NOVITA = [
+    { v:'63', items:[
+      ['spark','La figurina del giorno','In cima al Tabellone c’è un omino che ogni giorno dell’anno fa una cosa diversa. Toccalo: fa un saltello e ti dice cosa sta facendo.'],
+      ['shield','Funzionamento senza rete ripristinato','Un errore nelle ultime versioni aveva svuotato il file che conserva l’app per l’uso senza connessione: ora è di nuovo al suo posto.'] ] },
     { v:'62', items:[
       ['doc','Cartella Drive per tutti','Il tasto grande «Apri su Google Drive» del progetto ora lo vedono anche le persone con cui condividi la cartella, sul telefono e sul computer.'] ] },
     { v:'61', items:[
@@ -6234,6 +6266,7 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
       add:()=>{ felt(W.Fs4,0,.08,.42,0,.45); felt(W.A4,.06,.05,.5,0,.5); },
       doing:()=>{ felt(W.A3,0,.1,.5,0,.45); felt(W.Fs4,.05,.04,.5,0,.45); },
       todo:()=>{ felt(W.A4,0,.06,.3,.1,.3); felt(W.Fs4,.06,.06,.36,-.1,.35); },
+      fig:()=>{ felt(W.D4,0,.09,.5,-.2,.5); felt(W.Fs4,.07,.07,.5,0,.55); felt(W.A4,.14,.07,.7,.2,.6); },
       done:()=>{ felt(W.D4,0,.13,.45,-.15,.35); felt(W.A4,.075,.11,.6,.15,.4); },
       goal:()=>{ thump(W.D2,0,.55,1.4); wpad([W.D2,W.A2,W.D3,W.Fs3,W.A3,W.D4],0,.05,.3,1.3,.24,260,1500); felt(W.A4,.08,.05,1.2,.25); felt(W.D4*2,.14,.025,1.3,-.25); },
       phase:()=>{ thump(98,0,.42,.32,1.25); wnoise(0,.05,.05,900,300,'lowpass',.7); felt(W.D3,.05,.08,.5,0,.3); },
