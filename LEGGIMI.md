@@ -263,6 +263,11 @@ Le cartelle condivise hanno un bordo colorato attorno a tutte le fasi, con la sc
 
 Disegno preparato in Subframe (pagina «Cartella condivisa» del progetto Plancia) e riportato nell'app. La cartella o la fase condivisa ha una sola linea di colore sottile, senza alone e senza sfondo. Sopra compare una scritta semplice con i nomi: «Condivisa con Tiziana Lala» per chi condivide, «Condivisa da …» per chi riceve. Sotto ogni voce: «Aggiunta da Tiziana Lala · data cambiata da te · 1 h fa». I nomi si ricavano dalla parte dell'indirizzo email prima della chiocciola. Anche il riquadro «Condivisi con me» sul Tabellone è più sobrio.
 
+## Apertura morbida e suoni caldi ovunque (versione 61)
+
+- Riaprendo l'app senza schermata iniziale, Tabellone, barra laterale e progetto restano nascosti (con un puntino che respira al centro) finché i disegni causati dalla sincronizzazione non si fermano per 300 ms, al massimo 1,6 s; poi compaiono una volta sola con dissolvenza e sfocatura che si scioglie.
+- Tutti i suoni dell'interfaccia (tocco, scelta, menu, trascinamento, apertura e chiusura, aggiunta, in corso, riapertura, invio, vetro) sono ora della famiglia calda: note di feltro, colpi sordi, soffi filtrati.
+
 ## Apertura fluida e tasto Drive grande (versione 60)
 
 - All'apertura più aggiornamenti di sincronizzazione arrivano mentre il Tabellone entra; prima ogni nuovo disegno faceva ripartire le animazioni di ingresso (l'effetto «si blocca e riparte»). Ora il ritardo delle animazioni viene ricalcolato a ogni disegno, così riprendono dal punto in cui erano.

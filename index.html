@@ -2055,6 +2055,12 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
 .aer.on .aen{font-weight:600}
 .aer:disabled{opacity:.55}
 .aeclear{align-self:center;font-size:14.5px;color:var(--red);padding:8px 12px}
+/* v61: ingresso morbido dopo che i dati si sono assestati */
+body.booting #v-board,body.booting #side,body.booting #proj{opacity:0}
+body.booted #v-board,body.booted #side{animation:bootIn .7s cubic-bezier(.16,1,.3,1) both}
+@keyframes bootIn{from{opacity:0;filter:blur(6px);transform:scale(.985)}to{opacity:1;filter:none;transform:none}}
+body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ink);opacity:.5;animation:bootDot 1s ease-in-out infinite alternate}
+@keyframes bootDot{from{transform:scale(.7);opacity:.25}to{transform:scale(1.25);opacity:.6}}
 /* v59: link di Drive nelle note come tasto */
 .pdrv{margin:14px 0 6px}
 .drvbig{display:flex;align-items:center;gap:14px;width:100%;max-width:460px;padding:12px 16px 12px 12px;border-radius:18px;background:var(--solid);box-shadow:0 0 0 1px var(--hair) inset,0 6px 18px -12px rgba(0,0,0,.25);color:var(--ink);text-decoration:none;min-height:68px;transition:transform .25s var(--spring),box-shadow .2s}
@@ -2610,7 +2616,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
   const collapsed=new Set(ui.collapsed), doneOpen=new Set(ui.doneOpen);
   const settings = Object.assign({lead:1, notif:false, name:'', theme:'auto', focusMin:25, sound:true, foldGroups:true, haptics:true, night:true, season:true, gate:true}, store.get(SETKEY, {}));
   // conteggio leggero delle funzioni usate (inviato insieme alle statistiche d'uso, mai i contenuti)
-  const APPV='60';
+  const APPV='61';
   let usage={};
   const bump = k => { usage[k]=(usage[k]||0)+1; };
   const appTitle = () => (prefs.title||'').trim() || 'Plancia';
@@ -2881,6 +2887,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
     const ae=document.activeElement;
     const editingProj = ae && ae!==document.body && $('#proj').contains(ae) && ae.matches('[contenteditable="true"],[contenteditable="plaintext-only"],input,select,textarea');
     const drafts={}; $$('[data-add]').forEach(i=>{ if(i.value) drafts[i.id]=i.value; });
+    bootTick();
     renderChrome(); renderBoard(); renderOggi(); renderCal(); if(ui.tab==='cerca' || query) renderSearch(); renderSettingsLists(); renderSide();
     if(editingProj && !force){ deferred=true; }
     else { deferred=false; renderProj(); }
@@ -3278,6 +3285,12 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
   const AREA_FIX={'università':0,'congressi':1,'politica sanitaria':2,'lavoro':3,'tutor università':4};
   function areaColor(c){ const k=String(c||'').trim().toLowerCase(); if(!k || k==='senza ambito') return 'var(--ter)'; if(k in AREA_FIX) return AREA_PAL[AREA_FIX[k]]; let h=0; for(const ch of k) h=(h*31+ch.codePointAt(0))>>>0; return AREA_PAL[h%AREA_PAL.length]; }
   // all'apertura del Tabellone gli elementi entrano con un rimbalzo, poi restano fermi durante le modifiche
+  // v61: all'apertura senza schermata iniziale, il Tabellone aspetta che i dati smettano di arrivare (300 ms di quiete, al massimo 1,6 s)
+  // e poi entra una volta sola, con una dissolvenza morbida, invece di ridisegnarsi davanti agli occhi
+  var booting=false, bootQuiet=null, bootMax=null;
+  function startBoot(){ if(reduce) return; booting=true; document.body.classList.add('booting'); bootMax=setTimeout(endBoot,1600); }
+  function bootTick(){ if(!booting) return; clearTimeout(bootQuiet); bootQuiet=setTimeout(endBoot,300); }
+  function endBoot(){ if(!booting) return; booting=false; clearTimeout(bootQuiet); clearTimeout(bootMax); document.body.classList.add('booted'); document.body.classList.remove('booting'); if(ui.tab==='board') freshBoard(); setTimeout(()=>document.body.classList.remove('booted'),900); }
   function freshBoard(){ const v=$('#v-board'); if(!v || reduce) return; const d=intro?2100:0; freshBoard.t0=performance.now(); freshBoard.d=d; v.style.setProperty('--d0', d+'ms'); v.classList.remove('fresh'); void v.offsetWidth; v.classList.add('fresh'); clearTimeout(freshBoard.t); freshBoard.t=setTimeout(()=>v.classList.remove('fresh'), d+3200);
     const sd=$('#side'); if(sd){ sd.querySelectorAll('#side-cats .nv').forEach((b,i)=>b.style.setProperty('--k',i)); sd.style.setProperty('--d0', d+'ms'); sd.classList.remove('pop'); void sd.offsetWidth; sd.classList.add('pop'); setTimeout(()=>sd.classList.remove('pop'), d+1600); } }
   // condivisi con me: un riquadro a parte, in cima al Tabellone, con un bordo di colore diverso
@@ -5384,6 +5397,9 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
 
   /* --- novità: alla prima apertura dopo un aggiornamento, cosa è cambiato --- */
   const NOVITA = [
+    { v:'61', items:[
+      ['spark','Apertura morbida','Quando riapri Plancia, il Tabellone aspetta un istante che i dati siano arrivati e poi compare una volta sola, con una dissolvenza morbida.'],
+      ['spark','Tutti i suoni caldi','Anche tocchi, menu, apertura e chiusura dei pannelli, invio e aggiunta di una voce ora usano i suoni caldi dell’apertura.'] ] },
     { v:'60', items:[
       ['spark','Apertura più fluida','Quando i dati arrivano dalla sincronizzazione mentre il Tabellone sta comparendo, l’animazione continua invece di ripartire da capo.'],
       ['doc','Tasto grande di Drive','La cartella Google Drive del progetto ha ora un tasto grande sotto il titolo.'] ] },
@@ -6207,23 +6223,23 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
       const g=a.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+dur*.25); g.gain.exponentialRampToValueAtTime(.0001,t+dur); src.connect(f).connect(g); wsend(a,g,.8,.4); src.start(t); src.stop(t+dur); }
     const W={D2:73.42,A2:110,D3:146.83,Fs3:185,A3:220,D4:293.66,A4:440,Fs4:369.99};
     const S={
-      tap:()=>tick(2350,.010),
-      pick:()=>tick(1975,.012),
-      menu:()=>tick(2637,.009),
-      drop:()=>{ tick(1760,.012); bell(N.D6,.02,.09,.008); },
-      open:()=>{ tone(N.A5,0,.09,.012,N.D6); },
-      close:()=>{ tone(N.D6,0,.08,.010,N.A5); },
-      add:()=>bell(N.Fs6,0,.18,.016),
-      doing:()=>bell(N.E5,0,.22,.016),
-      todo:()=>{ bell(N.A5,0,.12,.013); bell(N.Fs5,.06,.16,.011); },
+      tap:()=>felt(W.A4,0,.035,.14,0,.12),
+      pick:()=>felt(W.Fs4,0,.05,.16,0,.15),
+      menu:()=>{ wnoise(0,.08,.018,600,1800,'bandpass',.8); felt(W.D4,.02,.045,.2,0,.2); },
+      drop:()=>{ thump(W.A2,0,.2,.24,1.2); felt(W.D4,.03,.04,.3,0,.3); },
+      open:()=>{ wnoise(0,.3,.035,180,900,'lowpass',.7); felt(W.D4,.06,.07,.55,-.1,.5); felt(W.A4,.11,.04,.55,.1,.5); },
+      close:()=>{ felt(W.A4,0,.045,.3,.1,.35); felt(W.D4,.06,.05,.4,-.1,.4); },
+      add:()=>{ felt(W.Fs4,0,.08,.42,0,.45); felt(W.A4,.06,.05,.5,0,.5); },
+      doing:()=>{ felt(W.A3,0,.1,.5,0,.45); felt(W.Fs4,.05,.04,.5,0,.45); },
+      todo:()=>{ felt(W.A4,0,.06,.3,.1,.3); felt(W.Fs4,.06,.06,.36,-.1,.35); },
       done:()=>{ felt(W.D4,0,.13,.45,-.15,.35); felt(W.A4,.075,.11,.6,.15,.4); },
       goal:()=>{ thump(W.D2,0,.55,1.4); wpad([W.D2,W.A2,W.D3,W.Fs3,W.A3,W.D4],0,.05,.3,1.3,.24,260,1500); felt(W.A4,.08,.05,1.2,.25); felt(W.D4*2,.14,.025,1.3,-.25); },
       phase:()=>{ thump(98,0,.42,.32,1.25); wnoise(0,.05,.05,900,300,'lowpass',.7); felt(W.D3,.05,.08,.5,0,.3); },
       comment:()=>{ felt(W.A3,0,.16,.9,0,.9); felt(W.D4,0,.04,.9,0,.9); },
       doc:()=>{ wnoise(0,.2,.05,1400,3200,'bandpass',.9); felt(W.Fs4,.15,.09,.6,.2,.5); },
       project:()=>{ thump(W.D2,0,.7,2); wpad([W.D2,W.A2,W.D3,W.Fs3,W.A3,W.D4,W.Fs4],0,.07,.6,2.2,.3,280,1700); felt(W.A4,.12,.05,1.8,.3); felt(W.D4*2,.2,.025,2,-.3); },
-      send:()=>{ tone(N.D6,0,.07,.010,N.A6); bell(N.D6,.05,.16,.010); },
-      glass:()=>{ bell(N.B5,0,.35,.014); bell(N.Fs6,.03,.4,.008); },
+      send:()=>{ wnoise(0,.18,.035,800,2400,'bandpass',.9); felt(W.A4,.1,.07,.42,0,.45); },
+      glass:()=>{ felt(W.Fs4,0,.07,.7,0,.75); felt(W.D4*2,.04,.025,.8,0,.8); },
       del:()=>{ thump(110,0,.38,.4,1); const a=actx(); if(!a) return; const t=a.currentTime+.01, o=a.createOscillator(), g=a.createGain(), lp=a.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=600; o.type='triangle'; o.frequency.setValueAtTime(220,t); o.frequency.exponentialRampToValueAtTime(92,t+.28); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.16,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+.32); o.connect(lp).connect(g); wsend(a,g,.9,.3); o.start(t); o.stop(t+.35); }
     };
     // a ogni suono la sua vibrazione: un colpetto, un doppio, un'onda
@@ -6812,7 +6828,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
   const needInstall = (isIOS||isAndroid) && !isStandalone() && !store.get('plancia-install-seen',0) && !prefs.tutorialDone && !invPending;
   const afterSplash = () => { if(needInstall) openInstall(()=>{ if(!prefs.tutorialDone) openTour(true); }); else if(needTour && !prefs.tutorialDone) openTour(true); else if(azione==='nuovo') openAdd('proj'); else if(azione==='appunto') openAdd('note'); };
   if(!seen && !azione && settings.gate!==false){ splash.remove(); openGate(afterSplash); }
-  else if(seen || reduce || azione){ splash.remove(); setTimeout(afterSplash, 50); }
+  else if(seen || reduce || azione){ splash.remove(); startBoot(); setTimeout(afterSplash, 50); }
   else {
     $('#splash-badge').innerHTML=appIcon();
     $('#splash-word').innerHTML=[...appTitle()].map((ch,i)=>`<span style="--d:${i}">${ch===' '?'&nbsp;':esc(ch)}</span>`).join('');
@@ -6824,7 +6840,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
   }
 
   if(firstRun){ save(true); saveUi(); }
-  render(true); notifStatus(); checkDeadlines(); if(ui.tab==='board') freshBoard(); updateGate(); maybeNews(); maybeBrief();
+  render(true); notifStatus(); checkDeadlines(); if(ui.tab==='board' && !booting) freshBoard(); updateGate(); maybeNews(); maybeBrief();
   document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ render(); checkDeadlines(); } });
   setInterval(()=>{ checkDeadlines(); renderChrome(); }, 60*1000);
   window.addEventListener('storage', e=>{ if(e.key===KEY){ projects=store.get(KEY,{}); Object.keys(projects).forEach(k=>projects[k]=M.normalize(projects[k])); render(); } });
