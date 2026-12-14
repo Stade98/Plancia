@@ -263,6 +263,10 @@ Le cartelle condivise hanno un bordo colorato attorno a tutte le fasi, con la sc
 
 Disegno preparato in Subframe (pagina «Cartella condivisa» del progetto Plancia) e riportato nell'app. La cartella o la fase condivisa ha una sola linea di colore sottile, senza alone e senza sfondo. Sopra compare una scritta semplice con i nomi: «Condivisa con Tiziana Lala» per chi condivide, «Condivisa da …» per chi riceve. Sotto ogni voce: «Aggiunta da Tiziana Lala · data cambiata da te · 1 h fa». I nomi si ricavano dalla parte dell'indirizzo email prima della chiocciola. Anche il riquadro «Condivisi con me» sul Tabellone è più sobrio.
 
+## Cartella Google Drive (versione 58)
+
+- Nel menu di ogni voce, «Cartella Google Drive»: si incolla il link della cartella (solo indirizzi https://drive.google.com/) e accanto al titolo compare un tasto con l'icona di Drive che la apre. L'icona è quella dichiarata dal sito di Drive, ottenuta dal servizio di icone di Google; senza rete resta un'icona generica di cartella. Plancia non cambia i permessi della cartella: va condivisa da Drive.
+
 ## Tocchi più facili (versione 57)
 
 - La spunta e la freccia delle fasi rispondono in un'area di 44 punti, anche se il disegno resta piccolo.
