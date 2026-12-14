@@ -51,7 +51,7 @@
     else items = Array.isArray(p.items) ? p.items : (Array.isArray(p.phases) ? p.phases : []);
     const out = {
       title: String(p.title || 'Senza titolo'), category: String(p.category || ''), priority: toPrio(p.priority),
-      deadline: okDate(p.deadline) ? p.deadline : '', note: String(p.note || ''),
+      deadline: okDate(p.deadline) ? p.deadline : '', note: String(p.note || ''), drive: /^https:\/\/drive\.google\.com\/[^\s<>"']*$/i.test(String(p.drive || '')) ? String(p.drive).slice(0, 600) : '',
       icon: String(p.icon || ''), example: !!p.example, archived: !!p.archived, template: !!p.template, pinned: !!p.pinned, inbox: !!p.inbox,
       order: p.order || 0, createdAt: p.createdAt || base, updatedAt: base, mu: p.mu || base,
       deletedNodes: Object.assign({}, p.deletedNodes || {}),

@@ -2055,6 +2055,11 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
 .aer.on .aen{font-weight:600}
 .aer:disabled{opacity:.55}
 .aeclear{align-self:center;font-size:14.5px;color:var(--red);padding:8px 12px}
+/* v59: link di Drive nelle note come tasto */
+.pdrv{margin:10px 0 4px}
+.drvlink{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;margin:2px 0;border-radius:12px;background:var(--solid);box-shadow:0 0 0 1px var(--hair) inset;color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:500;vertical-align:middle;min-height:36px}
+.drvlink:hover{background:color-mix(in srgb,var(--ink) 6%,var(--solid))}
+.drvlink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* v58: tasto cartella Drive */
 .drvb{position:relative;flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;text-decoration:none}
 .drvb:before{content:"";position:absolute;inset:-6px}
@@ -2594,7 +2599,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
   const collapsed=new Set(ui.collapsed), doneOpen=new Set(ui.doneOpen);
   const settings = Object.assign({lead:1, notif:false, name:'', theme:'auto', focusMin:25, sound:true, foldGroups:true, haptics:true, night:true, season:true, gate:true}, store.get(SETKEY, {}));
   // conteggio leggero delle funzioni usate (inviato insieme alle statistiche d'uso, mai i contenuti)
-  const APPV='58';
+  const APPV='59';
   let usage={};
   const bump = k => { usage[k]=(usage[k]||0)+1; };
   const appTitle = () => (prefs.title||'').trim() || 'Plancia';
@@ -2653,7 +2658,9 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
       let u=m[1]; const trail=(u.match(/[.,;:!?)\]}]+$/)||[''])[0]; if(trail) u=u.slice(0,-trail.length);
       out+=esc(src.slice(last,m.index));
       const href=/^www\./i.test(u)?'https://'+u:u;
-      out+=`<a class="nlink" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a>`;
+      // un link a una cartella o a un file di Google Drive diventa un tasto con l'icona di Drive; in modifica torna il testo originale
+      if(/^https:\/\/drive\.google\.com\//i.test(href)) out+=`<a class="drvlink" data-u="${esc(u)}" href="${esc(href)}" target="_blank" rel="noopener noreferrer" contenteditable="false">${docIco('drive',href)}<span>${/\/folders\//.test(href)?'Apri la cartella Drive':'Apri in Google Drive'}</span></a>`;
+      else out+=`<a class="nlink" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a>`;
       last=m.index+u.length;
     }
     return out+esc(src.slice(last));
@@ -2774,7 +2781,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
     walk(p.items,(n,path,d,i)=>{ m[n.id]=JSON.stringify([n.title,n.status,n.deadline,n.time,n.start,n.endTime,n.allDay,n.priority,n.note,n.link,n.assignee+'|'+(n.ae||''),n.repeat,n.share||null,(n.imgs||[]).map(x=>x.id).join(','),(n.docs||[]).map(x=>x.u+'|'+x.t).join(','),path.length?path[path.length-1].id:'r',i,n.goal?1:0]); });
     return m;
   }
-  const metaSig = p => JSON.stringify([p.title,p.category,p.priority,p.deadline,p.note,p.archived,p.template,p.pinned,p.order,p.icon,p.share||null]);
+  const metaSig = p => JSON.stringify([p.title,p.category,p.priority,p.deadline,p.note,p.drive,p.archived,p.template,p.pinned,p.order,p.icon,p.share||null]);
   const fx={pop:new Set(), celebrate:null, added:new Set(), opened:new Set(), rise:new Set(), stamp:new Set(), docIn:new Set(), com:new Set()};
   function track(p, fn){
     const before=sigs(p), bm=metaSig(p), now=Date.now();
@@ -3563,6 +3570,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
           ${!isG && p.example ? '<span class="cap">Esempio</span>' : ''}
         </div>
         ${goalBanner(p)}
+        ${!isG && /^https:\/\/drive\.google\.com\//i.test(p.drive||'') ? `<div class="pdrv"><a class="drvlink" href="${esc(p.drive)}" target="_blank" rel="noopener noreferrer">${docIco('drive',p.drive)}<span>Cartella Google Drive</span></a></div>` : ''}
         ${!isG && (p.note || noteEdit.has('p:'+cur)) ? `<div class="nt" data-edit="p-note" data-ph="Scrivi una nota">${linkify(p.note)}</div>` : ''}
         ${last ? `<div class="lastlog">Ultima modifica: ${esc(String(last.who||'').replace(/@.*/,''))} ${esc(last.what||'')} · ${esc(agoText(last.t))}</div>` : ''}
       </div>
@@ -4093,6 +4101,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
     const c=ctx(el); if(!c.p || c.ro) return;
     if(el.dataset.edit.startsWith('n-') && !c.node) return;
     closeSwipe();
+    el.querySelectorAll('a[data-u]').forEach(a=>a.replaceWith(document.createTextNode(a.dataset.u)));
     el.dataset.orig=el.textContent;
     try{ el.contentEditable='plaintext-only'; }catch(err){}
     if(el.contentEditable!=='plaintext-only') el.contentEditable='true';
@@ -4276,7 +4285,8 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
         {label:'Ambito', icon:I.tag, fn:()=>catSheet(pid)},
         {label:'Icona', icon:projIcon(p)||I.star, fn:()=>iconSheet({pid})},
         {label:'Condividi', icon:I.users, fn:()=>shareChooser(pid)},
-        {label:p.note?'Modifica nota':'Nota', icon:I.note, fn:()=>{ if(cur!==pid) openProj(pid); noteEdit.add('p:'+pid); render(true); requestAnimationFrame(()=>{ const el=projEl.querySelector('[data-edit="p-note"]'); if(el) startEdit(el); }); }} ],
+        {label:p.note?'Modifica nota':'Nota', icon:I.note, fn:()=>{ if(cur!==pid) openProj(pid); noteEdit.add('p:'+pid); render(true); requestAnimationFrame(()=>{ const el=projEl.querySelector('[data-edit="p-note"]'); if(el) startEdit(el); }); }},
+        {label:p.drive?'Cartella Google Drive (collegata)':'Cartella Google Drive', icon:I.folder, fn:()=>{ if(cur!==pid) openProj(pid); driveSheet(pid, null); }} ],
       [ leafCount(p.items).t>1 ? {label:'Riordina le voci', icon:I.sort, fn:()=>{ if(cur!==pid) openProj(pid); reorder=pid; render(true); }} : null,
         {label:'Duplica', icon:I.copy, fn:()=>{ const id=uid(); projects[id]=M.normalize({title:p.title+' (copia)', category:p.category, note:p.note, items:cloneTree(p.items), order:maxOrder()+1, createdAt:Date.now()}); save(); Sound.play('add'); toast({kind:'done', head:'Duplicato', text:projects[id].title}); openProj(id); }},
         {label:'Salva come modello', icon:I.tpl, fn:()=>{ const id=uid(); projects[id]=M.normalize({title:p.title, category:p.category, note:p.note, items:cloneTree(p.items), template:true, createdAt:Date.now()}); save(); render(true); toast({kind:'done', head:'Modello salvato', text:p.title}); }},
@@ -5361,6 +5371,8 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
 
   /* --- novità: alla prima apertura dopo un aggiornamento, cosa è cambiato --- */
   const NOVITA = [
+    { v:'59', items:[
+      ['doc','Link di Drive come tasti','Un link a Google Drive scritto in una nota del progetto ora compare come tasto con l’icona di Drive; toccando la nota per modificarla torna il link completo. Anche il menu del progetto ha «Cartella Google Drive», che mette il tasto sotto il titolo.'] ] },
     { v:'58', items:[
       ['doc','Cartella Google Drive','Nel menu di ogni voce, «Cartella Google Drive» collega una cartella: accanto al titolo compare un tasto con l’icona di Drive che la apre con un tocco.'] ] },
     { v:'57', items:[
@@ -5550,10 +5562,11 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
   }
   // cartella Google Drive della voce: un tasto con l'icona di Drive accanto al titolo
   function driveSheet(key, nid){
-    const isG=key.startsWith('g:'), sid=sidFor(key, nid);
+    const isG=key.startsWith('g:'), sid=nid?sidFor(key, nid):(projects[key]&&projects[key].share&&projects[key].share.sid)||null;
     const canEdit = !isG || (guest[sid] && guest[sid].meta.perm==='edit');
     const ctxOf=()=>({guest:isG, sid:isG?sid:null, pid:isG?null:key});
-    const draw=()=>{ const p=getP(key), f=p&&findNode(p,nid); if(!f) return '<p class="hint">La voce non c’è più.</p>'; const cur=f.n.drive||'';
+    const tgt=()=>{ const p=getP(key); if(!p) return null; if(!nid) return {n:p}; return findNode(p,nid); };
+    const draw=()=>{ const f=tgt(); if(!f) return '<p class="hint">La voce non c’è più.</p>'; const cur=f.n.drive||'';
       return `<div class="shead"><span></span><h3>Cartella Google Drive</h3><button class="navb strong" type="button" data-close>Fine</button></div>
       <div class="dsh"><div class="dsc-t">${esc(f.n.title)}<small>Accanto al titolo compare un tasto con l’icona di Drive che apre la cartella</small></div>
       ${cur?`<div class="drow"><a class="dch big" href="${esc(cur)}" target="_blank" rel="noopener noreferrer">${docIco('drive',cur)}<span class="dtx"><b>Apri la cartella</b><small>Google Drive</small></span><span class="dgo" aria-hidden="true">${I.chev||'›'}</span></a>${canEdit?`<button type="button" class="dx" data-drvrm aria-label="Scollega la cartella">${I.x}</button>`:''}</div>`:''}
@@ -5564,7 +5577,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
         <p class="hint">In Drive apri la cartella, tocca «Condividi» e poi «Copia link», quindi incollalo qui.${sid?' Perché gli altri la vedano, condividila in Drive con le stesse persone di questa voce.':''}</p></div>`:''}
       </div>`; };
     const redraw=()=>{ const u=$('#dv-u'), keep=u&&u.value; sheetEl.innerHTML='<div class="grabber" data-grab></div>'+draw(); if(keep&&$('#dv-u')) $('#dv-u').value=keep; };
-    const set=v=>{ const p=getP(key), f=p&&findNode(p,nid); if(!f) return closeSheet(); doMutate(ctxOf(), ()=>{ f.n.drive=v; }, (v?'ha collegato':'ha scollegato')+' la cartella Drive di «'+f.n.title+'»'); setTimeout(redraw,30); };
+    const set=v=>{ const f=tgt(); if(!f) return closeSheet(); if(!nid){ mutate(key, p=>{ p.drive=v; }); setTimeout(redraw,30); return; } doMutate(ctxOf(), ()=>{ f.n.drive=v; }, (v?'ha collegato':'ha scollegato')+' la cartella Drive di «'+f.n.title+'»'); setTimeout(redraw,30); };
     const add=()=>{ let v=($('#dv-u').value||'').trim(); const m=v.match(/https?:\/\/[^\s<>"']+/i); if(m) v=m[0]; v=v.replace(/^http:\/\//i,'https://'); if(!/^https:\/\//i.test(v)) v='https://'+v;
       let ok=false; try{ ok=new URL(v).hostname==='drive.google.com'; }catch(e){}
       if(!ok){ toast({kind:'info', head:'Serve un link di Google Drive', text:'Deve iniziare con https://drive.google.com/'}); return; }
