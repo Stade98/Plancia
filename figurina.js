@@ -21,7 +21,7 @@
     {k:'legge',     cap:'Oggi si legge',            t:4,  ab:[20,150], af:[-25,-150], lb:[-6,0], lf:[8,0],
       prop:(j,c)=>`<g transform="translate(${j.hf.x-2} ${j.hf.y-10}) rotate(-12)"><rect x="-11" y="-2" width="22" height="15" rx="2" fill="#fff" stroke="${c[3]}" stroke-width="2"/><path d="M0 -2v15" stroke="${c[3]}" stroke-width="1.5"/><path d="M-8 3h5M-8 7h5M3 3h5M3 7h5" stroke="#c9ced6" stroke-width="1.2"/></g>`},
     {k:'scrive',    cap:'Oggi si scrive',           t:10, sit:1, ab:[110,40], af:[80,40], lb:[80,-80], lf:[92,-92],
-      prop:(j,c)=>`<rect x="66" y="74" width="40" height="4" rx="2" fill="${c[2]}"/><path d="M98 78v26M72 78v26" stroke="${c[2]}" stroke-width="3" stroke-linecap="round"/><rect x="76" y="58" width="24" height="16" rx="2" fill="${c[3]}"/><rect x="79" y="61" width="18" height="10" rx="1" fill="#fff" opacity=".9"/><path d="M40 74h18M44 74v30" stroke="${c[2]}" stroke-width="3" stroke-linecap="round"/>`},
+      prop:(j,c)=>`<rect x="66" y="74" width="40" height="4" rx="2" fill="${c[2]}"/><path d="M98 78v26M72 78v26" stroke="${c[2]}" stroke-width="3" stroke-linecap="round"/><rect x="76" y="58" width="24" height="16" rx="2" fill="${c[3]}"/><rect x="79" y="61" width="18" height="10" rx="1" fill="#fff" opacity=".9"/><path d="M48 80h22M51 80v24M67 80v24M50 80l-4 -20" stroke="${c[2]}" stroke-width="3" stroke-linecap="round"/>`},
     {k:'corre',     cap:'Oggi si corre',            t:18, ab:[-60,70], af:[70,100], lb:[-45,60], lf:[50,-40],
       prop:(j,c)=>`<path d="M18 60h12M14 70h14M20 80h10" stroke="${c[3]}" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>`},
     {k:'bici',      cap:'Oggi in bicicletta',       t:28, sit:1, hy:-6, ab:[110,50], af:[115,40], lb:[100,-40], lf:[60,-10],
@@ -35,7 +35,7 @@
     {k:'yoga',      cap:'Oggi un po’ di yoga',      t:0,  ab:[-160,-10], af:[160,10], lb:[-4,0], lf:[60,-140],
       prop:(j,c)=>`<rect x="30" y="103" width="60" height="3" rx="1.5" fill="${c[3]}" opacity=".7"/>`},
     {k:'chitarra',  cap:'Oggi si suona',            t:0,  sit:1, ab:[60,90], af:[40,100], lb:[80,-80], lf:[92,-92],
-      prop:(j,c)=>`<g transform="translate(64 74) rotate(-28)"><ellipse cx="0" cy="6" rx="9" ry="8" fill="${c[3]}"/><ellipse cx="0" cy="-4" rx="7" ry="6" fill="${c[3]}"/><circle cx="0" cy="2" r="2.5" fill="${c[2]}"/><rect x="-1.5" y="-30" width="3" height="26" fill="${c[2]}"/></g><path d="M40 78h22M44 78v26M58 78v26" stroke="${c[2]}" stroke-width="3" stroke-linecap="round"/>`},
+      prop:(j,c)=>`<g transform="translate(64 74) rotate(-28)"><ellipse cx="0" cy="6" rx="9" ry="8" fill="${c[3]}"/><ellipse cx="0" cy="-4" rx="7" ry="6" fill="${c[3]}"/><circle cx="0" cy="2" r="2.5" fill="${c[2]}"/><rect x="-1.5" y="-30" width="3" height="26" fill="${c[2]}"/></g><path d="M48 80h22M51 80v24M67 80v24" stroke="${c[2]}" stroke-width="3" stroke-linecap="round"/>`},
     {k:'dipinge',   cap:'Oggi si dipinge',          t:2,  ab:[20,10], af:[120,40], lb:[-6,0], lf:[8,0],
       prop:(j,c)=>`<path d="M86 104l8 -44M106 104l-8 -44" stroke="${c[2]}" stroke-width="2.5" stroke-linecap="round"/><rect x="82" y="52" width="28" height="26" rx="1" fill="#fff" stroke="${c[2]}" stroke-width="2"/><circle cx="92" cy="62" r="5" fill="${c[3]}"/><path d="M86 74q8 -8 20 -4" stroke="${c[1]}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M${j.hf.x} ${j.hf.y}l8 -6" stroke="#8a5a2b" stroke-width="2" stroke-linecap="round"/>`},
     {k:'spesa',     cap:'Oggi si fa la spesa',      t:4,  ab:[-20,10], af:[12,0], lb:[-14,10], lf:[16,-10],
@@ -49,7 +49,7 @@
     {k:'pesi',      cap:'Oggi palestra',            t:0,  ab:[-120,-130], af:[120,130], lb:[-12,0], lf:[12,0],
       prop:(j,c)=>`<path d="M${j.hb.x-4} ${j.hb.y}H${j.hf.x+4}" stroke="${c[2]}" stroke-width="3" stroke-linecap="round"/><rect x="${j.hb.x-12}" y="${j.hb.y-8}" width="6" height="16" rx="2" fill="${c[2]}"/><rect x="${j.hf.x+6}" y="${j.hf.y-8}" width="6" height="16" rx="2" fill="${c[2]}"/>`},
     {k:'studia',    cap:'Oggi si studia',           t:14, sit:1, ab:[100,60], af:[130,100], lb:[80,-80], lf:[92,-92],
-      prop:(j,c)=>`<rect x="66" y="76" width="40" height="4" rx="2" fill="${c[2]}"/><path d="M100 80v24M72 80v24" stroke="${c[2]}" stroke-width="3" stroke-linecap="round"/><rect x="84" y="70" width="18" height="6" rx="1" fill="${c[3]}"/><rect x="86" y="64" width="16" height="6" rx="1" fill="${c[1]}"/><rect x="85" y="58" width="15" height="6" rx="1" fill="#e45b6c"/><path d="M40 76h18M44 76v28" stroke="${c[2]}" stroke-width="3" stroke-linecap="round"/>`},
+      prop:(j,c)=>`<rect x="66" y="76" width="40" height="4" rx="2" fill="${c[2]}"/><path d="M100 80v24M72 80v24" stroke="${c[2]}" stroke-width="3" stroke-linecap="round"/><rect x="84" y="70" width="18" height="6" rx="1" fill="${c[3]}"/><rect x="86" y="64" width="16" height="6" rx="1" fill="${c[1]}"/><rect x="85" y="58" width="15" height="6" rx="1" fill="#e45b6c"/><path d="M48 80h22M51 80v24M67 80v24M50 80l-4 -20" stroke="${c[2]}" stroke-width="3" stroke-linecap="round"/>`},
     {k:'telefona',  cap:'Oggi una bella telefonata', t:0, ab:[10,0], af:[30,175], lb:[-4,0], lf:[30,-30],
       prop:(j,c)=>`<rect x="${j.hf.x-2}" y="${j.hf.y-8}" width="5" height="10" rx="1.5" fill="${c[2]}"/><path d="M78 30q4 4 0 8M82 27q7 7 0 14" stroke="${c[3]}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`},
     {k:'cura',      cap:'Oggi ci si prende cura',   t:12, ab:[60,40], af:[80,60], lb:[-6,0], lf:[8,0],
@@ -68,6 +68,16 @@
       prop:(j,c)=>`<g transform="translate(78 54) rotate(-30)"><rect x="0" y="-4" width="24" height="8" rx="2" fill="${c[2]}"/><rect x="22" y="-5" width="5" height="10" rx="1" fill="${c[3]}"/></g><path d="M82 60l-6 44M82 60l6 44M82 60v44" stroke="${c[2]}" stroke-width="2"/><g fill="${c[3]}"><circle cx="104" cy="20" r="1.6"/><circle cx="96" cy="12" r="1.2"/><circle cx="110" cy="32" r="1.2"/></g>`}
   ];
 
+  const shade=(hex,k)=>{ const n=parseInt(hex.slice(1),16); const f=v=>Math.max(0,Math.min(255,Math.round(v*(1-k)))); return '#'+[n>>16,(n>>8)&255,n&255].map(f).map(v=>v.toString(16).padStart(2,'0')).join(''); };
+  // capelli: corti, lunghi, raccolti, ricci, cappellino
+  function hairOf(st, h, col, acc){
+    const x=h.x, y=h.y;
+    if(st===1) return `<path d="M${x-8.5} ${y+7}Q${x-10} ${y-9} ${x} ${y-9}Q${x+10} ${y-9} ${x+8.5} ${y+7}Q${x+6} ${y+1} ${x+6} ${y-3}Q${x} ${y-6} ${x-6} ${y-3}Q${x-6} ${y+1} ${x-8.5} ${y+7}z" fill="${col}"/>`;
+    if(st===2) return `<path d="M${x-8} ${y-1}a8 8 0 0 1 16 0q-8 -4.5 -16 0z" fill="${col}"/><circle cx="${x-3}" cy="${y-9.5}" r="3.6" fill="${col}"/>`;
+    if(st===3) return `<g fill="${col}"><circle cx="${x-6}" cy="${y-4}" r="3.6"/><circle cx="${x-2}" cy="${y-7.5}" r="3.8"/><circle cx="${x+3}" cy="${y-7.5}" r="3.8"/><circle cx="${x+6.5}" cy="${y-3.5}" r="3.4"/></g>`;
+    if(st===4) return `<path d="M${x-8.5} ${y-1}a8.5 8.5 0 0 1 17 0z" fill="${acc}"/><path d="M${x+6} ${y-1.5}h7" stroke="${acc}" stroke-width="2.6" stroke-linecap="round"/>`;
+    return `<path d="M${x-8} ${y-1}a8 8 0 0 1 16 0q-8 -4.5 -16 0z" fill="${col}"/>`;
+  }
   function doy(d){ const s=new Date(d.getFullYear(),0,1); return Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-s)/864e5); }
   function season(m){ return m<2||m===11?'inverno':m<5?'primavera':m<8?'estate':'autunno'; }
 
@@ -87,7 +97,8 @@
     const j={hip,nk,head,sh,eb,hb,ef,hf,kb,fb,kf,ff};
     const L=(a,b,w,col)=>`<path d="M${a.x.toFixed(1)} ${a.y.toFixed(1)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
     const L3=(a,b,c2,w,col)=>`<path d="M${a.x.toFixed(1)} ${a.y.toFixed(1)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}L${c2.x.toFixed(1)} ${c2.y.toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
-    const dark=c=>c; // colori già scuri per i pantaloni
+    // scarpa: un ovale scuro orientato come il piede, che punta in avanti
+    const shoe=(f,k)=>{ const dir = (f.x>=k.x-1)?1:-1; return `<ellipse cx="${(f.x+dir*2.5).toFixed(1)}" cy="${(f.y+1).toFixed(1)}" rx="5.2" ry="3" fill="#24272c"/>`; };
     // accessorio di stagione
     let acc='';
     if(sea==='inverno') acc=`<path d="M${(nk.x-6).toFixed(1)} ${(nk.y+1).toFixed(1)}h12" stroke="#e45b6c" stroke-width="4" stroke-linecap="round"/><path d="M${(nk.x+3).toFixed(1)} ${(nk.y+1).toFixed(1)}l2 8" stroke="#e45b6c" stroke-width="3" stroke-linecap="round"/>`;
@@ -100,16 +111,17 @@
       <circle cx="60" cy="62" r="54" fill="${pal[0]}"/>${sky}
       <ellipse cx="60" cy="105" rx="30" ry="3.5" fill="#000" opacity=".07"/><g transform="translate(60 104) scale(1.12) translate(-60 -104)">
       ${act.prop && act.k!=='legge' && act.k!=='caffe' && act.k!=='telefona' && act.k!=='foto' && act.k!=='spesa' && act.k!=='pesi' ? act.prop(j,pal) : ''}
-      ${L3(sh,eb,hb,6.5,pal[1])}${L(hb,hb,6.5,skin)}
-      ${L3(hip,kb,fb,8.5,pal[2])}${L(fb,P(fb.x+4,fb.y),5,'#1f2329')}
+      <g class="fg">
+      ${L3(sh,eb,hb,6.5,shade(pal[1],.22))}<circle cx="${hb.x.toFixed(1)}" cy="${hb.y.toFixed(1)}" r="3.3" fill="${shade(skin,.12)}"/>
+      ${L3(hip,kb,fb,8.5,shade(pal[2],.25))}${shoe(fb,kb)}
       ${L(hip,nk,14,pal[1])}
-      ${L3(hip,kf,ff,8.5,pal[2])}${L(ff,P(ff.x+4,ff.y),5,'#1f2329')}
+      ${L3(hip,kf,ff,8.5,pal[2])}${shoe(ff,kf)}
       ${acc}
       <circle cx="${head.x.toFixed(1)}" cy="${head.y.toFixed(1)}" r="8" fill="${skin}"/>
-      <path d="M${(head.x-8).toFixed(1)} ${(head.y-1).toFixed(1)}a8 8 0 0 1 16 0q-8 -4 -16 0z" fill="${hair}"/>
-      ${L3(sh,ef,hf,6.5,pal[1])}${L(hf,hf,6.5,skin)}
+      ${hairOf((i*5+Math.floor(i/A.length))%5, P(+head.x.toFixed(1),+head.y.toFixed(1)), hair, pal[3])}
+      ${L3(sh,ef,hf,6.5,pal[1])}<circle cx="${hf.x.toFixed(1)}" cy="${hf.y.toFixed(1)}" r="3.3" fill="${skin}"/>
       ${act.prop && (act.k==='legge'||act.k==='caffe'||act.k==='telefona'||act.k==='foto'||act.k==='spesa'||act.k==='pesi') ? act.prop(j,pal) : ''}
-    </g></svg>`;
+    </g></g></svg>`;
     return {svg, cap:act.cap, k:act.k};
   }
   function today(d){ d=d||new Date(); const i=doy(d)%365; return Object.assign(draw(i,{month:d.getMonth()}),{i}); }

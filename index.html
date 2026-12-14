@@ -87,10 +87,13 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .large small{display:block;font-size:13px;color:var(--sec);font-weight:600;margin-bottom:2px;text-transform:capitalize;letter-spacing:.01em}
 .large h1{margin:0;font-size:34px;font-weight:700;letter-spacing:-.025em;line-height:1.08}
 /* v63: la figurina del giorno */
-.dayfig{position:relative;flex:none;width:64px;height:64px;margin:0 0 -6px auto;border-radius:50%;padding:0;-webkit-tap-highlight-color:transparent}
+.dayfig{position:relative;flex:none;width:74px;height:74px;margin:0 0 -6px auto;border-radius:50%;padding:0;-webkit-tap-highlight-color:transparent}
 .dayfig svg{width:100%;height:100%;display:block;transform-origin:50% 90%}
 .dayfig:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media (min-width:900px){.dayfig{width:92px;height:92px;margin-bottom:-10px}}
+.dayfig .fg{transform-origin:60px 104px;animation:figIdle 4.5s ease-in-out infinite}
+@keyframes figIdle{0%,100%{transform:none}50%{transform:scaleY(1.015) translateY(-.4px)}}
+@media (prefers-reduced-motion:reduce){.dayfig .fg{animation:none}}
 .dayfig.hop svg{animation:figHop .7s cubic-bezier(.3,1.3,.5,1)}
 @keyframes figHop{0%{transform:none}25%{transform:scale(1.06,.9)}55%{transform:translateY(-10px) scale(.96,1.06)}80%{transform:translateY(0) scale(1.04,.96)}100%{transform:none}}
 .figcap{position:absolute;right:0;top:calc(100% + 8px);z-index:5;white-space:nowrap;padding:7px 12px;border-radius:12px;background:var(--solid);box-shadow:0 0 0 1px var(--hair) inset,0 8px 22px -10px rgba(0,0,0,.3);font-size:13.5px;font-weight:500;color:var(--ink);pointer-events:none;animation:capIn .4s cubic-bezier(.16,1,.3,1) both}
@@ -2631,7 +2634,7 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
   const collapsed=new Set(ui.collapsed), doneOpen=new Set(ui.doneOpen);
   const settings = Object.assign({lead:1, notif:false, name:'', theme:'auto', focusMin:25, sound:true, foldGroups:true, haptics:true, night:true, season:true, gate:true}, store.get(SETKEY, {}));
   // conteggio leggero delle funzioni usate (inviato insieme alle statistiche d'uso, mai i contenuti)
-  const APPV='63';
+  const APPV='64';
   let usage={};
   const bump = k => { usage[k]=(usage[k]||0)+1; };
   const appTitle = () => (prefs.title||'').trim() || 'Plancia';
@@ -5426,6 +5429,8 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
 
   /* --- novità: alla prima apertura dopo un aggiornamento, cosa è cambiato --- */
   const NOVITA = [
+    { v:'64', items:[
+      ['spark','Figurina più curata','L’omino ha mani, scarpe, cinque acconciature diverse, un po’ di profondità e respira piano quando è fermo; i seduti hanno la sedia al posto giusto.'] ] },
     { v:'63', items:[
       ['spark','La figurina del giorno','In cima al Tabellone c’è un omino che ogni giorno dell’anno fa una cosa diversa. Toccalo: fa un saltello e ti dice cosa sta facendo.'],
       ['shield','Funzionamento senza rete ripristinato','Un errore nelle ultime versioni aveva svuotato il file che conserva l’app per l’uso senza connessione: ora è di nuovo al suo posto.'] ] },

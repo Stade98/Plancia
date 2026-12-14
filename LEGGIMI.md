@@ -263,6 +263,10 @@ Le cartelle condivise hanno un bordo colorato attorno a tutte le fasi, con la sc
 
 Disegno preparato in Subframe (pagina «Cartella condivisa» del progetto Plancia) e riportato nell'app. La cartella o la fase condivisa ha una sola linea di colore sottile, senza alone e senza sfondo. Sopra compare una scritta semplice con i nomi: «Condivisa con Tiziana Lala» per chi condivide, «Condivisa da …» per chi riceve. Sotto ogni voce: «Aggiunta da Tiziana Lala · data cambiata da te · 1 h fa». I nomi si ricavano dalla parte dell'indirizzo email prima della chiocciola. Anche il riquadro «Condivisi con me» sul Tabellone è più sobrio.
 
+## Figurina più curata (versione 64)
+
+- Arto dietro più scuro per dare profondità, mani tonde, scarpe orientate, cinque acconciature (corti, lunghi, raccolti, ricci, cappellino), sedie sotto il bacino nelle pose sedute, respiro leggero a riposo (disattivato con «Riduci movimento»).
+
 ## La figurina del giorno (versione 63)
 
 - Nuovo file figurina.js: un omino disegnato in SVG, 24 attività per 16 tavolozze, più un dettaglio di stagione. Ogni giorno dell'anno ha la sua combinazione, sempre la stessa per quella data. Compare in cima al Tabellone; toccandola fa un saltello con tre note calde e mostra la frase del giorno.
