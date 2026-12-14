@@ -2056,7 +2056,18 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
 .aer:disabled{opacity:.55}
 .aeclear{align-self:center;font-size:14.5px;color:var(--red);padding:8px 12px}
 /* v59: link di Drive nelle note come tasto */
-.pdrv{margin:10px 0 4px}
+.pdrv{margin:14px 0 6px}
+.drvbig{display:flex;align-items:center;gap:14px;width:100%;max-width:460px;padding:12px 16px 12px 12px;border-radius:18px;background:var(--solid);box-shadow:0 0 0 1px var(--hair) inset,0 6px 18px -12px rgba(0,0,0,.25);color:var(--ink);text-decoration:none;min-height:68px;transition:transform .25s var(--spring),box-shadow .2s}
+.drvbig:hover{box-shadow:0 0 0 1px var(--hair) inset,0 10px 24px -12px rgba(0,0,0,.3)}
+.drvbig:active{transform:scale(.97)}
+.drvbig:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.drvbig .dci{width:44px;height:44px;border-radius:12px}
+.drvbig .dci svg{width:24px;height:24px}
+.drvbig .dfav{inset:6px;width:calc(100% - 12px);height:calc(100% - 12px)}
+.drvbig .dtx b{font-size:16.5px;font-weight:600;max-width:none}
+.drvbig .dtx small{font-size:13px;color:var(--ter)}
+.drvbig .dgo{margin-left:auto;color:var(--ter);display:grid}
+.drvbig .dgo svg{width:16px;height:16px}
 .drvlink{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;margin:2px 0;border-radius:12px;background:var(--solid);box-shadow:0 0 0 1px var(--hair) inset;color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:500;vertical-align:middle;min-height:36px}
 .drvlink:hover{background:color-mix(in srgb,var(--ink) 6%,var(--solid))}
 .drvlink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -2599,7 +2610,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
   const collapsed=new Set(ui.collapsed), doneOpen=new Set(ui.doneOpen);
   const settings = Object.assign({lead:1, notif:false, name:'', theme:'auto', focusMin:25, sound:true, foldGroups:true, haptics:true, night:true, season:true, gate:true}, store.get(SETKEY, {}));
   // conteggio leggero delle funzioni usate (inviato insieme alle statistiche d'uso, mai i contenuti)
-  const APPV='59';
+  const APPV='60';
   let usage={};
   const bump = k => { usage[k]=(usage[k]||0)+1; };
   const appTitle = () => (prefs.title||'').trim() || 'Plancia';
@@ -2875,6 +2886,8 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
     else { deferred=false; renderProj(); }
     Object.entries(drafts).forEach(([id,v])=>{ const el=document.getElementById(id); if(el && !el.value) el.value=v; });
     animateBars(); sharedWatch();
+    // v60: se arrivano dati mentre il Tabellone sta entrando, i nuovi elementi riprendono l'animazione dal punto in cui era, invece di ripartire da capo
+    { const v=$('#v-board'); if(v && v.classList.contains('fresh') && freshBoard.t0!=null){ const left=(freshBoard.d||0)-(performance.now()-freshBoard.t0); v.style.setProperty('--d0', Math.round(left)+'ms'); const sd=$('#side'); if(sd && sd.classList.contains('pop')) sd.style.setProperty('--d0', Math.round(left)+'ms'); } }
     runFx();
     fx.pop.clear(); fx.celebrate=null; fx.added.clear(); fx.opened.clear(); fx.rise.clear(); fx.stamp.clear(); fx.docIn.clear(); fx.com.clear();
     hydrateImgs();
@@ -3265,7 +3278,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
   const AREA_FIX={'università':0,'congressi':1,'politica sanitaria':2,'lavoro':3,'tutor università':4};
   function areaColor(c){ const k=String(c||'').trim().toLowerCase(); if(!k || k==='senza ambito') return 'var(--ter)'; if(k in AREA_FIX) return AREA_PAL[AREA_FIX[k]]; let h=0; for(const ch of k) h=(h*31+ch.codePointAt(0))>>>0; return AREA_PAL[h%AREA_PAL.length]; }
   // all'apertura del Tabellone gli elementi entrano con un rimbalzo, poi restano fermi durante le modifiche
-  function freshBoard(){ const v=$('#v-board'); if(!v || reduce) return; const d=intro?2100:0; v.style.setProperty('--d0', d+'ms'); v.classList.remove('fresh'); void v.offsetWidth; v.classList.add('fresh'); clearTimeout(freshBoard.t); freshBoard.t=setTimeout(()=>v.classList.remove('fresh'), d+3200);
+  function freshBoard(){ const v=$('#v-board'); if(!v || reduce) return; const d=intro?2100:0; freshBoard.t0=performance.now(); freshBoard.d=d; v.style.setProperty('--d0', d+'ms'); v.classList.remove('fresh'); void v.offsetWidth; v.classList.add('fresh'); clearTimeout(freshBoard.t); freshBoard.t=setTimeout(()=>v.classList.remove('fresh'), d+3200);
     const sd=$('#side'); if(sd){ sd.querySelectorAll('#side-cats .nv').forEach((b,i)=>b.style.setProperty('--k',i)); sd.style.setProperty('--d0', d+'ms'); sd.classList.remove('pop'); void sd.offsetWidth; sd.classList.add('pop'); setTimeout(()=>sd.classList.remove('pop'), d+1600); } }
   // condivisi con me: un riquadro a parte, in cima al Tabellone, con un bordo di colore diverso
   function renderShared(gs){
@@ -3570,7 +3583,7 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
           ${!isG && p.example ? '<span class="cap">Esempio</span>' : ''}
         </div>
         ${goalBanner(p)}
-        ${!isG && /^https:\/\/drive\.google\.com\//i.test(p.drive||'') ? `<div class="pdrv"><a class="drvlink" href="${esc(p.drive)}" target="_blank" rel="noopener noreferrer">${docIco('drive',p.drive)}<span>Cartella Google Drive</span></a></div>` : ''}
+        ${!isG && /^https:\/\/drive\.google\.com\//i.test(p.drive||'') ? `<div class="pdrv"><a class="drvbig" href="${esc(p.drive)}" target="_blank" rel="noopener noreferrer">${docIco('drive',p.drive)}<span class="dtx"><b>Apri su Google Drive</b><small>Cartella del progetto</small></span><span class="dgo" aria-hidden="true">${I.chev||'›'}</span></a></div>` : ''}
         ${!isG && (p.note || noteEdit.has('p:'+cur)) ? `<div class="nt" data-edit="p-note" data-ph="Scrivi una nota">${linkify(p.note)}</div>` : ''}
         ${last ? `<div class="lastlog">Ultima modifica: ${esc(String(last.who||'').replace(/@.*/,''))} ${esc(last.what||'')} · ${esc(agoText(last.t))}</div>` : ''}
       </div>
@@ -5371,6 +5384,9 @@ input,textarea,[contenteditable]{caret-color:var(--accent)}
 
   /* --- novità: alla prima apertura dopo un aggiornamento, cosa è cambiato --- */
   const NOVITA = [
+    { v:'60', items:[
+      ['spark','Apertura più fluida','Quando i dati arrivano dalla sincronizzazione mentre il Tabellone sta comparendo, l’animazione continua invece di ripartire da capo.'],
+      ['doc','Tasto grande di Drive','La cartella Google Drive del progetto ha ora un tasto grande sotto il titolo.'] ] },
     { v:'59', items:[
       ['doc','Link di Drive come tasti','Un link a Google Drive scritto in una nota del progetto ora compare come tasto con l’icona di Drive; toccando la nota per modificarla torna il link completo. Anche il menu del progetto ha «Cartella Google Drive», che mette il tasto sotto il titolo.'] ] },
     { v:'58', items:[

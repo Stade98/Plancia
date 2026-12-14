@@ -263,6 +263,11 @@ Le cartelle condivise hanno un bordo colorato attorno a tutte le fasi, con la sc
 
 Disegno preparato in Subframe (pagina «Cartella condivisa» del progetto Plancia) e riportato nell'app. La cartella o la fase condivisa ha una sola linea di colore sottile, senza alone e senza sfondo. Sopra compare una scritta semplice con i nomi: «Condivisa con Tiziana Lala» per chi condivide, «Condivisa da …» per chi riceve. Sotto ogni voce: «Aggiunta da Tiziana Lala · data cambiata da te · 1 h fa». I nomi si ricavano dalla parte dell'indirizzo email prima della chiocciola. Anche il riquadro «Condivisi con me» sul Tabellone è più sobrio.
 
+## Apertura fluida e tasto Drive grande (versione 60)
+
+- All'apertura più aggiornamenti di sincronizzazione arrivano mentre il Tabellone entra; prima ogni nuovo disegno faceva ripartire le animazioni di ingresso (l'effetto «si blocca e riparte»). Ora il ritardo delle animazioni viene ricalcolato a ogni disegno, così riprendono dal punto in cui erano.
+- Il tasto della cartella Drive del progetto è più grande: icona di 44 punti, titolo «Apri su Google Drive».
+
 ## Link di Drive come tasti (versione 59)
 
 - Nelle note (del progetto e delle voci) e nei titoli, un indirizzo https://drive.google.com/ compare come tasto «Apri la cartella Drive» o «Apri in Google Drive» con l'icona di Drive. In modifica il tasto torna al link scritto, quindi il testo salvato non cambia.
