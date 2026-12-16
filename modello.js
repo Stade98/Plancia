@@ -10,6 +10,9 @@
   const RIPETI = ['', 'daily', 'weekly', 'monthly', 'yearly'];
   const toPrio = v => (+v === 1 || +v === 2) ? 1 : 0;
   const ROOT = '__root';
+  // identificativi sicuri: solo lettere, cifre e pochi segni. La trasformazione è sempre uguale,
+  // così una voce mantiene lo stesso identificativo su ogni dispositivo; nient'altro può entrare nella pagina.
+  const safeId = v => { const t = String(v == null ? '' : v).replace(/[^A-Za-z0-9_.:-]/g, '_').slice(0, 64); return t && !['.', '..', '__proto__', 'constructor', 'prototype'].includes(t) ? t : ''; };
   // una data è valida se è completa e con un anno plausibile
   const okDate = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && +v.slice(0, 4) >= 1900 && +v.slice(0, 4) <= 2200;
 
@@ -17,15 +20,15 @@
     let status = n.done ? 'done' : (STATI.includes(n.status) ? n.status : 'todo');
     const kids = Array.isArray(n.children) ? n.children : (Array.isArray(n.tasks) ? n.tasks : []);
     const out = {
-      id: n.id || uid(), title: String(n.title || ''), status, done: status === 'done',
+      id: safeId(n.id) || uid(), title: String(n.title || ''), status, done: status === 'done',
       deadline: okDate(n.deadline) ? n.deadline : '', time: !n.allDay && /^\d{2}:\d{2}$/.test(n.time || '') ? n.time : '',
       start: okDate(n.start) && okDate(n.deadline) && n.start < n.deadline ? n.start : '',
       endTime: !n.allDay && /^\d{2}:\d{2}$/.test(n.endTime || '') ? n.endTime : '',
       allDay: !!n.allDay && okDate(n.deadline),
       priority: toPrio(n.priority), note: String(n.note || ''), link: String(n.link || ''),
-      imgs: Array.isArray(n.imgs) ? n.imgs.filter(x => x && typeof x.id === 'string').slice(0, 12).map(x => ({ id: String(x.id), w: +x.w || 0, h: +x.h || 0, t: +x.t || 0 })) : [],
+      imgs: Array.isArray(n.imgs) ? n.imgs.filter(x => x && typeof x.id === 'string' && safeId(x.id)).slice(0, 12).map(x => ({ id: safeId(x.id), w: +x.w || 0, h: +x.h || 0, t: +x.t || 0 })) : [],
       // documenti esterni modificabili in più persone (Google, Microsoft 365, Notion…): solo indirizzi https
-      docs: Array.isArray(n.docs) ? n.docs.filter(x => x && /^https:\/\/[^\s<>"']+$/i.test(String(x.u || ''))).slice(0, 12).map(x => ({ id: String(x.id || uid()).slice(0, 40), u: String(x.u).slice(0, 800), t: String(x.t || '').slice(0, 80), by: String(x.by || '').slice(0, 120) })) : [],
+      docs: Array.isArray(n.docs) ? n.docs.filter(x => x && /^https:\/\/[^\s<>"']+$/i.test(String(x.u || ''))).slice(0, 12).map(x => ({ id: (safeId(x.id) || uid()).slice(0, 40), u: String(x.u).slice(0, 800), t: String(x.t || '').slice(0, 80), by: String(x.by || '').slice(0, 120) })) : [],
       // cartella Google Drive della voce: solo indirizzi https di drive.google.com
       drive: /^https:\/\/drive\.google\.com\/[^\s<>"']*$/i.test(String(n.drive || '')) ? String(n.drive).slice(0, 600) : '',
       assignee: String(n.assignee || ''), repeat: RIPETI.includes(n.repeat) ? n.repeat : '',
@@ -97,14 +100,20 @@
 
   // unione di due elenchi piatti: per ogni voce vince la modifica più recente
   function mergeFlat(a, b, delA = {}, delB = {}) {
-    const del = Object.assign({}, delA);
-    Object.entries(delB || {}).forEach(([k, t]) => { if (!del[k] || t > del[k]) del[k] = t; });
-    const m = {};
+    // ciò che arriva da un altro dispositivo o da un'altra persona passa sempre dagli identificativi sicuri
+    const pulisci = l => (Array.isArray(l) ? l : []).filter(r => r && safeId(r.id)).map(r => {
+      const id = safeId(r.id), parent = r.parent == null ? r.parent : (safeId(r.parent) || ROOT);
+      return (id === r.id && parent === r.parent) ? r : Object.assign({}, r, { id, parent });
+    });
+    a = pulisci(a); b = pulisci(b);
+    const del = Object.create(null);
+    [delA, delB].forEach(d => Object.entries(d || {}).forEach(([k, t]) => { k = safeId(k); if (k && typeof t === 'number' && (!del[k] || t > del[k])) del[k] = t; }));
+    const m = Object.create(null);
     [...a, ...b].forEach(r => { const cur = m[r.id]; if (!cur || (r.u || 0) > (cur.u || 0)) m[r.id] = r; });
     const list = Object.values(m).filter(r => !(del[r.id] && del[r.id] >= (r.u || 0)));
     // eliminazioni ormai superate da una modifica successiva: si possono dimenticare
     Object.keys(del).forEach(k => { if (m[k] && (m[k].u || 0) > del[k]) delete del[k]; });
-    return { list, del };
+    return { list, del: Object.assign({}, del) };
   }
 
   function toRecord(p) {
@@ -174,7 +183,7 @@
   // toglie i valori non accettati da Firebase (undefined) prima dell'invio
   const clean = v => JSON.parse(JSON.stringify(v));
 
-  const api = { okDate, uid, ROOT, normalize, normalizeNode, flatten, unflatten, mergeFlat, mergeProject, mergeState, toRecord, fromRecord, statusOf, canon, same, clean };
+  const api = { okDate, safeId, uid, ROOT, normalize, normalizeNode, flatten, unflatten, mergeFlat, mergeProject, mergeState, toRecord, fromRecord, statusOf, canon, same, clean };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PlanciaModel = api;
 })(typeof window !== 'undefined' ? window : globalThis);

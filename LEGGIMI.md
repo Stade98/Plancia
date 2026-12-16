@@ -263,6 +263,14 @@ Le cartelle condivise hanno un bordo colorato attorno a tutte le fasi, con la sc
 
 Disegno preparato in Subframe (pagina «Cartella condivisa» del progetto Plancia) e riportato nell'app. La cartella o la fase condivisa ha una sola linea di colore sottile, senza alone e senza sfondo. Sopra compare una scritta semplice con i nomi: «Condivisa con Tiziana Lala» per chi condivide, «Condivisa da …» per chi riceve. Sotto ogni voce: «Aggiunta da Tiziana Lala · data cambiata da te · 1 h fa». I nomi si ricavano dalla parte dell'indirizzo email prima della chiocciola. Anche il riquadro «Condivisi con me» sul Tabellone è più sobrio.
 
+## Sicurezza (versione 65)
+
+- Le voci che arrivano dalle cartelle condivise passano da un controllo: i loro identificativi possono contenere solo lettere, cifre e pochi segni, e ogni valore inserito negli attributi della pagina viene protetto. Così chi può modificare una cartella condivisa non può far eseguire codice nel browser degli altri membri.
+- Il link di una voce si apre solo se inizia con http:// o https://.
+- Condividere e mandare inviti richiede l'email confermata, sia nell'app sia nello script degli inviti (script-inviti.gs). Lo script ha anche un tetto complessivo di inviti al giorno (MAX_TOTALE) e non rimanda più al browser i dettagli degli errori interni.
+- Regole di Firestore (regole-firestore.txt): l'amministratore deve avere l'email confermata; leggere i propri inviti e impostare nome e foto del profilo richiede l'email confermata oppure l'apertura del link personale di un invito (nuova raccolta «confermati»); il campo «da» degli inviti può contenere solo l'indirizzo confermato di chi invita. Dopo ogni modifica di questo file le regole vanno incollate e pubblicate nella console di Firebase; dopo ogni modifica di script-inviti.gs va pubblicata una nuova versione dello script.
+- Tolti dal repository i file non più usati (vecchie copie di index, modello e sw, aggiornamento.zip e alcune immagini di prova), che GitHub Pages continuava a pubblicare.
+
 ## Figurina più curata (versione 64)
 
 - Arto dietro più scuro per dare profondità, mani tonde, scarpe orientate, cinque acconciature (corti, lunghi, raccolti, ricci, cappellino), sedie sotto il bacino nelle pose sedute, respiro leggero a riposo (disattivato con «Riduci movimento»).

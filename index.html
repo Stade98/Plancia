@@ -2505,7 +2505,7 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
   };
   const uid = M.uid;
   const isoOf = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fold = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const desk = () => matchMedia('(min-width:960px)').matches;
@@ -2634,7 +2634,7 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
   const collapsed=new Set(ui.collapsed), doneOpen=new Set(ui.doneOpen);
   const settings = Object.assign({lead:1, notif:false, name:'', theme:'auto', focusMin:25, sound:true, foldGroups:true, haptics:true, night:true, season:true, gate:true}, store.get(SETKEY, {}));
   // conteggio leggero delle funzioni usate (inviato insieme alle statistiche d'uso, mai i contenuti)
-  const APPV='64';
+  const APPV='65';
   let usage={};
   const bump = k => { usage[k]=(usage[k]||0)+1; };
   const appTitle = () => (prefs.title||'').trim() || 'Plancia';
@@ -2759,7 +2759,7 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
     const m=(x.docs||[]).filter(d=>/^https:\/\//i.test(d.u)); if(!m.length) return '';
     return `<div class="dstrip">${m.map(d=>{ const i=docInfo(d.u); return `<a class="dch ${fx.docIn.has(d.id)?'din':''}" href="${esc(d.u)}" target="_blank" rel="noopener noreferrer" title="${esc((d.t?d.t+' · ':'')+i.svc)}" aria-label="Apri ${esc(d.t||i.svc)}${d.t?', '+esc(i.svc):''}">${docIco(i.k,d.u)}<span class="dtx"><b>${esc(d.t||i.svc)}</b></span></a>`; }).join('')}</div>`;
   }
-  const linkCap = url => { if(!url) return ''; let host=url; try{ host=new URL(url).hostname.replace(/^www\./,''); }catch(e){} return `<a class="cap acc lnk" href="${esc(url)}" target="_blank" rel="noopener" title="${esc(url)}">${I.link}${esc(host)}</a>`; };
+  const linkCap = url => { if(!url || !/^https?:\/\//i.test(String(url).trim())) return ''; let host=url; try{ host=new URL(url).hostname.replace(/^www\./,''); }catch(e){} return `<a class="cap acc lnk" href="${esc(url)}" target="_blank" rel="noopener" title="${esc(url)}">${I.link}${esc(host)}</a>`; };
   const initials = s => { const w=String(s).replace(/@.*/,'').split(/[\s._-]+/).filter(Boolean); return ((w[0]||'?')[0]+((w[1]||'')[0]||'')).toUpperCase(); };
   const whoTag = s => s ? `<span class="who" title="Assegnata a ${esc(s)}"><i>${esc(initials(s))}</i>${esc(s.replace(/@.*/,''))}</span>` : '';
   function advance(iso, rep){
@@ -3248,7 +3248,7 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
     const p=projects.inbox, items=p?p.items:[], el=$('#inbox');
     if(!items.length){ el.innerHTML=''; return; }
     el.innerHTML=`<section class="inbox glass" aria-label="Appunti"><div class="gh"><span class="gico">${I.inbox}</span><h2>Appunti</h2><span class="cnt">${items.length}</span></div>
-      ${items.map(n=>`<div class="inote" data-iid="${n.id}"><span>${esc(n.title)}</span><button class="mini" type="button" data-imove="${n.id}">Sposta</button><button class="xbtn" type="button" data-idel="${n.id}" aria-label="Elimina appunto">${I.x}</button></div>`).join('')}</section>`;
+      ${items.map(n=>`<div class="inote" data-iid="${esc(n.id)}"><span>${esc(n.title)}</span><button class="mini" type="button" data-imove="${esc(n.id)}">Sposta</button><button class="xbtn" type="button" data-idel="${esc(n.id)}" aria-label="Elimina appunto">${I.x}</button></div>`).join('')}</section>`;
   }
 
   /* --- tabellone --- */
@@ -3480,8 +3480,8 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
         const when = x.start ? rangeTxt(x.start,x.end) : (k==='<'||k==='>'||k==='~') ? dayTxt(x.end) : '';
         const hrs = n && !n.allDay && n.time ? n.time+(n.endTime?'–'+n.endTime:'') : (n && n.allDay ? 'tutto il giorno' : '');
         const tag = x.goal ? (x.n?'Traguardo':'Traguardo del progetto') : x.late ? 'In ritardo' : x.imp>=3 ? 'Urgente' : x.doing ? 'In corso' : x.wait ? 'In attesa' : '';
-        return `<div class="tpi i${x.imp} ${x.goal?'goal':''} ${x.late?'late':''}">${leaf?`<button type="button" class="tchk" data-tlc="${ref}" aria-label="Completa ${esc(x.title)}">${I.check}</button>`:`<i class="tm i${x.imp} st ${x.goal?'goal':''}"></i>`}
-          <button type="button" class="tpt" data-tlo="${ref}"><b>${esc(x.title)}</b><small>${esc([x.p.title+(x.path?' › '+x.path:''), when, hrs].filter(Boolean).join(' · '))}</small>${tag?`<span class="cap ${x.imp>=3?'red':'acc'}">${esc(tag)}</span>`:''}</button></div>`; }).join('')}
+        return `<div class="tpi i${x.imp} ${x.goal?'goal':''} ${x.late?'late':''}">${leaf?`<button type="button" class="tchk" data-tlc="${esc(ref)}" aria-label="Completa ${esc(x.title)}">${I.check}</button>`:`<i class="tm i${x.imp} st ${x.goal?'goal':''}"></i>`}
+          <button type="button" class="tpt" data-tlo="${esc(ref)}"><b>${esc(x.title)}</b><small>${esc([x.p.title+(x.path?' › '+x.path:''), when, hrs].filter(Boolean).join(' · '))}</small>${tag?`<span class="cap ${x.imp>=3?'red':'acc'}">${esc(tag)}</span>`:''}</button></div>`; }).join('')}
       ${list.length>8?`<div class="tpmore">e altri ${list.length-8}</div>`:''}`;
     tlPop.hidden=false; tlPop.classList.remove('show');
     const r=btn.getBoundingClientRect(), w=tlPop.offsetWidth, h=tlPop.offsetHeight, cx=r.left+r.width/2;
@@ -3536,7 +3536,7 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
         tlGroups[id]={k,ks,list,lab};
         const top=Math.max(...list.map(x=>x.imp)), goal=list.some(x=>x.goal), late=list.some(x=>x.late), wait=list.every(x=>x.wait);
         const cls=['tm','i'+top, fut&&list.includes(fut)?'nx':'', goal&&list.length===1?'goal':'', late?'late':'', wait?'wait':'', list.length>1?'many':'', k==='<'?'edge-l':'', k==='>'?'edge-r':''].join(' ');
-        return `<button type="button" class="${cls}" style="--x:${(x1+x2)/2}%" data-tlg="${id}" aria-label="${esc(lab)}: ${esc(list.map(x=>x.title).join(', '))}">${list.length>1?`<b>${list.length}</b>`:''}</button>`;
+        return `<button type="button" class="${cls}" style="--x:${(x1+x2)/2}%" data-tlg="${esc(id)}" aria-label="${esc(lab)}: ${esc(list.map(x=>x.title).join(', '))}">${list.length>1?`<b>${list.length}</b>`:''}</button>`;
       }).join('');
       return `<div class="ttrack"><i class="tnow" style="left:${nowX}%"></i>${ranges}${marks}</div>`;
     };
@@ -3742,7 +3742,7 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
     const frame = (x.share && !opt.shared) || (opt.guest && opt.rootId===x.id);
     // modifica arrivata da un'altra persona mentre guardi: la voce si illumina un istante
     let flash=false; if((opt.shared||x.share) && x.ma){ if(seenMa[x.id] && x.ma>seenMa[x.id] && x.mb && x.mb!==meMail()) flash=true; seenMa[x.id]=x.ma; }
-    return `<div class="node ${fx.added.has(x.id)?'enter':''} ${frame?'shnode':''} ${flash?'flash':''}" data-nid="${x.id}" style="--k:${k||0};--ind:${ind}px">${frame?shareBar('Fase condivisa', opt.guest ? [opt.owner, syncUser&&syncUser.email] : [syncUser&&syncUser.email, ...Object.keys(x.share.members)], [x], opt):''}
+    return `<div class="node ${fx.added.has(x.id)?'enter':''} ${frame?'shnode':''} ${flash?'flash':''}" data-nid="${esc(x.id)}" style="--k:${k||0};--ind:${ind}px">${frame?shareBar('Fase condivisa', opt.guest ? [opt.owner, syncUser&&syncUser.email] : [syncUser&&syncUser.email, ...Object.keys(x.share.members)], [x], opt):''}
       <div class="sw">${ro?'':`<div class="swa l"><button type="button" class="b-done" data-sw="done" tabindex="-1">${done?I.uncheck:I.checki}<span>${done?'Riapri':'Fatto'}</span></button></div>
         <div class="swa r">${leaf?`<button type="button" class="b-doing" data-sw="doing" tabindex="-1">${x.status==='doing'?I.pause:I.play}<span>${x.status==='doing'?'Ferma':'In corso'}</span></button>`:''}<button type="button" class="b-more" data-sw="more" tabindex="-1">${I.more}<span>Altro</span></button></div>`}
         <div class="row ${done?'done':''}">
@@ -3756,7 +3756,7 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
           ${ro?'':`<button class="dots-btn" type="button" data-act="menu" aria-label="Azioni">${I.more}</button>`}
         </div>
       </div>
-      ${showKids ? `<div class="kids ${fx.opened.has(x.id)?'opening':''}" data-box="${x.id}">
+      ${showKids ? `<div class="kids ${fx.opened.has(x.id)?'opening':''}" data-box="${esc(x.id)}">
         ${!isCol ? c.map((y,j)=>nodeHTML(y, x.share && !opt.shared ? Object.assign({},opt,{shared:true, sid:x.share.sid, log:shareLogs[x.share.sid]||[], owner:(syncUser&&syncUser.email)||''}) : opt, depth+1, j)).join('') : ''}
         ${adding.has(x.id)?`<div class="addline" style="--ind:${depth<5?(depth+1)*22:ind+10}px"><span class="plusc">${I.plusb}</span><input type="text" id="nc-${x.id}" data-add="child" placeholder="Nuova sottofase" aria-label="Nuova sottofase" enterkeyhint="done" autocomplete="off"></div>`:''}
       </div>` : ''}
@@ -3792,7 +3792,7 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
     const s=x.doneToday?'done':x.st, done=s==='done', leaf=!x.n.children.length, can=leaf && !x.ro;
     const caps=[ !done && x.n.status==='doing' && leaf ? '<span class="cap doing">In corso</span>':'', !done && x.n.status==='wait' && leaf ? `<span class="cap wait">${I.pause}In attesa</span>`:'',
       x.n.priority && !done ? `<span class="cap red">${I.flag}Urgente</span>`:'', dateCap(x.n.deadline, done, x.n.time, x.n.start, x.n.endTime, x.n.allDay), whoTag(x.n.assignee) ].join('');
-    return `<div class="node" data-key="${esc(x.key)}" data-nid="${x.n.id}" style="--k:${i}">
+    return `<div class="node" data-key="${esc(x.key)}" data-nid="${esc(x.n.id)}" style="--k:${i}">
       <div class="sw">${can?`<div class="swa l"><button type="button" class="b-done" data-sw="done" tabindex="-1">${done?I.uncheck:I.checki}<span>${done?'Riapri':'Fatto'}</span></button></div>
         <div class="swa r"><button type="button" class="b-doing" data-sw="doing" tabindex="-1">${x.n.status==='doing'?I.pause:I.play}<span>${x.n.status==='doing'?'Ferma':'In corso'}</span></button><button type="button" class="b-more" data-sw="more" tabindex="-1">${I.more}<span>Altro</span></button></div>`:''}
         <div class="row ${done?'done':''}">
@@ -3915,7 +3915,7 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
   /* --- impostazioni e barra laterale --- */
   function renderSettingsLists(){
     const tpls=Object.entries(projects).filter(([,p])=>p.template);
-    $('#tpl-list').innerHTML = tpls.length ? tpls.map(([id,p])=>`<div class="srow"><span class="lab">${esc(p.title)}</span><button class="mini" type="button" data-del-tpl="${id}">Elimina</button></div>`).join('') : '<div class="srow"><span class="lab" style="color:var(--sec)">Nessun modello salvato.</span></div>';
+    $('#tpl-list').innerHTML = tpls.length ? tpls.map(([id,p])=>`<div class="srow"><span class="lab">${esc(p.title)}</span><button class="mini" type="button" data-del-tpl="${esc(id)}">Elimina</button></div>`).join('') : '<div class="srow"><span class="lab" style="color:var(--sec)">Nessun modello salvato.</span></div>';
     const cs=[...new Set(Object.values(projects).filter(p=>!p.inbox&&!p.template).map(p=>p.category.trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'it'));
     $('#cat-icons').innerHTML = cs.length ? cs.map(c=>{ const k=(prefs.catIcons||{})[c]||'';
       return `<button class="srow" type="button" data-cat-icon="${esc(c)}"><span class="sico">${catIcon(c)||I.tag}</span><span class="lab">${esc(c)}</span><span class="val">${k?(k==='none'?'Nessuna':'Scelta da te'):'Automatica'}</span><span class="chev">${I.chev}</span></button>`; }).join('')
@@ -4382,7 +4382,7 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
       <span class="stat" id="sha-stat">${esc(msg||'')}</span>
       ${mail?`<p class="hint" style="margin:8px 4px 0">Ora premi <b>Invia l’invito</b> accanto a ${esc(mail)}: riceverà un’email con il link per entrare.</p>`:''}
       <div class="flabel" style="margin-top:18px">Oppure una sola fase</div>
-      ${rows.length?`<div class="ilist">${rows.map(([n,d])=>`<button type="button" data-sh="${n.id}" style="padding-left:${14+d*20}px">${n.share?I.users:''}<span style="flex:1">${esc(n.title)}</span>${n.share?`<span class="cap acc">${Object.keys(n.share.members).length}</span>`:''}${I.chev}</button>`).join('')}</div>`:'<p class="hint">Il progetto non ha ancora fasi.</p>'}
+      ${rows.length?`<div class="ilist">${rows.map(([n,d])=>`<button type="button" data-sh="${esc(n.id)}" style="padding-left:${14+d*20}px">${n.share?I.users:''}<span style="flex:1">${esc(n.title)}</span>${n.share?`<span class="cap acc">${Object.keys(n.share.members).length}</span>`:''}${I.chev}</button>`).join('')}</div>`:'<p class="hint">Il progetto non ha ancora fasi.</p>'}
       <p class="hint" style="margin:6px 4px 0">Chi riceve apre l’indirizzo della Plancia, accede con quella email e trova tutto in «Condivisi con me». Con «Può modificare» spunta, aggiunge e modifica le voci; con «Solo lettura» le vede soltanto. Puoi cambiare il permesso in qualsiasi momento.</p>`}`; };
     const redraw = (msg, mail) => { sheetEl.innerHTML=`<div class="grabber" data-grab></div>`+draw(msg, mail); };
     openSheet(draw(), {
@@ -4705,9 +4705,9 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
       ${a.mode!=='note' ? `<div class="hint">Puoi scrivere anche «domani 14:30», «venerdì», «12/11» e «!» per l'urgenza.</div>` : `<div class="hint">Gli appunti compaiono in cima al Tabellone: da lì li sposti nel progetto giusto.</div>`}
       ${a.mode==='proj' ? `<div class="flabel">Ambito</div><div class="chips">${cs.map(c=>`<button type="button" class="chip" data-cat="${esc(c)}" aria-pressed="${!a.newCat && a.cat===c}">${catIcon(c)}${esc(c)}</button>`).join('')}<button type="button" class="chip" data-cat-new aria-pressed="${a.newCat}">${I.plus}Nuovo</button></div>
         ${a.newCat?`<input class="field" id="add-newcat" type="text" placeholder="Nome del nuovo ambito (es. Università)" value="${esc(a.newCatName)}" autocomplete="off">`:''}` : ''}
-      ${a.mode==='item' ? `<div class="flabel">Progetto</div><div class="chips">${ps.map(([id,p])=>`<button type="button" class="chip" data-target="${id}" aria-pressed="${a.target===id}">${projIcon(p)}${esc(p.title)}</button>`).join('')}</div>` : ''}
+      ${a.mode==='item' ? `<div class="flabel">Progetto</div><div class="chips">${ps.map(([id,p])=>`<button type="button" class="chip" data-target="${esc(id)}" aria-pressed="${a.target===id}">${projIcon(p)}${esc(p.title)}</button>`).join('')}</div>` : ''}
       ${a.mode!=='note' ? `<div class="flabel">Scadenza</div><div class="chips">${dueChips}</div>${a.pick?`<div class="ilist"><label><span class="lab">Data</span><input type="date" id="add-date" value="${esc(a.due)}"></label></div>`:''}` : ''}
-      ${a.mode==='proj' && tpls.length ? `<div class="flabel">Modello</div><div class="chips"><button type="button" class="chip" data-tpl="" aria-pressed="${!a.tpl}">Nessuno</button>${tpls.map(([id,p])=>`<button type="button" class="chip" data-tpl="${id}" aria-pressed="${a.tpl===id}">${I.tpl}${esc(p.title)}</button>`).join('')}</div>` : ''}
+      ${a.mode==='proj' && tpls.length ? `<div class="flabel">Modello</div><div class="chips"><button type="button" class="chip" data-tpl="" aria-pressed="${!a.tpl}">Nessuno</button>${tpls.map(([id,p])=>`<button type="button" class="chip" data-tpl="${esc(id)}" aria-pressed="${a.tpl===id}">${I.tpl}${esc(p.title)}</button>`).join('')}</div>` : ''}
       <button class="bigbtn" type="button" data-add-go>Aggiungi</button>`;
   }
   function addRedraw(focusId){
@@ -4894,7 +4894,7 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
     const ps=ownActive().sort(byOrder);
     openSheet(`<div class="shead"><button class="navb" type="button" data-close>Annulla</button><h3>Sposta in…</h3><span style="min-width:64px"></span></div>
       <div class="hint" style="text-align:center;margin:-6px 0 14px">${esc(n.title)}</div>
-      ${ps.length?`<div class="ilist">${ps.map(([id,p])=>`<button type="button" data-to="${id}">${projIcon(p)||I.board}<span>${esc(p.title)}</span></button>`).join('')}</div>`:'<p class="hint">Crea prima un progetto.</p>'}`, {
+      ${ps.length?`<div class="ilist">${ps.map(([id,p])=>`<button type="button" data-to="${esc(id)}">${projIcon(p)||I.board}<span>${esc(p.title)}</span></button>`).join('')}</div>`:'<p class="hint">Crea prima un progetto.</p>'}`, {
       click(e){ const b=e.target.closest('[data-to]'); if(!b) return; const dest=b.dataset.to; if(!projects[dest]) return;
         const copy=M.normalizeNode({title:n.title, note:n.note, u:Date.now()}); closeSheet();
         mutate('inbox', p=>{ p.items=p.items.filter(x=>x.id!==nid); }); mutate(dest, p=>p.items.push(copy)); Sound.play('drop');
@@ -5841,7 +5841,7 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
     const pill=(()=>{ const sl=pillSlot(); if(sl.kind==='cur') return {title:sl.p.titolo, text:sl.p.testo, c:'', tipo:sl.p.tipo, fonte:sl.p.fonte, grafico:sl.p.grafico}; const st=store.get(PILLKEY,{})||{}; return st.day===day && st.pill ? st.pill : null; })();
     if(!daily && !ev.length) return false;
     const h=new Date().getHours(), hello=(h<5?'Buonanotte':h<13?'Buongiorno':h<18?'Buon pomeriggio':'Buonasera')+(settings.name?', '+settings.name:'');
-    const row=(x,i)=>{ const p=getP(x.key)||{}; return `<button class="br-row" type="button" data-bkey="${esc(x.key)}" data-bnid="${x.n.id}" style="--i:${i}"><i class="adot" style="--ac:${areaColor(p.category)}"></i><span class="br-t">${esc(x.n.title)}<small>${esc(x.path)}</small></span><span class="br-m ${lateOf(x.n.deadline,x.n.time)?'red':''}">${lateOf(x.n.deadline,x.n.time)?(x.d<0?esc(fmtShort(x.n.deadline)):'in ritardo'):(x.n.allDay||!x.n.time?'oggi':esc(x.n.time))}</span></button>`; };
+    const row=(x,i)=>{ const p=getP(x.key)||{}; return `<button class="br-row" type="button" data-bkey="${esc(x.key)}" data-bnid="${esc(x.n.id)}" style="--i:${i}"><i class="adot" style="--ac:${areaColor(p.category)}"></i><span class="br-t">${esc(x.n.title)}<small>${esc(x.path)}</small></span><span class="br-m ${lateOf(x.n.deadline,x.n.time)?'red':''}">${lateOf(x.n.deadline,x.n.time)?(x.d<0?esc(fmtShort(x.n.deadline)):'in ritardo'):(x.n.allDay||!x.n.time?'oggi':esc(x.n.time))}</span></button>`; };
     const dueL=[...late.slice(0,2), ...todayI].slice(0,4), dueMore=late.length+todayI.length-dueL.length;
     const evL=ev.slice(0,5);
     const dLong=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
@@ -5851,7 +5851,7 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
       html+=`<p class="br-sum"><span class="br-day">${esc(dLong)}</span>${parts.length?parts.join(' · '):'Niente in scadenza oggi.'}</p>`;
       if(dueL.length) html+=`<div class="br-sec"><h3>Da fare oggi</h3>${dueL.map(x=>row(x,i++)).join('')}${dueMore>0?`<span class="br-more">e altre ${dueMore}</span>`:''}</div>`;
     }
-    if(evL.length) html+=`<div class="br-sec br-sh"><h3>${I.users}Nelle cartelle condivise</h3>${evL.map(e=>`<button class="br-row" type="button" data-bkey="${esc(e.key)}" data-bnid="${e.n.id}" style="--i:${i++}">${avatar(e.who,'sm')}<span class="br-t">${evText(e)}<small>${esc(e.folder)}</small></span><span class="br-m">${esc(shortAgo(e.t))}</span></button>`).join('')}${ev.length>evL.length?`<span class="br-more">e altre ${ev.length-evL.length}</span>`:''}</div>`;
+    if(evL.length) html+=`<div class="br-sec br-sh"><h3>${I.users}Nelle cartelle condivise</h3>${evL.map(e=>`<button class="br-row" type="button" data-bkey="${esc(e.key)}" data-bnid="${esc(e.n.id)}" style="--i:${i++}">${avatar(e.who,'sm')}<span class="br-t">${evText(e)}<small>${esc(e.folder)}</small></span><span class="br-m">${esc(shortAgo(e.t))}</span></button>`).join('')}${ev.length>evL.length?`<span class="br-more">e altre ${ev.length-evL.length}</span>`:''}</div>`;
     if(daily && pill) html+=`<div class="br-sec br-pill" style="--i:${i++};--ac:${areaColor(pill.c)}"><h3>${esc(pill.tipo?TIPI[pill.tipo]:'Pillola del giorno')}</h3><b>${esc(pill.title)}</b>${pill.grafico && INFO[pill.grafico] ? `<figure class="pfig br-fig" aria-hidden="true">${INFO[pill.grafico]()}</figure>` : ''}<p>${esc(pill.text)}</p>${pill.fonte?`<small class="br-src">${esc(pill.fonte)}</small>`:''}</div>`;
     { const d=new Date(); if(daily && ((d.getMonth()===11 && d.getDate()>=20) || d.getMonth()===0) && store.get('plancia-anno-visto',0)!==yearOf()) html+=`<button type="button" class="br-year" id="brief-year" style="--i:${i++}"><span>Il tuo ${yearOf()} è pronto</span><small>Un anno di ${esc(appTitle())}, in poche schede</small>${I.chev}</button>`; }
     html+=`<button class="news-ok" type="button" id="brief-ok">${daily?'Inizia la giornata':'Ho visto'}</button>`;
@@ -6641,7 +6641,7 @@ body.booting:after{content:"";position:fixed;left:50%;top:50%;width:10px;height:
   function guideSteps(){
     const touch = !desk();
     const g=guide;
-    const nodeRow = () => g.nid ? firstVis(`#proj [data-nid="${g.nid}"] > .sw > .row`) : null;
+    const nodeRow = () => g.nid ? firstVis(`#proj [data-nid="${esc(g.nid)}"] > .sw > .row`) : null;
     const nodeOf = () => { const p=projects[g.pid]; const f=p&&g.nid&&findNode(p,g.nid); return f&&f.n; };
     return [
       { t:()=>firstVis(touch?'#plus':'#side-new'), text:`Iniziamo dal tuo primo progetto. Tocca <b>${touch?'+':'Nuovo'}</b>.`,

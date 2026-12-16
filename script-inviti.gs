@@ -5,6 +5,7 @@
 var API_KEY = 'AIzaSyAsvyHJN7WFBA2XP-5ZXYYLcMt97LF7KfM';            // la stessa di config.js
 var SITO = 'https://stade98.github.io/Plancia/';                   // gli inviti possono puntare solo qui
 var MAX_GIORNO = 30;                                                // inviti al giorno per ogni account
+var MAX_TOTALE = 60;                                                // inviti al giorno in tutto, da tutti gli account insieme
 var PROGETTO = 'plancia-a4e81';                                     // il progetto Firebase
 
 function doPost(e) {
@@ -12,6 +13,8 @@ function doPost(e) {
     var d = JSON.parse(e.postData.contents);
     var mitt = utente_(d.idToken);
     if (!mitt) return risposta_({ ok: false, errore: 'accesso' });
+    // solo chi ha confermato la propria email può mandare inviti: nessuno scrive a nome di un indirizzo non suo
+    if (mitt.emailVerified !== true) return risposta_({ ok: false, errore: 'verifica' });
     var to = String(d.to || '').trim().toLowerCase();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return risposta_({ ok: false, errore: 'email' });
     var link = String(d.link || '');
@@ -19,6 +22,7 @@ function doPost(e) {
     // si invita solo chi compare davvero in una condivisione creata da chi scrive
     if (!condiviso_(d.idToken, String(d.sid || ''), mitt.localId, to)) return risposta_({ ok: false, errore: 'condivisione' });
     if (!contatore_(mitt.localId)) return risposta_({ ok: false, errore: 'limite' });
+    if (!contatoreTotale_()) return risposta_({ ok: false, errore: 'limite' });
     var titolo = String(d.title || 'un progetto').slice(0, 120);
     var intero = !!d.whole, modifica = d.perm !== 'read';
     var da = mitt.email;
@@ -28,7 +32,8 @@ function doPost(e) {
     });
     return risposta_({ ok: true });
   } catch (err) {
-    return risposta_({ ok: false, errore: 'interno', dettaglio: String(err).slice(0, 200) });
+    console.error(err);
+    return risposta_({ ok: false, errore: 'interno' });
   }
 }
 
@@ -66,6 +71,19 @@ function contatore_(uid) {
   if (n >= MAX_GIORNO) return false;
   p.setProperty(k, String(n + 1));
   return true;
+}
+
+function contatoreTotale_() {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var p = PropertiesService.getScriptProperties();
+    var k = 'tot_' + Utilities.formatDate(new Date(), 'Europe/Rome', 'yyyyMMdd');
+    var n = Number(p.getProperty(k) || 0);
+    if (n >= MAX_TOTALE) return false;
+    p.setProperty(k, String(n + 1));
+    return true;
+  } finally { lock.releaseLock(); }
 }
 
 function risposta_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }

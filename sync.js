@@ -34,6 +34,8 @@ const MESSAGGI = {
   'auth/invalid-action-code': 'Il link non è più valido: forse è già stato usato. Accedi con la tua email e la password.',
   'auth/expired-action-code': 'Il link è scaduto. Accedi con la tua email e la password, oppure chiedi un nuovo invito.',
   'foto/grande': 'La foto è troppo grande: scegline un’altra.',
+  'condividi/verifica': 'Per condividere serve l’email confermata: apri il link che ti abbiamo inviato, poi riprova. Se non lo trovi, chiedine uno nuovo dalle impostazioni.',
+  'mailer/verifica': 'Per mandare inviti serve l’email confermata: apri il link che ti abbiamo inviato, poi riprova.',
   'mailer/limite': 'Hai raggiunto il numero massimo di inviti per oggi. Riprova domani oppure scrivi tu l’email.',
   'mailer/accesso': 'Il servizio degli inviti non ha riconosciuto il tuo account. Esci e rientra, poi riprova.',
   'mailer/condivisione': 'Questa persona non risulta ancora nella condivisione: attendi qualche secondo e riprova.',
@@ -225,6 +227,8 @@ async function avvia() {
     async confirmInvite(sid, code) {
       if (!utente) return false;
       await F.setDoc(F.doc(db, 'conferme', utente.uid + '__' + sid), { email, sid: String(sid), code: String(code), t: Date.now() });
+      // segno personale: dimostra che questo account riceve le email al suo indirizzo (serve per leggere gli inviti e salvare il profilo)
+      await F.setDoc(F.doc(db, 'confermati', utente.uid), { email, sid: String(sid), t: Date.now() }).catch(() => {});
       confermato = true; try { localStorage.setItem('plancia-confermato-' + utente.uid, '1'); } catch (x) {}
       P.syncUser({ email, uid: utente.uid, guest: !autore });
       Object.values(subsOspite).forEach(f => f()); Object.keys(subsOspite).forEach(k => delete subsOspite[k]);
@@ -261,6 +265,7 @@ async function avvia() {
     async sendInvite(pid, nodeId, e, titolo, intero, perm, soloLink) {
       e = String(e || '').trim().toLowerCase();
       if (!utente || !autore) throw { code: 'not-owner' };
+      if (!utente.emailVerified) throw { code: 'condividi/verifica' };
       const sid = utente.uid + '_' + (nodeId === '__all' ? 'P' + pid : nodeId);
       // codice personale dell'invito: lo legge solo Firebase, per riconoscere chi apre il link
       const code = Array.from(crypto.getRandomValues(new Uint8Array(18)), b => b.toString(36).padStart(2, '0')).join('').slice(0, 24);
@@ -285,6 +290,7 @@ async function avvia() {
       e = String(e || '').trim().toLowerCase();
       if (!utente || !autore) throw { code: 'not-owner' };
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) throw { code: 'auth/invalid-email' };
+      if (!utente.emailVerified) throw { code: 'condividi/verifica' };
       // la cartella intera (tutto il progetto) ha un identificativo suo, legato al progetto
       const sid = utente.uid + '_' + (nodeId === '__all' ? 'P' + pid : nodeId);
       P.setShareMember(pid, nodeId, sid, e, perm);

@@ -11,13 +11,20 @@ service cloud.firestore {
     }
     // L'amministratore dell'app: vede le statistiche d'uso di tutti gli account.
     function amministratore() {
-      return collegato() && request.auth.token.email == "stade1998@gmail.com";
+      return verificato() && request.auth.token.email == "stade1998@gmail.com";
     }
     // Chi apre il link personale di un invito dimostra di ricevere le email a quell'indirizzo:
     // vale come conferma dell'email, ma solo per quella condivisione.
     function ammesso(sid) {
       return verificato()
         || (collegato() && exists(/databases/$(database)/documents/conferme/$(request.auth.uid + '__' + sid)));
+    }
+    // Chi dimostra di ricevere le email al proprio indirizzo: email confermata,
+    // oppure il segno lasciato aprendo il link personale di un invito (vedi «confermati»).
+    function emailProvata() {
+      return verificato()
+        || (collegato() && exists(/databases/$(database)/documents/confermati/$(request.auth.uid))
+            && get(/databases/$(database)/documents/confermati/$(request.auth.uid)).data.email == request.auth.token.email);
     }
     // Un ramo condiviso appartiene a chi lo ha creato: il suo identificativo inizia con l'id dell'autore.
     function proprietario(sid) {
@@ -36,7 +43,8 @@ service cloud.firestore {
         || (ammesso(sid) && resource != null
             && (request.auth.token.email in resource.data.editors
                 || request.auth.token.email in resource.data.readers));
-      allow create: if proprietario(sid) && request.resource.data.owner == request.auth.uid;
+      // per condividere serve l'email confermata: nessuno può invitare a nome di un indirizzo non suo
+      allow create: if proprietario(sid) && verificato() && request.resource.data.owner == request.auth.uid;
       allow delete: if proprietario(sid);
       allow update: if (proprietario(sid) && request.resource.data.owner == request.auth.uid)
         || (ammesso(sid) && request.auth.token.email in resource.data.editors
@@ -108,28 +116,36 @@ service cloud.firestore {
       return dopo.size() == prima.size() + 1 && dopo.hasAll(prima)
         && dopo[dopo.size() - 1] is string && dopo[dopo.size() - 1].matches(request.auth.uid + '_.*');
     }
+    // «da» (chi ha invitato) può essere soltanto l'indirizzo confermato di chi scrive, oppure restare com'era.
+    function daValido() {
+      return !('da' in request.resource.data)
+        || (resource != null && 'da' in resource.data && request.resource.data.da == resource.data.da)
+        || (verificato() && request.resource.data.da == request.auth.token.email);
+    }
     match /inviti/{email} {
-      allow read: if collegato() && request.auth.token.email == email;
+      allow read: if emailProvata() && request.auth.token.email == email;
       allow create: if collegato() && invitoValido(email)
-        && (request.auth.token.email == email
-            || request.resource.data.shares.size() == 0
-            || (request.resource.data.shares.size() == 1
+        && ((emailProvata() && request.auth.token.email == email)
+            // un elenco vuoto, senza «da»: nasce quando si toglie un invito da un elenco che non c'era
+            || (request.resource.data.shares.size() == 0 && !('da' in request.resource.data))
+            || (verificato() && daValido() && request.resource.data.shares.size() == 1
                 && request.resource.data.shares[0] is string
                 && request.resource.data.shares[0].matches(request.auth.uid + '_.*')));
       allow update: if collegato() && invitoValido(email)
-        && (request.auth.token.email == email
-            || request.resource.data.shares == resource.data.shares
+        && ((emailProvata() && request.auth.token.email == email)
+            || (verificato() && daValido() && (request.resource.data.shares == resource.data.shares
             || aggiuntaPropria(resource.data.shares, request.resource.data.shares)
             || (request.resource.data.shares.size() == resource.data.shares.size() - 1
                 && resource.data.shares.hasAll(request.resource.data.shares)
                 && resource.data.shares.removeAll(request.resource.data.shares).size() == 1
-                && resource.data.shares.removeAll(request.resource.data.shares)[0].matches(request.auth.uid + '_.*')));
+                && resource.data.shares.removeAll(request.resource.data.shares)[0].matches(request.auth.uid + '_.*')))));
     }
 
     // Il profilo (nome e foto piccola): lo legge chi ha un account, lo scrive solo il titolare dell'indirizzo.
     match /profili/{email} {
       allow read: if collegato();
-      allow write: if collegato() && request.auth.token.email == email
+      // nome e foto li imposta solo chi ha dimostrato di possedere l'indirizzo
+      allow write: if emailProvata() && request.auth.token.email == email
         && request.resource.data.keys().hasOnly(['name', 'photo', 't'])
         && request.resource.data.name is string && request.resource.data.name.size() <= 40
         && request.resource.data.photo is string && request.resource.data.photo.size() <= 60000
@@ -139,8 +155,20 @@ service cloud.firestore {
 
     // Il codice personale di un invito: lo scrive solo chi ha creato la condivisione, nessuno lo legge.
     match /codici/{id} {
-      allow create, update: if proprietario(id) && request.resource.data.keys().hasOnly(['code', 't']);
+      allow create, update: if proprietario(id) && verificato() && request.resource.data.keys().hasOnly(['code', 't']);
       allow delete: if proprietario(id);
+    }
+
+    // Il segno personale di chi ha aperto il link di un invito: si scrive solo se esiste la sua conferma valida.
+    match /confermati/{uid} {
+      allow read: if collegato() && request.auth.uid == uid;
+      allow create, update: if collegato() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['email', 'sid', 't'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.sid is string
+        && exists(/databases/$(database)/documents/conferme/$(uid + '__' + request.resource.data.sid))
+        && get(/databases/$(database)/documents/conferme/$(uid + '__' + request.resource.data.sid)).data.email == request.auth.token.email;
+      allow delete: if collegato() && request.auth.uid == uid;
     }
 
     // La conferma di chi ha aperto il link dell'invito: vale solo se il codice coincide.
